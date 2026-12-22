@@ -153,7 +153,7 @@ Dentro de uma coleção, busque pelo número de um artigo ou por uma expressão 
 
 - **Índice e posição de leitura.** Expanda partes, livros, títulos e capítulos para abrir uma divisão e acompanhar sua posição na norma.
 - **Tema, fonte e espaçamento.** Escolha o tema em **Sobre e ajustes**. No leitor, abra **Ajustes de leitura** para mudar o tamanho e o espaçamento. Ative o modo de foco para concentrar a tela no texto. Use **Sair do foco** ou pressione **Esc** para voltar.
-- **Favoritos e retomada.** Use a estrela para salvar um artigo ou súmula e abra **Favoritos** para encontrar suas marcações. A biblioteca mostra a última leitura e permite limpar o registro. Esses dados ficam no navegador que você usou.
+- **Favoritos, anotações, marcações, remissões e backup.** Use a estrela para salvar um artigo ou súmula e o botão **`✎`** para criar múltiplas anotações pessoais com título personalizável e data/hora (`DD/MM/AAAA HH:MM`) exibidas em balões expansíveis. Menções a dispositivos escritas dentro das anotações (como `(CC Art. 15)`, `Art. 5º da CF` ou `SV 13`) viram links clicáveis com balão de prévia do texto legal ao passar o mouse. Ao selecionar qualquer trecho do texto legal, o menu flutuante permite aplicar **Negrito**, **Marca-texto** ou **Anotar** o trecho selecionado (que é destacado automaticamente ao passar o mouse ou abrir a anotação), sem alterar o texto oficial nem a cópia oficial. Em **Favoritos**, filtre por favoritos ou itens anotados, pesquise inclusive pelo título e conteúdo das notas e use **Backup local** para exportar ou importar um arquivo `.json` com favoritos, anotações e marcações. Esses registros ficam somente no navegador que você usou.
 - **Cópia com referência.** Em **Copiar**, escolha o texto com a edição e os links de consulta ou copie só o link. Nas súmulas, a cópia do enunciado vem separada dos precedentes.
 - **Contexto e versões.** Abra a seção de precedentes e observações nas súmulas. Nos artigos que têm trechos antigos documentados, consulte o painel **Redações anteriores**. A página **Atualizações** compara mudanças registradas entre edições.
 
@@ -178,7 +178,7 @@ A rotina diária compara a edição publicada com as fontes oficiais da Câmara 
 
 ## Privacidade e serviços externos
 
-Favoritos, tema, preferências e posição de leitura ficam no navegador. Ao limpar os dados do site, você também remove essas informações e os conteúdos salvos offline.
+Favoritos, anotações pessoais, marcações de estudo (negrito e marca-texto), tema, preferências e posição de leitura ficam no navegador. Ao limpar os dados do site, você também remove essas informações e os conteúdos salvos offline — use a exportação em `.json` na aba **Favoritos** para guardar uma cópia de segurança.
 
 A política do Lexa explica as estatísticas de uso e desempenho via Cloudflare Web Analytics, a hospedagem no GitHub Pages e o formulário externo de feedback. Ela também indica o canal de contato para solicitações de privacidade. [Política de privacidade do Lexa](https://jaoafb.github.io/lexa./#/privacidade)
 

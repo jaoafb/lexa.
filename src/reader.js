@@ -4,6 +4,9 @@ import {sourceLink} from './legislative-history-model.js';
 import {setupReaderSearch} from './reader-search.js';
 import {readerModel} from './reader-model.js';
 import {articleCopyText} from './copy.js';
+import {getArticleNotes,addNote,updateNote,deleteNote,defaultNoteTitle,formatNoteDateTime,generateNoteId,getArticleMarks,toggleMark,clearMarksInRange} from './user-notes.js';
+import {captureSelectionAnchor,decorateArticleMarks,highlightLinkedNotes} from './text-marks.js';
+import {renderNoteTextWithRefs,setupReferencePreview} from './note-references.js';
 import {sectionPath,unitKind} from './structure.js';
 import {normalize,searchArticles,articleById,articleLabel,parseReference,searchLibraryReferences} from './data.js';
 import {escape,number,codeHref,feedbackHref,collectionDate,editionSource,articleEditionSource,editionProviderName,sourcePanel,highlight,sectionHeadings} from './presentation.js';
@@ -222,7 +225,110 @@ export function reader(code, requested, params, context) {
  const previousCleanup=state.cleanupReader;state.cleanupReader=()=>{document.removeEventListener('keydown',onSearchShortcut,true);document.removeEventListener('keydown',onEscape);previousCleanup();};
  applyPreferences();
  const {sectionMap,trees,bySection}=readerModel(code);
- let expanded=new Set(),indexInitialized=false,indexMarkupKey=null,selectionCache=null;
+ let expanded=new Set(),indexInitialized=false,indexMarkupKey=null,selectionCache=null,expandedNotes=new Set(),editingNotes=new Map(),pendingAnchors=new Map(),hoveredNote=null,activeSelection=null;
+ const selectionToolbar=code.kind==='amendment'?null:document.createElement('div');
+ if(selectionToolbar){
+  selectionToolbar.id='selection-toolbar';
+  selectionToolbar.className='selection-toolbar';
+  selectionToolbar.setAttribute('role','toolbar');
+  selectionToolbar.setAttribute('aria-label','Ações sobre o texto selecionado');
+  selectionToolbar.hidden=true;
+  selectionToolbar.innerHTML='<button type="button" data-sel-action="bold" aria-label="Aplicar ou remover negrito"><strong>B</strong><span>Negrito</span></button><button type="button" data-sel-action="highlight" aria-label="Aplicar ou remover marca-texto"><span class="sel-swatch" aria-hidden="true"></span><span>Marcar</span></button><button type="button" data-sel-action="note" aria-label="Criar anotação sobre a seleção"><span aria-hidden="true">✎</span><span>Anotar</span></button><button type="button" data-sel-action="clear" aria-label="Limpar formatação da seleção" hidden>Limpar</button>';
+  reading.append(selectionToolbar);
+ }
+ function hideSelectionToolbar(){
+  activeSelection=null;
+  if(selectionToolbar)selectionToolbar.hidden=true;
+ }
+ function positionSelectionToolbar(rect){
+  if(!selectionToolbar||!rect)return;
+  selectionToolbar.hidden=false;
+  const tb=selectionToolbar.getBoundingClientRect();
+  const left=Math.max(8,Math.min(window.innerWidth-tb.width-8,rect.left+(rect.width-tb.width)/2));
+  const top=rect.top-tb.height-10>=8?rect.top-tb.height-10:Math.min(window.innerHeight-tb.height-8,rect.bottom+10);
+  selectionToolbar.style.left=`${Math.round(left)}px`;
+  selectionToolbar.style.top=`${Math.round(top)}px`;
+ }
+ function refreshSelectionToolbar(){
+  if(!selectionToolbar||!active)return;
+  const root=document.querySelector('#articles');
+  const captured=root?captureSelectionAnchor(root):null;
+  if(!captured||!captured.rect||(captured.rect.width===0&&captured.rect.height===0)){hideSelectionToolbar();return;}
+  activeSelection=captured;
+  const key=code.id+'/'+captured.articleId;
+  const existing=getArticleMarks(state.marks,key);
+  const hasBold=existing.some(m=>m.style==='bold'&&m.pIndex===captured.pIndex&&m.start<=captured.start&&m.end>=captured.end);
+  const hasHighlight=existing.some(m=>m.style==='highlight'&&m.pIndex===captured.pIndex&&m.start<=captured.start&&m.end>=captured.end);
+  const hasAnyOverlap=existing.some(m=>m.pIndex===captured.pIndex&&m.start<captured.end&&m.end>captured.start);
+  const boldBtn=selectionToolbar.querySelector('[data-sel-action="bold"]');
+  const hlBtn=selectionToolbar.querySelector('[data-sel-action="highlight"]');
+  const clearBtn=selectionToolbar.querySelector('[data-sel-action="clear"]');
+  boldBtn.classList.toggle('active',hasBold);boldBtn.setAttribute('aria-pressed',String(hasBold));
+  hlBtn.classList.toggle('active',hasHighlight);hlBtn.setAttribute('aria-pressed',String(hasHighlight));
+  clearBtn.hidden=!hasAnyOverlap;
+  positionSelectionToolbar(captured.rect);
+ }
+ let selectionTimer=null;
+ const scheduleSelectionCheck=()=>{clearTimeout(selectionTimer);selectionTimer=setTimeout(refreshSelectionToolbar,40);};
+ const onSelectionMouseDown=event=>{if(selectionToolbar&&!selectionToolbar.hidden&&!selectionToolbar.contains(event.target))hideSelectionToolbar();};
+ const onSelectionKey=event=>{if(event.key==='Escape'&&selectionToolbar&&!selectionToolbar.hidden)hideSelectionToolbar();else scheduleSelectionCheck();};
+ if(selectionToolbar){
+  selectionToolbar.addEventListener('mousedown',event=>event.preventDefault());
+  selectionToolbar.querySelectorAll('[data-sel-action]').forEach(btn=>btn.onclick=()=>{
+   if(!activeSelection)return;
+   const sel=activeSelection,key=code.id+'/'+sel.articleId,action=btn.dataset.selAction;
+   if(action==='bold'||action==='highlight'){
+    const res=toggleMark(state.marks||{},key,{style:action,pIndex:sel.pIndex,start:sel.start,end:sel.end,quote:sel.quote});
+    state.marks=res.marks;
+    const ok=storageWrite('lexa-marks',state.marks);
+    window.getSelection()?.removeAllRanges();hideSelectionToolbar();
+    toast(ok?(res.active?(action==='bold'?'Negrito aplicado':'Marca-texto aplicado'):'Marcação removida'):'Marcação temporária: armazenamento indisponível');
+    draw();return;
+   }
+   if(action==='clear'){
+    state.marks=clearMarksInRange(state.marks||{},key,{pIndex:sel.pIndex,start:sel.start,end:sel.end});
+    const ok=storageWrite('lexa-marks',state.marks);
+    window.getSelection()?.removeAllRanges();hideSelectionToolbar();
+    toast(ok?'Formatação removida':'Remoção temporária: armazenamento indisponível');
+    draw();return;
+   }
+   if(action==='note'){
+    pendingAnchors.set(sel.articleId,{pIndex:sel.pIndex,start:sel.start,end:sel.end,quote:sel.quote});
+    editingNotes.set(sel.articleId,'new');
+    window.getSelection()?.removeAllRanges();hideSelectionToolbar();
+    draw();
+    document.querySelector(`[data-note-input="${sel.articleId}"]`)?.focus();
+   }
+  });
+  document.addEventListener('mouseup',scheduleSelectionCheck);
+  document.addEventListener('keyup',onSelectionKey);
+  document.addEventListener('selectionchange',scheduleSelectionCheck);
+  document.addEventListener('mousedown',onSelectionMouseDown);
+  window.addEventListener('scroll',hideSelectionToolbar,{passive:true});
+   const cleanupSelection=state.cleanupReader;
+   state.cleanupReader=()=>{
+   clearTimeout(selectionTimer);
+   document.removeEventListener('mouseup',scheduleSelectionCheck);
+   document.removeEventListener('keyup',onSelectionKey);
+   document.removeEventListener('selectionchange',scheduleSelectionCheck);
+   document.removeEventListener('mousedown',onSelectionMouseDown);
+   window.removeEventListener('scroll',hideSelectionToolbar);
+   cleanupSelection();
+  };
+ }
+ const cleanupRefPreview=code.kind==='amendment'?()=>{}:setupReferencePreview({root:reading,loadIndexes:context.loadIndexes});
+ const cleanupBeforeRefPreview=state.cleanupReader;
+ state.cleanupReader=()=>{cleanupRefPreview();cleanupBeforeRefPreview();};
+ function syncArticleHighlights(articleId){
+  const articleEl=document.getElementById('art-'+articleId);
+  if(!articleEl)return;
+  const activeIds=new Set();
+  for(const token of expandedNotes){
+   if(token.startsWith(articleId+':'))activeIds.add(token.slice(articleId.length+1));
+  }
+  if(hoveredNote&&hoveredNote.articleId===articleId)activeIds.add(hoveredNote.noteId);
+  highlightLinkedNotes(articleEl,activeIds);
+ }
  function selectedArticles(){
   if(selectionCache&&selectionCache.query===query&&selectionCache.scope===scope&&selectionCache.sectionId===sectionId&&selectionCache.onlySaved===onlySaved&&selectionCache.saved===state.saved)return selectionCache.articles;
   const articles=articlesFor({query,scope,sectionId,onlySaved});
@@ -318,14 +424,95 @@ export function reader(code, requested, params, context) {
    last=a.sectionId;
    const displayed=isSumula||code.kind==='amendment'?a:legislativeHistory.readingArticle(a);
    const hasDeleted=displayed.paragraphs.some(p=>p.runs.some(r=>r.deleted));
-   return `${heading}<article id="art-${a.id}" data-section-id="${a.sectionId}" class="article ${target?.id===a.id?'focused-article':''}"><div class="article-heading"><a href="${codeHref(code,a.id)}">${articleLabel(a)}</a><div><button data-save="${a.id}" aria-label="${state.saved.includes(code.id+'/'+a.id)?'Remover dos favoritos:':'Adicionar aos favoritos:'} ${articleLabel(a)}" aria-pressed="${state.saved.includes(code.id+'/'+a.id)}">${state.saved.includes(code.id+'/'+a.id)?'★':'☆'}</button><details class="article-copy"><summary aria-label="Opções de cópia de ${articleLabel(a)}">Copiar <span aria-hidden="true">⌄</span></summary><div class="copy-menu"><button data-copy-text="${a.id}">${isSumula?'Enunciado e referência':'Texto e referência'}</button><button data-copy="${a.id}">Copiar link</button></div></details></div></div>${a.status==='cancelled'?`<p class="sumula-status">Cancelada — conforme indicado ${source.kind==='official_stf'?'na fonte consultada':'no PDF'}</p>`:a.status==='pending'?`<p class="sumula-status">Pendente de publicação — conforme indicado ${source.kind==='official_stf'?'na fonte consultada':'no PDF'}</p>`:a.status==='suspended'?'<p class="sumula-status">Suspensa — conforme indicado na fonte consultada</p>':''}${a.title?`<h3 class="article-title">${highlight(a.title,query)}</h3>`:''}${articleReview(a)}${hasDeleted&&code.kind!=='amendment'?'<p class="deleted-note">Trechos riscados da fonte ainda não associados com segurança a Redações anteriores permanecem visíveis para conferência.</p>':''}${context.renderParagraphs?context.renderParagraphs(displayed.paragraphs,query):displayed.paragraphs.map((p,index)=>`<p ${p.sourceBlock!=null?'data-source-block="'+p.sourceBlock+'"':''} class="legal-unit ${p.documentaryKind?.includes('citado')?'ec-citation ':''}unit-${unitKind(p,index)}${p.runs.every(r=>r.deleted||!r.text.trim())?' deleted-paragraph':''}">${p.runs.map(r=>r.deleted?`<del>${highlight(r.text,query)}</del>`:highlight(r.text,query)).join('')}</p>`).join('')}${a.notes?.length?`<details class="sumula-notes" ${searchNotes&&a.notes.some(p=>normalize(p.runs.map(r=>r.text).join('')).includes(normalize(query)))?'open':''}><summary>Precedentes, jurisprudência e observações</summary><div>${a.notes.map(p=>`<${p.heading?'h4':'p'}>${p.runs.map(r=>highlight(r.text,query)).join('')}</${p.heading?'h4':'p'}>`).join('')}</div></details>`:''}${isSumula||!legislativeHistory.hasRecords(a.id)?'':`<button type="button" class="article-legislative-history" data-legislative-history="${escape(a.id)}" aria-haspopup="dialog" aria-controls="legislative-history-panel" aria-expanded="false">Redações anteriores</button>`}<div class="article-source">${articleSource(a)}${a.url?` · <a href="${escape(a.url)}" target="_blank" rel="noopener noreferrer">Página desta súmula no STF ↗</a>`:''}${a.rangeEnd?' · revogação agrupada no documento':''}${historyArticleIds.has(code.id+'/'+a.id)?` · <a href="#/atualizacoes?codigo=${escape(code.id)}&artigo=${a.id}">${isSumula?'Ver alterações desta súmula':'Ver alterações deste artigo'} →</a>`:''} · <a class="article-feedback" href="${escape(feedbackHref(code,a.id))}" target="_blank" rel="noopener noreferrer" aria-label="${isSumula?'Informar problema nesta súmula':'Informar problema neste artigo'} (abre formulário em nova aba)">${isSumula?'Informar problema nesta súmula':'Informar problema neste artigo'}</a></div></article>`;
+   const noteKey=code.id+'/'+a.id;
+   const articleNotes=code.kind==='amendment'?[]:getArticleNotes(state.notes,noteKey);
+   const editMode=code.kind==='amendment'?null:(editingNotes.get(a.id)||null);
+   const editingItem=editMode&&editMode!=='new'?articleNotes.find(n=>n.id===editMode)||null:null;
+   const noteButton=code.kind==='amendment'?'':`<button type="button" class="article-note-toggle${articleNotes.length?' has-note':''}" data-note-new="${a.id}" aria-expanded="${editMode==='new'}" aria-label="Adicionar anotação pessoal: ${articleLabel(a)}${articleNotes.length?` (${articleNotes.length} salva${articleNotes.length>1?'s':''})`:''}"><span aria-hidden="true">✎</span>${articleNotes.length?`<span class="article-note-count">${articleNotes.length}</span>`:''}</button>`;
+   const balloonsMarkup=articleNotes.length?`<div class="article-note-balloons" role="group" aria-label="Anotações pessoais de ${articleLabel(a)}">${articleNotes.map(n=>{
+    const isExpanded=expandedNotes.has(`${a.id}:${n.id}`)&&editMode!==n.id;
+    const stamp=formatNoteDateTime(n.updatedAt||n.createdAt);
+    const displayTitle=n.title.startsWith('Anotação Pessoal - ')?'Anotação Pessoal':n.title;
+    return `<button type="button" class="article-note-balloon${isExpanded?' active':''}" data-note-balloon="${a.id}" data-note-id="${escape(n.id)}" aria-expanded="${isExpanded}"><span class="balloon-title">${escape(displayTitle)}</span>${stamp?`<span class="balloon-date">- ${escape(stamp)}</span>`:''}<span class="balloon-caret" aria-hidden="true">${isExpanded?'▴':'▾'}</span></button>`;
+   }).join('')}<button type="button" class="article-note-add-chip" data-note-new="${a.id}">+ Nova anotação</button></div>`:'';
+   const expandedMarkup=articleNotes.filter(n=>expandedNotes.has(`${a.id}:${n.id}`)&&editMode!==n.id).map(n=>{
+    const stamp=formatNoteDateTime(n.updatedAt||n.createdAt);
+    const displayTitle=n.title.startsWith('Anotação Pessoal - ')?'Anotação Pessoal':n.title;
+    const quoteMarkup=n.anchor?.quote?`<blockquote class="article-note-quote">“${escape(n.anchor.quote.slice(0,220))}${n.anchor.quote.length>220?'…':''}”</blockquote>`:'';
+    return `<section class="article-note-box" data-note-box="${a.id}" data-note-id="${escape(n.id)}" aria-label="${escape(displayTitle)}"><div class="article-note-head"><div><strong class="article-note-title">${escape(displayTitle)}</strong>${stamp?`<span class="article-note-date"> - ${escape(stamp)}</span>`:''}</div><div class="article-note-inline-actions"><button type="button" data-note-edit="${a.id}" data-note-id="${escape(n.id)}">Editar</button><button type="button" data-note-delete="${a.id}" data-note-id="${escape(n.id)}">Excluir</button><button type="button" data-note-collapse="${a.id}" data-note-id="${escape(n.id)}">Recolher</button></div></div>${quoteMarkup}<p class="article-note-text">${renderNoteTextWithRefs(n.text)}</p></section>`;
+   }).join('');
+   const editorAnchor=editMode==='new'?pendingAnchors.get(a.id):editingItem?.anchor;
+   const editorQuoteMarkup=editorAnchor?.quote?`<div class="article-note-anchor-preview"><span>Trecho selecionado: “${escape(editorAnchor.quote.slice(0,180))}${editorAnchor.quote.length>180?'…':''}”</span>${editMode==='new'?`<button type="button" data-note-clear-anchor="${a.id}">Remover vínculo</button>`:''}</div>`:'';
+   const editorMarkup=editMode?`<section class="article-note-box editing" data-note-editor="${a.id}" aria-label="${editingItem?'Editar anotação pessoal':'Nova anotação pessoal'} de ${articleLabel(a)}"><div class="article-note-head"><span class="article-note-label">${editingItem?'Editar anotação pessoal':'Nova anotação pessoal'}</span><span class="article-note-privacy">Salva apenas neste navegador</span></div>${editorQuoteMarkup}<label class="article-note-field-label" for="note-title-${a.id}">Título (opcional)</label><input id="note-title-${a.id}" type="text" class="article-note-title-input" data-note-title="${a.id}" maxlength="120" placeholder="${escape(defaultNoteTitle())}" value="${escape(editingItem?.title||'')}"><label class="article-note-field-label" for="note-input-${a.id}">Anotação</label><textarea id="note-input-${a.id}" class="article-note-input" data-note-input="${a.id}" rows="3" maxlength="20000" placeholder="Escreva sua anotação de estudo, resumo ou observação…">${escape(editingItem?.text||'')}</textarea><div class="article-note-actions"><button type="button" class="note-save-btn" data-note-save="${a.id}">Salvar anotação</button><button type="button" class="note-cancel-btn" data-note-cancel="${a.id}">Cancelar</button>${editingItem?`<button type="button" class="note-delete-btn" data-note-delete="${a.id}" data-note-id="${escape(editingItem.id)}">Excluir</button>`:''}</div></section>`:'';
+   const noteBox=code.kind==='amendment'||(!articleNotes.length&&!editMode)?'':`<div class="article-notes-area" data-notes-area="${a.id}">${balloonsMarkup}${expandedMarkup}${editorMarkup}</div>`;
+   return `${heading}<article id="art-${a.id}" data-section-id="${a.sectionId}" class="article ${target?.id===a.id?'focused-article':''}"><div class="article-heading"><a href="${codeHref(code,a.id)}">${articleLabel(a)}</a><div><button data-save="${a.id}" aria-label="${state.saved.includes(code.id+'/'+a.id)?'Remover dos favoritos:':'Adicionar aos favoritos:'} ${articleLabel(a)}" aria-pressed="${state.saved.includes(code.id+'/'+a.id)}">${state.saved.includes(code.id+'/'+a.id)?'★':'☆'}</button>${noteButton}<details class="article-copy"><summary aria-label="Opções de cópia de ${articleLabel(a)}">Copiar <span aria-hidden="true">⌄</span></summary><div class="copy-menu"><button data-copy-text="${a.id}">${isSumula?'Enunciado e referência':'Texto e referência'}</button><button data-copy="${a.id}">Copiar link</button></div></details></div></div>${a.status==='cancelled'?`<p class="sumula-status">Cancelada — conforme indicado ${source.kind==='official_stf'?'na fonte consultada':'no PDF'}</p>`:a.status==='pending'?`<p class="sumula-status">Pendente de publicação — conforme indicado ${source.kind==='official_stf'?'na fonte consultada':'no PDF'}</p>`:a.status==='suspended'?'<p class="sumula-status">Suspensa — conforme indicado na fonte consultada</p>':''}${a.title?`<h3 class="article-title">${highlight(a.title,query)}</h3>`:''}${articleReview(a)}${hasDeleted&&code.kind!=='amendment'?'<p class="deleted-note">Trechos riscados da fonte ainda não associados com segurança a Redações anteriores permanecem visíveis para conferência.</p>':''}${context.renderParagraphs?context.renderParagraphs(displayed.paragraphs,query):displayed.paragraphs.map((p,index)=>`<p data-p-index="${index}" ${p.sourceBlock!=null?'data-source-block="'+p.sourceBlock+'"':''} class="legal-unit ${p.documentaryKind?.includes('citado')?'ec-citation ':''}unit-${unitKind(p,index)}${p.runs.every(r=>r.deleted||!r.text.trim())?' deleted-paragraph':''}">${p.runs.map(r=>r.deleted?`<del>${highlight(r.text,query)}</del>`:highlight(r.text,query)).join('')}</p>`).join('')}${a.notes?.length?`<details class="sumula-notes" ${searchNotes&&a.notes.some(p=>normalize(p.runs.map(r=>r.text).join('')).includes(normalize(query)))?'open':''}><summary>Precedentes, jurisprudência e observações</summary><div>${a.notes.map(p=>`<${p.heading?'h4':'p'}>${p.runs.map(r=>highlight(r.text,query)).join('')}</${p.heading?'h4':'p'}>`).join('')}</div></details>`:''}${isSumula||!legislativeHistory.hasRecords(a.id)?'':`<button type="button" class="article-legislative-history" data-legislative-history="${escape(a.id)}" aria-haspopup="dialog" aria-controls="legislative-history-panel" aria-expanded="false">Redações anteriores</button>`}${noteBox}<div class="article-source">${articleSource(a)}${a.url?` · <a href="${escape(a.url)}" target="_blank" rel="noopener noreferrer">Página desta súmula no STF ↗</a>`:''}${a.rangeEnd?' · revogação agrupada no documento':''}${historyArticleIds.has(code.id+'/'+a.id)?` · <a href="#/atualizacoes?codigo=${escape(code.id)}&artigo=${a.id}">${isSumula?'Ver alterações desta súmula':'Ver alterações deste artigo'} →</a>`:''} · <a class="article-feedback" href="${escape(feedbackHref(code,a.id))}" target="_blank" rel="noopener noreferrer" aria-label="${isSumula?'Informar problema nesta súmula':'Informar problema neste artigo'} (abre formulário em nova aba)">${isSumula?'Informar problema nesta súmula':'Informar problema neste artigo'}</a></div></article>`;
   }).join('')||`<div class="empty"><h3>${onlySaved?'Nenhum favorito nesta seleção':isSumula?'Nenhuma súmula encontrada':'Nenhum artigo encontrado'}</h3><p>${onlySaved?'Use a estrela ao lado de uma entrada para guardá-la neste navegador.':'Não encontramos entradas para esta busca nesta legislação. Tente outra expressão, limpe os filtros ou confira a parte selecionada.'}</p>${otherReference?`<p><a href="${codeHref(otherReference.code,otherReference.article.id)}">Abrir ${articleLabel(otherReference.article)} · ${escape(otherReference.code.name)} →</a></p>`:''}<button id="reset-search">Limpar filtros</button></div>`;
   document.querySelector('#reset-search')?.addEventListener('click',()=>{query='';sectionId=null;onlySaved=false;input.value='';page=0;draw();});
   document.querySelector('#page-label').textContent=list.length?`${page*pageSize+1}–${Math.min((page+1)*pageSize,list.length)} de ${number(list.length)}`:'Sem resultados';
   document.querySelector('#previous-page').disabled=page===0;
   document.querySelector('#next-page').disabled=page>=pages-1;
   if(code.id==='cf'&&context.amendmentNotes){for(const element of document.querySelectorAll('#articles .article'))for(const p of element.querySelectorAll('[data-source-block]'))context.amendmentNotes.decorate(p,element.id.slice(4),context.amendmentNotes.records.filter(x=>x.block===Number(p.dataset.sourceBlock)));}
+  if(code.kind!=='amendment'){
+   for(const a of visible){
+    const articleEl=document.getElementById('art-'+a.id);
+    if(!articleEl)continue;
+    const key=code.id+'/'+a.id;
+    decorateArticleMarks(articleEl,getArticleMarks(state.marks,key),getArticleNotes(state.notes,key));
+    syncArticleHighlights(a.id);
+    articleEl.querySelectorAll('.user-mark-note').forEach(span=>{
+     span.addEventListener('click',()=>{
+      const sel=window.getSelection();
+      if(sel&&!sel.isCollapsed)return;
+      const linked=(span.dataset.linkedNotes||'').split(' ').filter(Boolean);
+      if(!linked.length)return;
+      const targetId=linked[0],token=`${a.id}:${targetId}`;
+      if(expandedNotes.has(token))expandedNotes.delete(token);else expandedNotes.add(token);
+      draw();
+     });
+    });
+   }
+  }
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const key=code.id+'/'+b.dataset.save;state.saved=state.saved.includes(key)?state.saved.filter(x=>x!==key):[...state.saved,key];try{localStorage.setItem('lexa-saved',JSON.stringify(state.saved));toast(state.saved.includes(key)?(isSumula?'Súmula salva neste dispositivo':'Artigo salvo neste dispositivo'):'Marcação removida');}catch{toast('Marcação temporária: armazenamento indisponível');}draw();});
+  document.querySelectorAll('[data-note-new]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteNew;if(editingNotes.get(id)==='new'){editingNotes.delete(id);pendingAnchors.delete(id);}else{pendingAnchors.delete(id);editingNotes.set(id,'new');}draw();if(editingNotes.get(id)==='new')document.querySelector(`[data-note-input="${id}"]`)?.focus();});
+  document.querySelectorAll('[data-note-clear-anchor]').forEach(b=>b.onclick=()=>{pendingAnchors.delete(b.dataset.noteClearAnchor);draw();});
+  document.querySelectorAll('[data-note-balloon],[data-note-collapse]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteBalloon||b.dataset.noteCollapse,noteId=b.dataset.noteId,token=`${id}:${noteId}`;if(expandedNotes.has(token)){expandedNotes.delete(token);if(hoveredNote?.articleId===id&&hoveredNote?.noteId===noteId)hoveredNote=null;}else expandedNotes.add(token);draw();document.querySelector(`[data-note-balloon="${id}"][data-note-id="${CSS.escape(noteId)}"]`)?.focus({preventScroll:true});});
+  document.querySelectorAll('[data-note-balloon],[data-note-box]').forEach(el=>{
+   const id=el.dataset.noteBalloon||el.dataset.noteBox,noteId=el.dataset.noteId;
+   if(!id||!noteId)return;
+   const onEnter=()=>{hoveredNote={articleId:id,noteId};syncArticleHighlights(id);};
+   const onFocus=()=>{if(el.matches(':focus-visible'))onEnter();};
+   const onLeave=()=>{if(hoveredNote?.articleId===id&&hoveredNote?.noteId===noteId){hoveredNote=null;syncArticleHighlights(id);}};
+   el.addEventListener('mouseenter',onEnter);
+   el.addEventListener('mouseleave',onLeave);
+   el.addEventListener('focusin',onFocus);
+   el.addEventListener('focusout',onLeave);
+  });
+  document.querySelectorAll('[data-note-edit]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteEdit,noteId=b.dataset.noteId;editingNotes.set(id,noteId);expandedNotes.add(`${id}:${noteId}`);draw();document.querySelector(`[data-note-input="${id}"]`)?.focus();});
+  document.querySelectorAll('[data-note-cancel]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteCancel;editingNotes.delete(id);pendingAnchors.delete(id);draw();document.querySelector(`[data-note-new="${id}"]`)?.focus({preventScroll:true});});
+  const saveNoteById=id=>{
+   const field=document.querySelector(`[data-note-input="${id}"]`),titleField=document.querySelector(`[data-note-title="${id}"]`);
+   if(!field)return;
+   const key=code.id+'/'+id,mode=editingNotes.get(id),text=field.value,title=titleField?.value||'';
+   if(mode==='new'){
+    if(!text.trim()){editingNotes.delete(id);pendingAnchors.delete(id);toast('Anotação vazia descartada');draw();return;}
+    const newId=generateNoteId();
+    const anchor=pendingAnchors.get(id)||null;
+    state.notes=addNote(state.notes||{},key,{title,text,anchor},new Date().toISOString(),newId);
+    pendingAnchors.delete(id);
+    expandedNotes.add(`${id}:${newId}`);
+   }else if(mode){
+    state.notes=updateNote(state.notes||{},key,mode,{title,text});
+    if(!getArticleNotes(state.notes,key).some(n=>n.id===mode))expandedNotes.delete(`${id}:${mode}`);
+   }
+   editingNotes.delete(id);
+   const ok=storageWrite('lexa-notes',state.notes);
+   toast(ok?'Anotação salva neste dispositivo':'Anotação temporária: armazenamento indisponível');
+   draw();
+   document.querySelector(`[data-note-new="${id}"]`)?.focus({preventScroll:true});
+  };
+  document.querySelectorAll('[data-note-save]').forEach(b=>b.onclick=()=>saveNoteById(b.dataset.noteSave));
+  document.querySelectorAll('[data-note-input],[data-note-title]').forEach(field=>field.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();saveNoteById(field.dataset.noteInput||field.dataset.noteTitle);}}));
+  document.querySelectorAll('[data-note-delete]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteDelete,noteId=b.dataset.noteId,key=code.id+'/'+id;state.notes=deleteNote(state.notes||{},key,noteId);expandedNotes.delete(`${id}:${noteId}`);if(editingNotes.get(id)===noteId)editingNotes.delete(id);const ok=storageWrite('lexa-notes',state.notes);toast(ok?'Anotação removida':'Remoção temporária: armazenamento indisponível');draw();document.querySelector(`[data-note-new="${id}"]`)?.focus({preventScroll:true});});
   document.querySelectorAll('.article-copy').forEach(menu=>menu.addEventListener('toggle',()=>{
    if(menu.open)document.querySelectorAll('.article-copy').forEach(other=>{if(other!==menu)other.open=false;});
   }));

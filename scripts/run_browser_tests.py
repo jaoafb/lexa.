@@ -11,6 +11,7 @@ ESSENTIAL = ['interface_review', 'data_loading', 'reading', 'reader_editorial', 
 ESSENTIAL.extend(['legislative_history','simple_previous_wordings','previous_wordings_groups','previous_release','feedback','amendments','amendment_reading'])
 ESSENTIAL.append('ui_polish')
 ESSENTIAL.append('camara_preview_offline')
+ESSENTIAL.append('user_notes')
 ALL = [*ESSENTIAL, 'structure', 'additional_legislation', 'memory_session', 'partial_update', 'recent_updates_pwa']
 
 

@@ -10,10 +10,15 @@ import {recordedUpdates} from './history-store.js';
 import {loadCollection,loadHistory,loadSearchIndexes,activateCollection} from './loading.js';
 import { setupPwa } from './pwa.js';
 import {collections,articleById} from './data.js';
+import {parseNotes,parseMarks} from './user-notes.js';
 
 const app = document.querySelector('#app');
 let saved = [];
 try { const value=JSON.parse(localStorage.getItem('lexa-saved') || '[]'); if(Array.isArray(value))saved=value.filter(x=>typeof x==='string'); } catch {}
+let notes = {};
+try { notes = parseNotes(JSON.parse(localStorage.getItem('lexa-notes') || '{}')); } catch {}
+let marks = {};
+try { marks = parseMarks(JSON.parse(localStorage.getItem('lexa-marks') || '{}')); } catch {}
 // Preferences and reading position belong only to this browser.
 const storageRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const storageWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
@@ -41,16 +46,18 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
 const historyArticleIds=new Set([...recordedUpdates.flatMap(event=>event.changes.map(change=>event.codeId+'/'+change.articleId)),...collections.flatMap(code=>(code.changedArticleIds||[]).map(id=>code.id+'/'+id))]);
 
 function readerServices(){
- return {app,readingPreferences,storageWrite,historyArticleIds,toast,
+ return {app,readingPreferences,storageWrite,historyArticleIds,toast,loadIndexes:loadSearchIndexes,
   copyContent:(text,button,message)=>copyContent(text,button,message,toast),
   state:{get saved(){return saved;},set saved(value){saved=value;},
+   get notes(){return notes;},set notes(value){notes=value;},
+   get marks(){return marks;},set marks(value){marks=value;},
    get cleanupReader(){return cleanupReader;},set cleanupReader(value){cleanupReader=value;}}
  };
 }
 
 const setCleanup=cleanup=>{cleanupReader=cleanup;};
 const home=createHomePage({app,lastReading,setCleanup});
-const favoritesPage=createFavoritesPage({app,getSaved:()=>saved,setSaved:value=>{saved=value;},storageWrite,toast,setCleanup});
+const favoritesPage=createFavoritesPage({app,getSaved:()=>saved,setSaved:value=>{saved=value;},getNotes:()=>notes,setNotes:value=>{notes=value;},getMarks:()=>marks,setMarks:value=>{marks=value;},loadIndexes:loadSearchIndexes,storageWrite,toast,setCleanup});
 let routeGeneration=0;
 async function route(){
  const generation=++routeGeneration;
@@ -83,7 +90,8 @@ async function route(){
   }
   if(settings){document.title=id==='privacidade'?'Privacidade — Lexa':'Sobre e ajustes — Lexa';app.innerHTML='';const heading=document.querySelector(id==='privacidade'?'#privacy-title':'#settings-title');heading.focus({preventScroll:true});if(id==='privacidade')heading.scrollIntoView({block:'start'});else window.scrollTo(0,0);return;}
   if(id==='favoritos'){
-   await loadSearchIndexes(collections.filter(code=>saved.some(key=>key.startsWith(code.id+'/'))));
+   const trackedKeys=[...saved,...Object.keys(notes)];
+   await loadSearchIndexes(collections.filter(code=>trackedKeys.some(key=>key.startsWith(code.id+'/'))));
    if(generation!==routeGeneration)return;
    favoritesPage(new URLSearchParams(query));return;
   }
