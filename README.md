@@ -19,7 +19,7 @@ O [guia de consulta](docs/consulta/GUIA-DE-CONSULTA.md) reúne o acervo completo
 
 ## Fontes e atualizações
 
-Cada coleção informa a edição e a origem dos textos. A conferência diária compara as 13 legislações com a Câmara dos Deputados e registra diferenças para revisão. A incorporação ao acervo depende de revisão e merge. O GitHub Pages publica a partir da `main`. As súmulas têm atualização manual. Veja os [procedimentos de conferência e atualização](monitor/README.md).
+Cada coleção informa a edição e a origem dos textos. A conferência diária compara as legislações mapeadas na Câmara dos Deputados (atualmente 14, incluindo o CTB) e registra diferenças para revisão; as demais normas adicionadas diretamente pelo HTML oficial do Planalto aguardam mapeamento na Câmara (`daily_camara: false`). A incorporação ao acervo depende de revisão e merge. O GitHub Pages publica a partir da `main`. As súmulas têm atualização manual. Veja os [procedimentos de conferência e atualização](monitor/README.md).
 
 Para uso jurídico, confira a redação e a vigência nas fontes oficiais. A biblioteca das ECs 1–141 reúne publicações originais da Câmara, disponibilizadas por autorização do mantenedor e ainda pendentes de homologação jurídica humana independente. Veja o [registro da publicação das emendas](docs/EMENDAS-CONSTITUCIONAIS.md#publicação-direta-autorizada-pelo-mantenedor).
 

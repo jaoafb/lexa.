@@ -1,0 +1,1972 @@
+{
+  "schema_version": 1,
+  "id": "marco-civil",
+  "name": "Marco Civil da Internet",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm",
+  "captured_at": "2026-12-21T16:36:16+00:00",
+  "raw_sha256": "b3c60f66c8eef568444486531e2e2d5607a56bac7006e248951f074f3af8ea1e",
+  "semantic_sha256": "a0e963e8f40b65cc42045237acfd8df7da22a870cfa68db2af38bef3c2770261",
+  "article_counts": {
+    "main": 32
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Secretaria-Geral",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI Nº 12.965, DE 23 DE ABRIL DE 2014",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Regulamento",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Estabelece princípios, garantias, direitos e deveres para o uso da Internet no Brasil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "A PRESIDENTA DA REPÚBLICA Faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DISPOSIÇÕES PRELIMINARES",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º Esta Lei estabelece princípios, garantias, direitos e deveres para o uso da internet no Brasil e determina as diretrizes para atuação da União, dos Estados, do Distrito Federal e dos Municípios em relação à matéria.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O disposto nesta Lei aplica-se mesmo que as atividades sejam realizadas por pessoa jurídica sediada no exterior, desde que oferte serviço ao público brasileiro ou, no mínimo, uma pessoa jurídica integrante do mesmo grupo econômico possua estabelecimento situado no País. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º A disciplina do uso da internet no Brasil tem como fundamento o respeito à liberdade de expressão, bem como:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - o reconhecimento da escala mundial da rede;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - os direitos humanos, o desenvolvimento da personalidade e o exercício da cidadania em meios digitais;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - a pluralidade e a diversidade;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - a abertura e a colaboração;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - a livre iniciativa, a livre concorrência e a defesa do consumidor; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - a finalidade social da rede.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3º A disciplina do uso da internet no Brasil tem os seguintes princípios:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - garantia da liberdade de expressão, comunicação e manifestação de pensamento, nos termos da Constituição Federal;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - proteção da privacidade;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - proteção dos dados pessoais, na forma da lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - preservação e garantia da neutralidade de rede;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - preservação da estabilidade, segurança e funcionalidade da rede, por meio de medidas técnicas compatíveis com os padrões internacionais e pelo estímulo ao uso de boas práticas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - responsabilização dos agentes de acordo com suas atividades, nos termos da lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - preservação da natureza participativa da rede;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - liberdade dos modelos de negócios promovidos na internet, desde que não conflitem com os demais princípios estabelecidos nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Os princípios expressos nesta Lei não excluem outros previstos no ordenamento jurídico pátrio relacionados à matéria ou nos tratados internacionais em que a República Federativa do Brasil seja parte.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4º A disciplina do uso da internet no Brasil tem por objetivo a promoção:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - do direito de acesso à internet a todos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - do acesso à informação, ao conhecimento e à participação na vida cultural e na condução dos assuntos públicos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - da inovação e do fomento à ampla difusão de novas tecnologias e modelos de uso e acesso; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - da adesão a padrões tecnológicos abertos que permitam a comunicação, a acessibilidade e a interoperabilidade entre aplicações e bases de dados.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5º Para os efeitos desta Lei, considera-se:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - internet: o sistema constituído do conjunto de protocolos lógicos, estruturado em escala mundial para uso público e irrestrito, com a finalidade de possibilitar a comunicação de dados entre terminais por meio de diferentes redes;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - terminal: o computador ou qualquer dispositivo que se conecte à internet;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - endereço de protocolo de internet (endereço IP): o código atribuído a um terminal de uma rede para permitir sua identificação, definido segundo parâmetros internacionais;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - administrador de sistema autônomo: a pessoa física ou jurídica que administra blocos de endereço IP específicos e o respectivo sistema autônomo de roteamento, devidamente cadastrada no ente nacional responsável pelo registro e distribuição de endereços IP geograficamente referentes ao País;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - conexão à internet: a habilitação de um terminal para envio e recebimento de pacotes de dados pela internet, mediante a atribuição ou autenticação de um endereço IP;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - registro de conexão: o conjunto de informações referentes à data e hora de início e término de uma conexão à internet, sua duração e o endereço IP utilizado pelo terminal para o envio e recebimento de pacotes de dados;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - aplicações de internet: o conjunto de funcionalidades que podem ser acessadas por meio de um terminal conectado à internet; e",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "VII - aplicações de internet - o conjunto de funcionalidades que podem ser acessadas por meio de um terminal conectado à internet; ",
+          "deleted": true
+        },
+        {
+          "text": " ",
+          "deleted": false
+        },
+        {
+          "text": " (Redação dada pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - aplicações de internet: o conjunto de funcionalidades que podem ser acessadas por meio de um terminal conectado à internet; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - registros de acesso a aplicações de internet: o conjunto de informações referentes à data e hora de uso de uma determinada aplicação de internet a partir de um determinado endereço IP.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "VIII - registros de acesso a aplicações de internet - o conjunto de informações referentes à data e à hora de uso de uma determinada aplicação de internet a partir de um determinado endereço IP; ",
+          "deleted": true
+        },
+        {
+          "text": " ",
+          "deleted": false
+        },
+        {
+          "text": " (Redação dada pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - registros de acesso a aplicações de internet: o conjunto de informações referentes à data e hora de uso de uma determinada aplicação de internet a partir de um determinado endereço IP.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX - rede social - aplicação de internet cuja principal finalidade seja o compartilhamento e a disseminação, pelos usuários, de opiniões e informações, veiculados por textos ou arquivos de imagens, sonoros ou audiovisuais, em uma única plataforma, por meio de contas conectadas ou acessíveis de forma articulada, permitida a conexão entre usuários, e que seja provida por pessoa jurídica que exerça atividade com fins econômicos e de forma organizada, mediante a oferta de serviços ao público brasileiro com, no mínimo, dez milhões de usuários registrados no País; e ",
+          "deleted": true
+        },
+        {
+          "text": " ",
+          "deleted": false
+        },
+        {
+          "text": " (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "X - moderação em redes sociais - ações dos provedores de redes sociais de exclusão, suspensão ou bloqueio da divulgação de conteúdo gerado por usuário e ações de cancelamento ou suspensão, total ou parcial, dos serviços e das funcionalidades de conta ou perfil de usuário de redes sociais. ",
+          "deleted": true
+        },
+        {
+          "text": " ",
+          "deleted": false
+        },
+        {
+          "text": " (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Não se incluem na definição de que trata o inciso IX do caput as aplicações de internet que se destinam à troca de mensagens instantâneas e às chamadas de voz, assim como aquelas que tenham como principal finalidade a viabilização do comércio de bens ou serviços. ",
+          "deleted": true
+        },
+        {
+          "text": " ",
+          "deleted": false
+        },
+        {
+          "text": " (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6º Na interpretação desta Lei serão levados em conta, além dos fundamentos, princípios e objetivos previstos, a natureza da internet, seus usos e costumes particulares e sua importância para a promoção do desenvolvimento humano, econômico, social e cultural.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DOS DIREITOS E GARANTIAS DOS USUÁRIOS",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Disposições gerais",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "(Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7º O acesso à internet é essencial ao exercício da cidadania, e ao usuário são assegurados os seguintes direitos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - inviolabilidade da intimidade e da vida privada, sua proteção e indenização pelo dano material ou moral decorrente de sua violação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - inviolabilidade e sigilo do fluxo de suas comunicações pela internet, salvo por ordem judicial, na forma da lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - inviolabilidade e sigilo de suas comunicações privadas armazenadas, salvo por ordem judicial;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - não suspensão da conexão à internet, salvo por débito diretamente decorrente de sua utilização;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - manutenção da qualidade contratada da conexão à internet;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - informações claras e completas constantes dos contratos de prestação de serviços, com detalhamento sobre o regime de proteção aos registros de conexão e aos registros de acesso a aplicações de internet, bem como sobre práticas de gerenciamento da rede que possam afetar sua qualidade;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - não fornecimento a terceiros de seus dados pessoais, inclusive registros de conexão, e de acesso a aplicações de internet, salvo mediante consentimento livre, expresso e informado ou nas hipóteses previstas em lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - informações claras e completas sobre coleta, uso, armazenamento, tratamento e proteção de seus dados pessoais, que somente poderão ser utilizados para finalidades que:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) justifiquem sua coleta;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) não sejam vedadas pela legislação; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) estejam especificadas nos contratos de prestação de serviços ou em termos de uso de aplicações de internet;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX - consentimento expresso sobre coleta, uso, armazenamento e tratamento de dados pessoais, que deverá ocorrer de forma destacada das demais cláusulas contratuais;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "X - exclusão definitiva dos dados pessoais que tiver fornecido a determinada aplicação de internet, a seu requerimento, ao término da relação entre as partes, ressalvadas as hipóteses de guarda obrigatória de registros previstas nesta Lei;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "X - exclusão definitiva dos dados pessoais que tiver fornecido a determinada aplicação de internet, a seu requerimento, ao término da relação entre as partes, ressalvadas as hipóteses de guarda obrigatória de registros previstas nesta Lei e na que dispõe sobre a proteção de dados pessoais; (Redação dada pela Lei nº 13.709, de 2018) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XI - publicidade e clareza de eventuais políticas de uso dos provedores de conexão à internet e de aplicações de internet;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XII - acessibilidade, consideradas as características físico-motoras, perceptivas, sensoriais, intelectuais e mentais do usuário, nos termos da lei; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIII - aplicação das normas de proteção e defesa do consumidor nas relações de consumo realizadas na internet.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º A garantia do direito à privacidade e à liberdade de expressão nas comunicações é condição para o pleno exercício do direito de acesso à internet.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. São nulas de pleno direito as cláusulas contratuais que violem o disposto no caput, tais como aquelas que:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - impliquem ofensa à inviolabilidade e ao sigilo das comunicações privadas, pela internet; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - em contrato de adesão, não ofereçam como alternativa ao contratante a adoção do foro brasileiro para solução de controvérsias decorrentes de serviços prestados no Brasil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Dos direitos e das garantias dos usuários de redes sociais",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "(Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º-A Aos usuários, nas relações com os provedores de redes sociais, são assegurados os seguintes direitos, sem prejuízo do disposto na Seção I deste Capítulo: (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - acesso a informações claras, públicas e objetivas sobre quaisquer políticas, procedimentos, medidas e instrumentos utilizados para fins de eventual moderação ou limitação do alcance da divulgação de conteúdo gerado pelo usuário, incluídos os critérios e os procedimentos utilizados para a decisão humana ou automatizada, ressalvados os segredos comercial e industrial; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - contraditório, ampla defesa e recurso, a serem obrigatoriamente observados nas hipóteses de moderação de conteúdo, devendo o provedor de redes sociais oferecer, no mínimo, um canal eletrônico de comunicação dedicado ao exercício desses direitos; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - restituição do conteúdo disponibilizado pelo usuário, em particular de dados pessoais, textos, imagens, dentre outros, quando houver requerimento; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - restabelecimento da conta, do perfil ou do conteúdo no mesmo estado em que se encontrava, na hipótese de moderação indevida pelo provedor de redes sociais; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - não exclusão, cancelamento ou suspensão, total ou parcial, de serviços e funcionalidades da conta ou do perfil, exceto por justa causa, observado o disposto no art. 8º-B; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - não exclusão, suspensão ou bloqueio da divulgação de conteúdo gerado pelo usuário, exceto por justa causa, observado o disposto no art. 8º-C; e (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - acesso a resumo dos termos de uso da rede social, com destaque às regras de maior significância para o usuário. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. É vedada aos provedores de redes sociais a adoção de critérios de moderação ou limitação do alcance da divulgação de conteúdo que impliquem censura de ordem política, ideológica, científica, artística ou religiosa, observado o disposto nos art. 8º-B e art. 8º-C. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º-B Em observância à liberdade de expressão, comunicação e manifestação de pensamento, a exclusão, o cancelamento ou a suspensão, total ou parcial, dos serviços e das funcionalidades da conta ou do perfil de usuário de redes sociais somente poderá ser realizado com justa causa e motivação. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Considera-se caracterizada a justa causa nas seguintes hipóteses: (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - inadimplemento do usuário; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - contas criadas com o propósito de assumir ou simular identidade de terceiros para enganar o público, ressalvados o direito ao uso de nome social e à pseudonímia e o explícito ânimo humorístico ou paródico; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - contas preponderantemente geridas por qualquer programa de computador ou tecnologia para simular ou substituir atividades humanas na distribuição de conteúdo em provedores; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - prática reiterada das condutas previstas no art. 8º-C; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - contas que ofertem produtos ou serviços que violem patente, marca registrada, direito autoral ou outros direitos de propriedade intelectual; ou (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - cumprimento de determinação judicial. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O usuário deverá ser notificado da exclusão, do cancelamento ou da suspensão, total ou parcial, dos serviços e das funcionalidades da conta ou do perfil. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º A notificação de que trata o § 2º: (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - poderá ocorrer por meio eletrônico, de acordo com as regras de uso da rede social; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - ocorrerá de forma prévia ou concomitante à exclusão, ao cancelamento ou à suspensão, total ou parcial, dos serviços e das funcionalidades da conta ou do perfil; e (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - conterá a identificação da medida adotada, a motivação da decisão e as informações sobre prazos, canais eletrônicos de comunicação e procedimentos para a contestação e a eventual revisão pelo provedor de redes sociais. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º As medidas de que trata o caput também poderão ser adotadas a requerimento do próprio usuário, de seu representante legal ou de seus herdeiros, ressalvadas as hipóteses de guarda obrigatória de registros previstas na legislação. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º-C Em observância à liberdade de expressão, comunicação e manifestação de pensamento, a exclusão, a suspensão ou o bloqueio da divulgação de conteúdo gerado por usuário somente poderá ser realizado com justa causa e motivação. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Considera-se caracterizada a justa causa nas seguintes hipóteses: (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - quando o conteúdo publicado pelo usuário estiver em desacordo com o disposto na Lei nº 8.069, de 13 de julho de 1990; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - quando a divulgação ou a reprodução configurar: (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) nudez ou representações explícitas ou implícitas de atos sexuais; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) prática, apoio, promoção ou incitação de crimes contra a vida, pedofilia, terrorismo, tráfico ou quaisquer outras infrações penais sujeitas à ação penal pública incondicionada; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) apoio, recrutamento, promoção ou ajuda a organizações criminosas ou terroristas ou a seus atos; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) prática, apoio, promoção ou incitação de atos de ameaça ou violência, inclusive por razões de discriminação ou preconceito de raça, cor, sexo, etnia, religião ou orientação sexual; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e) promoção, ensino, incentivo ou apologia à fabricação ou ao consumo, explícito ou implícito, de drogas ilícitas; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "f) prática, apoio, promoção ou incitação de atos de violência contra animais; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "g) utilização ou ensino do uso de computadores ou tecnologia da informação com o objetivo de roubar credenciais, invadir sistemas, comprometer dados pessoais ou causar danos a terceiros; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "h) prática, apoio, promoção ou incitação de atos contra a segurança pública, defesa nacional ou segurança do Estado; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "i) utilização ou ensino do uso de aplicações de internet, sítios eletrônicos ou tecnologia da informação com o objetivo de violar patente, marca registrada, direito autoral ou outros direitos de propriedade intelectual; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "j) infração às normas editadas pelo Conselho Nacional de Autorregulamentação Publicitária referentes a conteúdo ou material publicitário ou propagandístico; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "k) disseminação de vírus de software ou qualquer outro código de computador, arquivo ou programa projetado para interromper, destruir ou limitar a funcionalidade de qualquer recurso de computador; ou (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "l) comercialização de produtos impróprios ao consumo, nos termos do disposto no § 6º do art. 18 da Lei nº 8.078, de 11 de setembro de 1990; (Incluído pela Medida Provisória nº 1.068, de 2021",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - requerimento do ofendido, de seu representante legal ou de seus herdeiros, na hipótese de violação à intimidade, à privacidade, à imagem, à honra, à proteção de seus dados pessoais ou à propriedade intelectual; ou (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - cumprimento de determinação judicial. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O usuário deverá ser notificado da exclusão, da suspensão ou do bloqueio da divulgação de conteúdo por ele gerado. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º A notificação de que trata o § 2º: (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - poderá ocorrer por meio eletrônico, de acordo com as regras de uso da rede social; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - ocorrerá de forma prévia ou concomitante à exclusão, à suspensão ou ao bloqueio da divulgação de conteúdo; e (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - conterá a identificação da medida adotada, a motivação da decisão e as informações sobre prazos, canais eletrônicos de comunicação e procedimentos para a contestação e a eventual revisão pelo provedor de redes sociais. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º As medidas de que trata o caput também poderão ser adotadas a requerimento do próprio usuário, ressalvadas as hipóteses de guarda obrigatória de registros previstas na legislação. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º-D Para aplicação do disposto nos art. 8º-B e art. 8º-C, será considerada motivada a decisão que: (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - indicar a parte específica do contrato de prestação de serviços ou do termo de uso relativo aos serviços fornecidos pelo provedor de aplicações de internet que foi violada; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - especificar a postagem ou a conduta considerada afrontosa ao contrato de prestação de serviços ou ao termo de uso; e (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - informar o fundamento jurídico da decisão. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DA PROVISÃO DE CONEXÃO E DE APLICAÇÕES DE INTERNET",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Neutralidade de Rede",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 9º O responsável pela transmissão, comutação ou roteamento tem o dever de tratar de forma isonômica quaisquer pacotes de dados, sem distinção por conteúdo, origem e destino, serviço, terminal ou aplicação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A discriminação ou degradação do tráfego será regulamentada nos termos das atribuições privativas do Presidente da República previstas no inciso IV do art. 84 da Constituição Federal, para a fiel execução desta Lei, ouvidos o Comitê Gestor da Internet e a Agência Nacional de Telecomunicações, e somente poderá decorrer de:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - requisitos técnicos indispensáveis à prestação adequada dos serviços e aplicações; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - priorização de serviços de emergência.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Na hipótese de discriminação ou degradação do tráfego prevista no § 1º , o responsável mencionado no caput deve:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - abster-se de causar dano aos usuários, na forma do art. 927 da Lei nº 10.406, de 10 de janeiro de 2002 - Código Civil;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - agir com proporcionalidade, transparência e isonomia;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - informar previamente de modo transparente, claro e suficientemente descritivo aos seus usuários sobre as práticas de gerenciamento e mitigação de tráfego adotadas, inclusive as relacionadas à segurança da rede; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - oferecer serviços em condições comerciais não discriminatórias e abster-se de praticar condutas anticoncorrenciais.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Na provisão de conexão à internet, onerosa ou gratuita, bem como na transmissão, comutação ou roteamento, é vedado bloquear, monitorar, filtrar ou analisar o conteúdo dos pacotes de dados, respeitado o disposto neste artigo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Proteção aos Registros, aos Dados Pessoais e às Comunicações Privadas",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 10. A guarda e a disponibilização dos registros de conexão e de acesso a aplicações de internet de que trata esta Lei, bem como de dados pessoais e do conteúdo de comunicações privadas, devem atender à preservação da intimidade, da vida privada, da honra e da imagem das partes direta ou indiretamente envolvidas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O provedor responsável pela guarda somente será obrigado a disponibilizar os registros mencionados no caput, de forma autônoma ou associados a dados pessoais ou a outras informações que possam contribuir para a identificação do usuário ou do terminal, mediante ordem judicial, na forma do disposto na Seção IV deste Capítulo, respeitado o disposto no art. 7º .",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O conteúdo das comunicações privadas somente poderá ser disponibilizado mediante ordem judicial, nas hipóteses e na forma que a lei estabelecer, respeitado o disposto nos incisos II e III do art. 7º .",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º O disposto no caput não impede o acesso aos dados cadastrais que informem qualificação pessoal, filiação e endereço, na forma da lei, pelas autoridades administrativas que detenham competência legal para a sua requisição.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º As medidas e os procedimentos de segurança e de sigilo devem ser informados pelo responsável pela provisão de serviços de forma clara e atender a padrões definidos em regulamento, respeitado seu direito de confidencialidade quanto a segredos empresariais.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 11. Em qualquer operação de coleta, armazenamento, guarda e tratamento de registros, de dados pessoais ou de comunicações por provedores de conexão e de aplicações de internet em que pelo menos um desses atos ocorra em território nacional, deverão ser obrigatoriamente respeitados a legislação brasileira e os direitos à privacidade, à proteção dos dados pessoais e ao sigilo das comunicações privadas e dos registros.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O disposto no caput aplica-se aos dados coletados em território nacional e ao conteúdo das comunicações, desde que pelo menos um dos terminais esteja localizado no Brasil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O disposto no caput aplica-se mesmo que as atividades sejam realizadas por pessoa jurídica sediada no exterior, desde que oferte serviço ao público brasileiro ou pelo menos uma integrante do mesmo grupo econômico possua estabelecimento no Brasil.",
+          "deleted": true
+        },
+        {
+          "text": " ",
+          "deleted": false
+        },
+        {
+          "text": " (Revogado pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O disposto no caput aplica-se mesmo que as atividades sejam realizadas por pessoa jurídica sediada no exterior, desde que oferte serviço ao público brasileiro ou pelo menos uma integrante do mesmo grupo econômico possua estabelecimento no Brasil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Os provedores de conexão e de aplicações de internet deverão prestar, na forma da regulamentação, informações que permitam a verificação quanto ao cumprimento da legislação brasileira referente à coleta, à guarda, ao armazenamento ou ao tratamento de dados, bem como quanto ao respeito à privacidade e ao sigilo de comunicações.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º Decreto regulamentará o procedimento para apuração de infrações ao disposto neste artigo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 12. Sem prejuízo das demais sanções cíveis, criminais ou administrativas, as infrações às normas previstas nos arts. 10 e 11 ficam sujeitas, conforme o caso, às seguintes sanções, aplicadas de forma isolada ou cumulativa: ",
+          "deleted": true
+        },
+        {
+          "text": " (Revogado pela Medida Provisória nº 1.068, de 2021) (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - advertência, com indicação de prazo para adoção de medidas corretivas; ",
+          "deleted": true
+        },
+        {
+          "text": " (Revogado pela Medida Provisória nº 1.068, de 2021) (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - multa de até 10% (dez por cento) do faturamento do grupo econômico no Brasil no seu último exercício, excluídos os tributos, considerados a condição econômica do infrator e o princípio da proporcionalidade entre a gravidade da falta e a intensidade da sanção;",
+          "deleted": true
+        },
+        {
+          "text": " (Revogado pela Medida Provisória nº 1.068, de 2021) (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - suspensão temporária das atividades que envolvam os atos previstos no art. 11; ou",
+          "deleted": true
+        },
+        {
+          "text": " (Revogado pela Medida Provisória nº 1.068, de 2021) (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - proibição de exercício das atividades que envolvam os atos previstos no art. 11. ",
+          "deleted": true
+        },
+        {
+          "text": " (Revogado pela Medida Provisória nº 1.068, de 2021) (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Tratando-se de empresa estrangeira, responde solidariamente pelo pagamento da multa de que trata o caput sua filial, sucursal, escritório ou estabelecimento situado no País. ",
+          "deleted": true
+        },
+        {
+          "text": " (Revogado pela Medida Provisória nº 1.068, de 2021) (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 12. Sem prejuízo das demais sanções cíveis, criminais ou administrativas, as infrações às normas previstas nos arts. 10 e 11 ficam sujeitas, conforme o caso, às seguintes sanções, aplicadas de forma isolada ou cumulativa:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - advertência, com indicação de prazo para adoção de medidas corretivas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - multa de até 10% (dez por cento) do faturamento do grupo econômico no Brasil no seu último exercício, excluídos os tributos, considerados a condição econômica do infrator e o princípio da proporcionalidade entre a gravidade da falta e a intensidade da sanção;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - suspensão temporária das atividades que envolvam os atos previstos no art. 11; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - proibição de exercício das atividades que envolvam os atos previstos no art. 11.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Tratando-se de empresa estrangeira, responde solidariamente pelo pagamento da multa de que trata o caput sua filial, sucursal, escritório ou estabelecimento situado no País.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subseção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Guarda de Registros de Conexão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 13. Na provisão de conexão à internet, cabe ao administrador de sistema autônomo respectivo o dever de manter os registros de conexão, sob sigilo, em ambiente controlado e de segurança, pelo prazo de 1 (um) ano, nos termos do regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A responsabilidade pela manutenção dos registros de conexão não poderá ser transferida a terceiros.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A autoridade policial ou administrativa ou o Ministério Público poderá requerer cautelarmente que os registros de conexão sejam guardados por prazo superior ao previsto no caput.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Na hipótese do § 2º , a autoridade requerente terá o prazo de 60 (sessenta) dias, contados a partir do requerimento, para ingressar com o pedido de autorização judicial de acesso aos registros previstos no caput.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º O provedor responsável pela guarda dos registros deverá manter sigilo em relação ao requerimento previsto no § 2º , que perderá sua eficácia caso o pedido de autorização judicial seja indeferido ou não tenha sido protocolado no prazo previsto no § 3º .",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5º Em qualquer hipótese, a disponibilização ao requerente dos registros de que trata este artigo deverá ser precedida de autorização judicial, conforme disposto na Seção IV deste Capítulo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 6º Na aplicação de sanções pelo descumprimento ao disposto neste artigo, serão considerados a natureza e a gravidade da infração, os danos dela resultantes, eventual vantagem auferida pelo infrator, as circunstâncias agravantes, os antecedentes do infrator e a reincidência.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subseção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Guarda de Registros de Acesso a Aplicações de Internet na Provisão de Conexão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 14. Na provisão de conexão, onerosa ou gratuita, é vedado guardar os registros de acesso a aplicações de internet.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subseção III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Guarda de Registros de Acesso a Aplicações de Internet na Provisão de Aplicações",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 15. O provedor de aplicações de internet constituído na forma de pessoa jurídica e que exerça essa atividade de forma organizada, profissionalmente e com fins econômicos deverá manter os respectivos registros de acesso a aplicações de internet, sob sigilo, em ambiente controlado e de segurança, pelo prazo de 6 (seis) meses, nos termos do regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Ordem judicial poderá obrigar, por tempo certo, os provedores de aplicações de internet que não estão sujeitos ao disposto no caput a guardarem registros de acesso a aplicações de internet, desde que se trate de registros relativos a fatos específicos em período determinado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A autoridade policial ou administrativa ou o Ministério Público poderão requerer cautelarmente a qualquer provedor de aplicações de internet que os registros de acesso a aplicações de internet sejam guardados, inclusive por prazo superior ao previsto no caput, observado o disposto nos §§ 3º e 4º do art. 13.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Em qualquer hipótese, a disponibilização ao requerente dos registros de que trata este artigo deverá ser precedida de autorização judicial, conforme disposto na Seção IV deste Capítulo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º Na aplicação de sanções pelo descumprimento ao disposto neste artigo, serão considerados a natureza e a gravidade da infração, os danos dela resultantes, eventual vantagem auferida pelo infrator, as circunstâncias agravantes, os antecedentes do infrator e a reincidência.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 16. Na provisão de aplicações de internet, onerosa ou gratuita, é vedada a guarda:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - dos registros de acesso a outras aplicações de internet sem que o titular dos dados tenha consentido previamente, respeitado o disposto no art. 7º ; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - de dados pessoais que sejam excessivos em relação à finalidade para a qual foi dado consentimento pelo seu titular.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "II - de dados pessoais que sejam excessivos em relação à finalidade para a qual foi dado consentimento pelo seu titular, exceto nas hipóteses previstas na Lei que dispõe sobre a proteção de dados pessoais. (Redação dada pela Lei nº 13.709, de 2018) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 17. Ressalvadas as hipóteses previstas nesta Lei, a opção por não guardar os registros de acesso a aplicações de internet não implica responsabilidade sobre danos decorrentes do uso desses serviços por terceiros.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Responsabilidade por Danos Decorrentes de Conteúdo Gerado por Terceiros",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 18. O provedor de conexão à internet não será responsabilizado civilmente por danos decorrentes de conteúdo gerado por terceiros.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 19. Com o intuito de assegurar a liberdade de expressão e impedir a censura, o provedor de aplicações de internet somente poderá ser responsabilizado civilmente por danos decorrentes de conteúdo gerado por terceiros se, após ordem judicial específica, não tomar as providências para, no âmbito e nos limites técnicos do seu serviço e dentro do prazo assinalado, tornar indisponível o conteúdo apontado como infringente, ressalvadas as disposições legais em contrário.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A ordem judicial de que trata o caput deverá conter, sob pena de nulidade, identificação clara e específica do conteúdo apontado como infringente, que permita a localização inequívoca do material.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A aplicação do disposto neste artigo para infrações a direitos de autor ou a direitos conexos depende de previsão legal específica, que deverá respeitar a liberdade de expressão e demais garantias previstas no art. 5º da Constituição Federal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º As causas que versem sobre ressarcimento por danos decorrentes de conteúdos disponibilizados na internet relacionados à honra, à reputação ou a direitos de personalidade, bem como sobre a indisponibilização desses conteúdos por provedores de aplicações de internet, poderão ser apresentadas perante os juizados especiais.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º O juiz, inclusive no procedimento previsto no § 3º , poderá antecipar, total ou parcialmente, os efeitos da tutela pretendida no pedido inicial, existindo prova inequívoca do fato e considerado o interesse da coletividade na disponibilização do conteúdo na internet, desde que presentes os requisitos de verossimilhança da alegação do autor e de fundado receio de dano irreparável ou de difícil reparação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 20. Sempre que tiver informações de contato do usuário diretamente responsável pelo conteúdo a que se refere o art. 19, caberá ao provedor de aplicações de internet comunicar-lhe os motivos e informações relativos à indisponibilização de conteúdo, com informações que permitam o contraditório e a ampla defesa em juízo, salvo expressa previsão legal ou expressa determinação judicial fundamentada em contrário.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Quando solicitado pelo usuário que disponibilizou o conteúdo tornado indisponível, o provedor de aplicações de internet que exerce essa atividade de forma organizada, profissionalmente e com fins econômicos substituirá o conteúdo tornado indisponível pela motivação ou pela ordem judicial que deu fundamento à indisponibilização.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 21. O provedor de aplicações de internet que disponibilize conteúdo gerado por terceiros será responsabilizado subsidiariamente pela violação da intimidade decorrente da divulgação, sem autorização de seus participantes, de imagens, de vídeos ou de outros materiais contendo cenas de nudez ou de atos sexuais de caráter privado quando, após o recebimento de notificação pelo participante ou seu representante legal, deixar de promover, de forma diligente, no âmbito e nos limites técnicos do seu serviço, a indisponibilização desse conteúdo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A notificação prevista no caput deverá conter, sob pena de nulidade, elementos que permitam a identificação específica do material apontado como violador da intimidade do participante e a verificação da legitimidade para apresentação do pedido.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção IV",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Requisição Judicial de Registros",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 22. A parte interessada poderá, com o propósito de formar conjunto probatório em processo judicial cível ou penal, em caráter incidental ou autônomo, requerer ao juiz que ordene ao responsável pela guarda o fornecimento de registros de conexão ou de registros de acesso a aplicações de internet.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Sem prejuízo dos demais requisitos legais, o requerimento deverá conter, sob pena de inadmissibilidade:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - fundados indícios da ocorrência do ilícito;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - justificativa motivada da utilidade dos registros solicitados para fins de investigação ou instrução probatória; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - período ao qual se referem os registros.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 23. Cabe ao juiz tomar as providências necessárias à garantia do sigilo das informações recebidas e à preservação da intimidade, da vida privada, da honra e da imagem do usuário, podendo determinar segredo de justiça, inclusive quanto aos pedidos de guarda de registro.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO IV",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DA ATUAÇÃO DO PODER PÚBLICO",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 24. Constituem diretrizes para a atuação da União, dos Estados, do Distrito Federal e dos Municípios no desenvolvimento da internet no Brasil:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - estabelecimento de mecanismos de governança multiparticipativa, transparente, colaborativa e democrática, com a participação do governo, do setor empresarial, da sociedade civil e da comunidade acadêmica;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - promoção da racionalização da gestão, expansão e uso da internet, com participação do Comitê Gestor da internet no Brasil;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - promoção da racionalização e da interoperabilidade tecnológica dos serviços de governo eletrônico, entre os diferentes Poderes e âmbitos da Federação, para permitir o intercâmbio de informações e a celeridade de procedimentos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - promoção da interoperabilidade entre sistemas e terminais diversos, inclusive entre os diferentes âmbitos federativos e diversos setores da sociedade;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - adoção preferencial de tecnologias, padrões e formatos abertos e livres;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - publicidade e disseminação de dados e informações públicos, de forma aberta e estruturada;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - otimização da infraestrutura das redes e estímulo à implantação de centros de armazenamento, gerenciamento e disseminação de dados no País, promovendo a qualidade técnica, a inovação e a difusão das aplicações de internet, sem prejuízo à abertura, à neutralidade e à natureza participativa;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - desenvolvimento de ações e programas de capacitação para uso da internet;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX - promoção da cultura e da cidadania; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "X - prestação de serviços públicos de atendimento ao cidadão de forma integrada, eficiente, simplificada e por múltiplos canais de acesso, inclusive remotos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 25. As aplicações de internet de entes do poder público devem buscar:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - compatibilidade dos serviços de governo eletrônico com diversos terminais, sistemas operacionais e aplicativos para seu acesso;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - acessibilidade a todos os interessados, independentemente de suas capacidades físico-motoras, perceptivas, sensoriais, intelectuais, mentais, culturais e sociais, resguardados os aspectos de sigilo e restrições administrativas e legais;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - compatibilidade tanto com a leitura humana quanto com o tratamento automatizado das informações;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - facilidade de uso dos serviços de governo eletrônico; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - fortalecimento da participação social nas políticas públicas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 26. O cumprimento do dever constitucional do Estado na prestação da educação, em todos os níveis de ensino, inclui a capacitação, integrada a outras práticas educacionais, para o uso seguro, consciente e responsável da internet como ferramenta para o exercício da cidadania, a promoção da cultura e o desenvolvimento tecnológico.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 27. As iniciativas públicas de fomento à cultura digital e de promoção da internet como ferramenta social devem:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - promover a inclusão digital;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - buscar reduzir as desigualdades, sobretudo entre as diferentes regiões do País, no acesso às tecnologias da informação e comunicação e no seu uso; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - fomentar a produção e circulação de conteúdo nacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 28. O Estado deve, periodicamente, formular e fomentar estudos, bem como fixar metas, estratégias, planos e cronogramas, referentes ao uso e desenvolvimento da internet no País.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO IV-A",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "DAS SANÇÕES",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "(Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 28-A. Sem prejuízo das demais sanções cíveis, criminais ou administrativas, as infrações às normas previstas nos art. 8º-A, art. 8º-B, art. 8º-C, art. 10 e art. 11 ficam sujeitas, conforme o caso, às seguintes sanções: (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - advertência, com indicação de prazo para adoção de medidas corretivas; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - multa de até dez por cento do faturamento do grupo econômico no País em seu último exercício, excluídos os tributos, considerados a condição econômica do infrator e o princípio da proporcionalidade entre a gravidade da falta e a intensidade da sanção; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - multa diária, observado o limite total a que se refere o inciso II; (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - suspensão temporária das atividades que envolvam os atos previstos no art. 11; ou (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - proibição de exercício das atividades que envolvam os atos previstos no art. 11. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Na hipótese de empresa estrangeira, responde solidariamente pelo pagamento da multa de que trata o caput a filial, a sucursal, o escritório ou o estabelecimento situado no País. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º As sanções previstas neste artigo serão aplicadas pela autoridade administrativa, no âmbito de suas competências, isolada ou cumulativamente, inclusive por medida cautelar, antecedente ou incidente de procedimento administrativo. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º As sanções previstas neste artigo serão aplicadas de forma proporcional, de acordo com as peculiaridades do caso concreto, e dependerão de procedimento administrativo, assegurados a ampla defesa e o contraditório. (Incluído pela Medida Provisória nº 1.068, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " (Rejeitada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO V",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DISPOSIÇÕES FINAIS",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 29. O usuário terá a opção de livre escolha na utilização de programa de computador em seu terminal para exercício do controle parental de conteúdo entendido por ele como impróprio a seus filhos menores, desde que respeitados os princípios desta Lei e da Lei nº 8.069, de 13 de julho de 1990 - Estatuto da Criança e do Adolescente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Cabe ao poder público, em conjunto com os provedores de conexão e de aplicações de internet e a sociedade civil, promover a educação e fornecer informações sobre o uso dos programas de computador previstos no caput, bem como para a definição de boas práticas para a inclusão digital de crianças e adolescentes.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 30. A defesa dos interesses e dos direitos estabelecidos nesta Lei poderá ser exercida em juízo, individual ou coletivamente, na forma da lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 31. Até a entrada em vigor da lei específica prevista no § 2º do art. 19, a responsabilidade do provedor de aplicações de internet por danos decorrentes de conteúdo gerado por terceiros, quando se tratar de infração a direitos de autor ou a direitos conexos, continuará a ser disciplinada pela legislação autoral vigente aplicável na data da entrada em vigor desta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 32. Esta Lei entra em vigor após decorridos 60 (sessenta) dias de sua publicação oficial.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 23 de abril de 2014; 193º da Independência e 126º da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DILMA ROUSSEFF",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "José Eduardo Cardozo",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Miriam Belchior",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Paulo Bernardo Silva",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Clélio Campolina Diniz",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 24.4.2014",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "id": "minuto-seguinte",
+  "name": "Lei do Minuto Seguinte",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12845.htm",
+  "captured_at": "2026-12-21T16:58:39+00:00",
+  "raw_sha256": "14f00c266f0212caa9753fef54e34a797039d3f06844b69935fe0df3c93c973f",
+  "semantic_sha256": "dabe7bdd6110f11f3c14050b0136b6bf612944ab4767d96940b78327dd7089a1",
+  "article_counts": {
+    "main": 4
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI Nº 12.845, DE 1º DE AGOSTO DE 2013.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dispõe sobre o atendimento obrigatório e integral de pessoas em situação de violência sexual.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "A PRESIDENTA DA REPÚBLICA Faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º Os hospitais devem oferecer às vítimas de violência sexual atendimento emergencial, integral e multidisciplinar, visando ao controle e ao tratamento dos agravos físicos e psíquicos decorrentes de violência sexual, e encaminhamento, se for o caso, aos serviços de assistência social.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º Considera-se violência sexual, para os efeitos desta Lei, qualquer forma de atividade sexual não consentida.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3º O atendimento imediato, obrigatório em todos os hospitais integrantes da rede do SUS, compreende os seguintes serviços:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - diagnóstico e tratamento das lesões físicas no aparelho genital e nas demais áreas afetadas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - amparo médico, psicológico e social imediatos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - facilitação do registro da ocorrência e encaminhamento ao órgão de medicina legal e às delegacias especializadas com informações que possam ser úteis à identificação do agressor e à comprovação da violência sexual;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - profilaxia da gravidez;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - profilaxia das Doenças Sexualmente Transmissíveis - DST;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - coleta de material para realização do exame de HIV para posterior acompanhamento e terapia;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - fornecimento de informações às vítimas sobre os direitos legais e sobre todos os serviços sanitários disponíveis.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII – coleta de material para exame toxicológico, se indicado; (Incluído pela Lei nº 15.516, de 2026)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX – comunicação obrigatória à autoridade policial, no prazo de 24 (vinte e quatro) horas, dos casos em que houver indícios ou confirmação de violência sexual, para as providências cabíveis e para fins estatísticos. (Incluído pela Lei nº 15.516, de 2026)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Os serviços de que trata esta Lei são prestados de forma gratuita aos que deles necessitarem.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º No tratamento das lesões, caberá ao médico preservar materiais que possam ser coletados no exame médico legal.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 2º No tratamento das lesões, o médico deverá coletar e preservar materiais que possam compor o corpo de delito. (Redação dada pela Lei nº 15.516, de 2026)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Cabe ao órgão de medicina legal o exame de DNA para identificação do agressor.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Caberá aos órgãos de perícia oficial de natureza criminal realizar o exame de DNA para identificação do agressor e inclusão no Banco Nacional de Perfis Genéticos, ainda que não identificado. (Redação dada pela Lei nº 15.516, de 2026)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º Os órgãos de perícia oficial de natureza criminal deverão capacitar os médicos dos serviços de saúde para o protocolo de atendimento e coleta de vestígios de que trata o § 2º deste artigo. (Incluído pela Lei nº 15.516, de 2026)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4º Esta Lei entra em vigor após decorridos 90 (noventa) dias de sua publicação oficial.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 1º de agosto de 2013; 192º da Independência e 125º da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DILMA ROUSSEFF",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "José Eduardo Cardozo",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Alexandre Rocha Santos Padilha",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Eleonora Menicucci de Oliveira",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Maria do Rosário Nunes",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 2.8.2013",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

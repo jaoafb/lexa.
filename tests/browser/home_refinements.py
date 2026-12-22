@@ -15,7 +15,7 @@ try:
   for width,height in [(1366,768),(375,812),(320,700)]:
    context=browser.new_context(viewport={'width':width,'height':height},service_workers='block');page=context.new_page();requested=[]
    page.on('pageerror',lambda error:errors.append(str(error)));page.on('request',lambda request:requested.append(request.url))
-   page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(14)
+   page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(118)
    assert not [url for url in requested if '/data/' in url]
    expect(page.locator('.legislative-indicator')).to_have_count(1 if recent else 0)
    for query,code,article in [('Art. 5 CF','cf','5'),('Art. 186 CC','civil','186'),('SV 13','sv','13')]:
@@ -31,17 +31,20 @@ try:
    page.locator('#library-search').fill('Art. 99999 CF')
    expect(page.locator('#quick-reference')).to_contain_text('Referência não encontrada')
    expect(page.locator('#quick-reference a')).to_have_count(0);expect(page.locator('#cards a')).to_have_count(0)
-   page.locator('#library-search').fill('art. 5º');expect(page.locator('#quick-reference a')).to_have_count(13)
+   page.locator('#library-search').fill('art. 5º');expect(page.locator('#quick-reference a')).to_have_count(114)
    hrefs=page.locator('#quick-reference a').evaluate_all('(links)=>links.map(link=>link.getAttribute("href"))')
    assert len(set(hrefs))==len(hrefs);assert page.locator('#cards a').count()==0
-   page.locator('#library-search').fill('dignidade');expect(page.locator('.text-result-group')).to_have_count(12)
-   expect(page.locator('#library-results')).to_contain_text('52 entradas')
+   page.locator('#library-search').fill('dignidade');expect(page.locator('.text-result-group')).to_have_count(34)
+   expect(page.locator('#library-results')).to_contain_text('99 entradas')
    assert page.locator('#quick-reference').is_hidden()
-   page.locator('#library-search').fill('');expect(page.locator('#cards .code-card')).to_have_count(14)
+   page.locator('#library-search').fill('');expect(page.locator('#cards .code-card')).to_have_count(118)
    page.locator('#library-search').fill('Art. 186 CC');expect(page.locator('#quick-reference a')).to_have_count(1)
    page.screenshot(path=artifact_path(f'lexa-ux2-reference-{width}.png'))
    if recent:
     page.locator('.legislative-indicator').click()
+    page.locator('.update-event').first.wait_for()
+    while page.locator('.article-change').count()==0 and page.locator('#history-more').is_visible():
+     page.locator('#history-more').click()
     expect(page.locator('.article-change')).not_to_have_count(0)
     page.goto(base);expect(page.locator('.legislative-indicator')).to_have_count(1)
     page.reload();expect(page.locator('.legislative-indicator')).to_have_count(1)

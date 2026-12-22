@@ -115,5 +115,1008 @@
     "id": "clt",
     "last_article": 922,
     "content_start": "CONSOLIDAÇÃO DAS LEIS DO TRABALHO"
+  },
+  {
+    "id": "ctb",
+    "name": "Código de Trânsito Brasileiro",
+    "url": "https://www.planalto.gov.br/ccivil_03/Leis/L9503.htm",
+    "identity": "9.503",
+    "last_article": 341,
+    "min_characters": 200000
+  },
+  {
+    "id": "eleitoral",
+    "name": "Código Eleitoral",
+    "url": "https://www.planalto.gov.br/ccivil_03/Leis/L4737.htm",
+    "identity": "4.737",
+    "last_article": 383,
+    "min_characters": 150000,
+    "daily_camara": false
+  },
+  {
+    "id": "florestal",
+    "name": "Código Florestal",
+    "url": "https://www.planalto.gov.br/ccivil_03/_Ato2011-2014/2012/Lei/L12651.htm",
+    "identity": "12.651",
+    "last_article": 84,
+    "min_characters": 80000,
+    "daily_camara": false
+  },
+  {
+    "id": "cpm",
+    "name": "Código Penal Militar",
+    "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del1001.htm",
+    "identity": "1.001",
+    "last_article": 410,
+    "min_characters": 120000,
+    "daily_camara": false
+  },
+  {
+    "id": "cppm",
+    "name": "Código de Processo Penal Militar",
+    "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del1002.htm",
+    "identity": "1.002",
+    "last_article": 718,
+    "min_characters": 180000,
+    "daily_camara": false
+  },
+  {
+    "id": "lpi",
+    "name": "Código de Propriedade Industrial",
+    "url": "https://www.planalto.gov.br/ccivil_03/Leis/L9279.htm",
+    "identity": "9.279",
+    "last_article": 244,
+    "min_characters": 60000,
+    "daily_camara": false
+  },
+  {
+    "id": "cba",
+    "name": "Código Brasileiro de Aeronáutica",
+    "url": "https://www.planalto.gov.br/ccivil_03/Leis/L7565.htm",
+    "identity": "7.565",
+    "last_article": 324,
+    "min_characters": 120000,
+    "daily_camara": false
+  },
+  {
+    "id": "mineracao",
+    "name": "Código de Mineração",
+    "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/Del0227compilado.htm",
+    "identity": "227",
+    "last_article": 98,
+    "min_characters": 50000,
+    "daily_camara": false
+  },
+  {
+    "id": "aguas",
+    "name": "Código de Águas",
+    "url": "https://www.planalto.gov.br/ccivil_03/decreto/D24643.htm",
+    "identity": "24.643",
+    "last_article": 205,
+    "min_characters": 45000,
+    "daily_camara": false
+  },
+  {
+    "id": "telecomunicacoes",
+    "name": "Código Brasileiro de Telecomunicações",
+    "url": "https://www.planalto.gov.br/ccivil_03/Leis/L4117.htm",
+    "identity": "4.117",
+    "last_article": 129,
+    "min_characters": 70000,
+    "daily_camara": false
+  },
+  {
+    "id": "fauna",
+    "name": "Código de Caça (Proteção à Fauna)",
+    "url": "https://www.planalto.gov.br/ccivil_03/Leis/L5197.htm",
+    "identity": "5.197",
+    "last_article": 38,
+    "min_characters": 10000,
+    "daily_camara": false
+  },
+  {
+    "id": "sanitario-df",
+    "name": "Código Sanitário do Distrito Federal",
+    "url": "https://www.planalto.gov.br/ccivil_03/Leis/L5027.htm",
+    "identity": "5.027",
+    "last_article": 101,
+    "min_characters": 15000,
+    "daily_camara": false
+  },
+  {
+    "id": "conduta-aaf",
+    "name": "Código de Conduta da Alta Administração Federal",
+    "url": "https://www.planalto.gov.br/ccivil_03/codigos/codi_Conduta/Cod_conduta.htm",
+    "identity": "CÓDIGO DE CONDUTA DA ALTA ADMINISTRAÇÃO FEDERAL",
+    "last_article": 19,
+    "min_characters": 10000,
+    "daily_camara": false
+  },
+  {
+    "id": "eoab",
+    "name": "Estatuto da Advocacia e da OAB",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8906.htm",
+    "identity": "8.906",
+    "last_article": 87,
+    "min_characters": 50000,
+    "daily_camara": false
+  },
+  {
+    "id": "cidade",
+    "name": "Estatuto da Cidade",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm",
+    "identity": "10.257",
+    "last_article": 58,
+    "min_characters": 30000,
+    "daily_camara": false
+  },
+  {
+    "id": "desarmamento",
+    "name": "Estatuto do Desarmamento",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm",
+    "identity": "10.826",
+    "last_article": 37,
+    "min_characters": 30000,
+    "daily_camara": false
+  },
+  {
+    "id": "migracao",
+    "name": "Lei de Migração",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13445.htm",
+    "identity": "13.445",
+    "last_article": 125,
+    "min_characters": 50000,
+    "quoted_amendments": [
+      [
+        115,
+        232,
+        232
+      ]
+    ],
+    "daily_camara": false
+  },
+  {
+    "id": "idoso",
+    "name": "Estatuto da Pessoa Idosa",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm",
+    "identity": "10.741",
+    "last_article": 118,
+    "min_characters": 50000,
+    "daily_camara": false
+  },
+  {
+    "id": "igualdade-racial",
+    "name": "Estatuto da Igualdade Racial",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12288.htm",
+    "identity": "12.288",
+    "last_article": 65,
+    "min_characters": 20000,
+    "daily_camara": false
+  },
+  {
+    "id": "indio",
+    "name": "Estatuto do Índio",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6001.htm",
+    "identity": "6.001",
+    "last_article": 68,
+    "min_characters": 15000,
+    "daily_camara": false
+  },
+  {
+    "id": "juventude",
+    "name": "Estatuto da Juventude",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12852.htm",
+    "identity": "12.852",
+    "last_article": 48,
+    "min_characters": 20000,
+    "daily_camara": false
+  },
+  {
+    "id": "metropole",
+    "name": "Estatuto da Metrópole",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13089.htm",
+    "identity": "13.089",
+    "last_article": 25,
+    "min_characters": 15000,
+    "daily_camara": false
+  },
+  {
+    "id": "militares",
+    "name": "Estatuto dos Militares",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6880.htm",
+    "identity": "6.880",
+    "last_article": 160,
+    "min_characters": 80000,
+    "daily_camara": false
+  },
+  {
+    "id": "museus",
+    "name": "Estatuto dos Museus",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l11904.htm",
+    "identity": "11.904",
+    "last_article": 70,
+    "min_characters": 15000,
+    "daily_camara": false
+  },
+  {
+    "id": "microempresa",
+    "name": "Estatuto Nacional da Microempresa e da Empresa de Pequeno Porte",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "identity": "123",
+    "last_article": 89,
+    "min_characters": 150000,
+    "daily_camara": false
+  },
+  {
+    "id": "pessoa-cancer",
+    "name": "Estatuto da Pessoa com Câncer",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14238.htm",
+    "identity": "14.238",
+    "last_article": 15,
+    "min_characters": 6000,
+    "daily_camara": false
+  },
+  {
+    "id": "pcd",
+    "name": "Estatuto da Pessoa com Deficiência",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm",
+    "identity": "13.146",
+    "last_article": 127,
+    "min_characters": 60000,
+    "quoted_amendments": [
+      [
+        116,
+        1783,
+        1783
+      ]
+    ],
+    "daily_camara": false
+  },
+  {
+    "id": "refugiados",
+    "name": "Estatuto dos Refugiados",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9474.htm",
+    "identity": "9.474",
+    "last_article": 49,
+    "min_characters": 10000,
+    "daily_camara": false
+  },
+  {
+    "id": "terra",
+    "name": "Estatuto da Terra",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l4504.htm",
+    "identity": "4.504",
+    "last_article": 128,
+    "min_characters": 70000,
+    "daily_camara": false
+  },
+  {
+    "id": "lindb",
+    "name": "Lei de Introdução às Normas do Direito Brasileiro",
+    "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm",
+    "identity": "4.657",
+    "last_article": 30,
+    "min_characters": 8624,
+    "daily_camara": false
+  },
+  {
+    "id": "inquilinato",
+    "name": "Lei do Inquilinato",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+    "identity": "8.245",
+    "last_article": 90,
+    "min_characters": 29995,
+    "daily_camara": false
+  },
+  {
+    "id": "lgpd",
+    "name": "Lei Geral de Proteção de Dados",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+    "identity": "13.709",
+    "last_article": 65,
+    "min_characters": 53153,
+    "daily_camara": false
+  },
+  {
+    "id": "registros-publicos",
+    "name": "Lei de Registros Públicos",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+    "identity": "6.015",
+    "last_article": 299,
+    "min_characters": 113373,
+    "daily_camara": false
+  },
+  {
+    "id": "alimentos",
+    "name": "Lei de Alimentos",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l5478.htm",
+    "identity": "5.478",
+    "last_article": 29,
+    "min_characters": 6990,
+    "quoted_amendments": [
+      [
+        19,
+        921,
+        921
+      ]
+    ],
+    "daily_camara": false
+  },
+  {
+    "id": "bem-familia",
+    "name": "Lei do Bem de Família",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8009.htm",
+    "identity": "8.009",
+    "last_article": 8,
+    "min_characters": 2372,
+    "daily_camara": false
+  },
+  {
+    "id": "marco-civil",
+    "name": "Marco Civil da Internet",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm",
+    "identity": "12.965",
+    "last_article": 32,
+    "min_characters": 21549,
+    "daily_camara": false
+  },
+  {
+    "id": "direitos-autorais",
+    "name": "Lei de Direitos Autorais",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+    "identity": "9.610",
+    "last_article": 115,
+    "min_characters": 36002,
+    "daily_camara": false
+  },
+  {
+    "id": "adi-adc",
+    "name": "Lei da ADI e ADC",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9868.htm",
+    "identity": "9.868",
+    "last_article": 31,
+    "min_characters": 9912,
+    "daily_camara": false
+  },
+  {
+    "id": "adpf",
+    "name": "Lei da ADPF",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9882.htm",
+    "identity": "9.882",
+    "last_article": 14,
+    "min_characters": 2988,
+    "daily_camara": false
+  },
+  {
+    "id": "mandado-seguranca",
+    "name": "Lei do Mandado de Segurança",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm",
+    "identity": "12.016",
+    "last_article": 29,
+    "min_characters": 7789,
+    "daily_camara": false
+  },
+  {
+    "id": "mandado-injuncao",
+    "name": "Lei do Mandado de Injunção",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13300.htm",
+    "identity": "13.300",
+    "last_article": 15,
+    "min_characters": 3682,
+    "daily_camara": false
+  },
+  {
+    "id": "habeas-data",
+    "name": "Lei do Habeas Data",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9507.htm",
+    "identity": "9.507",
+    "last_article": 23,
+    "min_characters": 3524,
+    "daily_camara": false
+  },
+  {
+    "id": "acao-popular",
+    "name": "Lei da Ação Popular",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l4717.htm",
+    "identity": "4.717",
+    "last_article": 22,
+    "min_characters": 8946,
+    "daily_camara": false
+  },
+  {
+    "id": "lei-sumulas-vinculantes",
+    "name": "Lei das Súmulas Vinculantes",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11417.htm",
+    "identity": "11.417",
+    "last_article": 11,
+    "min_characters": 3114,
+    "daily_camara": false
+  },
+  {
+    "id": "lai",
+    "name": "Lei de Acesso à Informação",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm",
+    "identity": "12.527",
+    "last_article": 47,
+    "min_characters": 20922,
+    "daily_camara": false
+  },
+  {
+    "id": "drogas",
+    "name": "Lei de Drogas",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm",
+    "identity": "11.343",
+    "last_article": 75,
+    "min_characters": 49848,
+    "daily_camara": false
+  },
+  {
+    "id": "hediondos",
+    "name": "Lei dos Crimes Hediondos",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8072.htm",
+    "identity": "8.072",
+    "last_article": 13,
+    "min_characters": 8658,
+    "quoted_amendments": [
+      [
+        6,
+        159,
+        270
+      ]
+    ],
+    "daily_camara": false
+  },
+  {
+    "id": "juizados-especiais",
+    "name": "Lei dos Juizados Especiais",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+    "identity": "9.099",
+    "last_article": 97,
+    "min_characters": 20512,
+    "daily_camara": false
+  },
+  {
+    "id": "contravencoes",
+    "name": "Lei das Contravenções Penais",
+    "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3688.htm",
+    "identity": "3.688",
+    "last_article": 72,
+    "min_characters": 13897,
+    "daily_camara": false
+  },
+  {
+    "id": "abuso-autoridade",
+    "name": "Lei de Abuso de Autoridade",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm",
+    "identity": "13.869",
+    "last_article": 45,
+    "min_characters": 12488,
+    "daily_camara": false
+  },
+  {
+    "id": "org-criminosas",
+    "name": "Lei de Organizações Criminosas",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm",
+    "identity": "12.850",
+    "last_article": 27,
+    "min_characters": 18322,
+    "quoted_amendments": [
+      [
+        24,
+        288,
+        288
+      ]
+    ],
+    "daily_camara": false
+  },
+  {
+    "id": "lavagem-capitais",
+    "name": "Lei de Lavagem de Capitais",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9613.htm",
+    "identity": "9.613",
+    "last_article": 18,
+    "min_characters": 26363,
+    "daily_camara": false
+  },
+  {
+    "id": "interceptacao",
+    "name": "Lei de Interceptação Telefônica",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9296.htm",
+    "identity": "9.296",
+    "last_article": 12,
+    "min_characters": 3792,
+    "daily_camara": false
+  },
+  {
+    "id": "prisao-temporaria",
+    "name": "Lei da Prisão Temporária",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l7960.htm",
+    "identity": "7.960",
+    "last_article": 7,
+    "min_characters": 2446,
+    "daily_camara": false
+  },
+  {
+    "id": "tortura",
+    "name": "Lei dos Crimes de Tortura",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9455.htm",
+    "identity": "9.455",
+    "last_article": 4,
+    "min_characters": 2000,
+    "daily_camara": false
+  },
+  {
+    "id": "racismo",
+    "name": "Lei do Racismo",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l7716.htm",
+    "identity": "7.716",
+    "last_article": 22,
+    "min_characters": 5138,
+    "daily_camara": false
+  },
+  {
+    "id": "crimes-ambientais",
+    "name": "Lei dos Crimes Ambientais",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+    "identity": "9.605",
+    "last_article": 82,
+    "min_characters": 29305,
+    "daily_camara": false
+  },
+  {
+    "id": "acao-civil-publica",
+    "name": "Lei da Ação Civil Pública",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l7347orig.htm",
+    "identity": "7.347",
+    "last_article": 23,
+    "min_characters": 8335,
+    "daily_camara": false
+  },
+  {
+    "id": "execucao-fiscal",
+    "name": "Lei de Execução Fiscal",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6830.htm",
+    "identity": "6.830",
+    "last_article": 42,
+    "min_characters": 11841,
+    "daily_camara": false
+  },
+  {
+    "id": "jef",
+    "name": "Lei dos Juizados Especiais Federais",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10259.htm",
+    "identity": "10.259",
+    "last_article": 27,
+    "min_characters": 6567,
+    "daily_camara": false
+  },
+  {
+    "id": "jefaz",
+    "name": "Lei dos Juizados Especiais da Fazenda Pública",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12153.htm",
+    "identity": "12.153",
+    "last_article": 28,
+    "min_characters": 5938,
+    "daily_camara": false
+  },
+  {
+    "id": "arbitragem",
+    "name": "Lei de Arbitragem",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9307.htm",
+    "identity": "9.307",
+    "last_article": 44,
+    "min_characters": 14903,
+    "daily_camara": false
+  },
+  {
+    "id": "mediacao",
+    "name": "Lei de Mediação",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13140.htm",
+    "identity": "13.140",
+    "last_article": 48,
+    "min_characters": 12839,
+    "daily_camara": false
+  },
+  {
+    "id": "processo-adm",
+    "name": "Lei do Processo Administrativo Federal",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+    "identity": "9.784",
+    "last_article": 70,
+    "min_characters": 16235,
+    "daily_camara": false
+  },
+  {
+    "id": "rju",
+    "name": "Regime Jurídico dos Servidores Públicos",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm",
+    "identity": "8.112",
+    "last_article": 253,
+    "min_characters": 109388,
+    "daily_camara": false
+  },
+  {
+    "id": "lrf",
+    "name": "Lei de Responsabilidade Fiscal",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm",
+    "identity": "101",
+    "last_article": 75,
+    "min_characters": 50670,
+    "daily_camara": false
+  },
+  {
+    "id": "concessoes",
+    "name": "Lei de Concessões e Permissões",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm",
+    "identity": "8.987",
+    "last_article": 47,
+    "min_characters": 22215,
+    "daily_camara": false
+  },
+  {
+    "id": "ppp",
+    "name": "Lei das Parcerias Público-Privadas",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm",
+    "identity": "11.079",
+    "last_article": 30,
+    "min_characters": 26351,
+    "daily_camara": false
+  },
+  {
+    "id": "anticorrupcao",
+    "name": "Lei Anticorrupção",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12846.htm",
+    "identity": "12.846",
+    "last_article": 31,
+    "min_characters": 16560,
+    "daily_camara": false
+  },
+  {
+    "id": "estatais",
+    "name": "Lei das Estatais",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm",
+    "identity": "13.303",
+    "last_article": 97,
+    "min_characters": 57263,
+    "daily_camara": false
+  },
+  {
+    "id": "desapropriacao",
+    "name": "Lei de Desapropriação",
+    "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3365.htm",
+    "identity": "3.365",
+    "last_article": 43,
+    "min_characters": 24558,
+    "daily_camara": false
+  },
+  {
+    "id": "falencias",
+    "name": "Lei de Falências e Recuperação Judicial",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm",
+    "identity": "11.101",
+    "last_article": 201,
+    "min_characters": 127495,
+    "daily_camara": false
+  },
+  {
+    "id": "lei-sa",
+    "name": "Lei das Sociedades por Ações",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm",
+    "identity": "6.404",
+    "last_article": 300,
+    "min_characters": 188792,
+    "daily_camara": false
+  },
+  {
+    "id": "cheque",
+    "name": "Lei do Cheque",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l7357.htm",
+    "identity": "7.357",
+    "last_article": 71,
+    "min_characters": 13380,
+    "daily_camara": false
+  },
+  {
+    "id": "duplicatas",
+    "name": "Lei das Duplicatas",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l5474.htm",
+    "identity": "5.474",
+    "last_article": 28,
+    "min_characters": 12439,
+    "repeated_article_range": [
+      15,
+      18
+    ],
+    "daily_camara": false
+  },
+  {
+    "id": "liberdade-economica",
+    "name": "Lei da Liberdade Econômica",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13874.htm",
+    "identity": "13.874",
+    "last_article": 20,
+    "min_characters": 26310,
+    "daily_camara": false
+  },
+  {
+    "id": "beneficios-prev",
+    "name": "Lei de Benefícios da Previdência Social",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+    "identity": "8.213",
+    "last_article": 156,
+    "min_characters": 154217,
+    "daily_camara": false
+  },
+  {
+    "id": "custeio-prev",
+    "name": "Lei de Custeio da Previdência Social",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm",
+    "identity": "8.212",
+    "last_article": 105,
+    "min_characters": 147405,
+    "daily_camara": false
+  },
+  {
+    "id": "loas",
+    "name": "Lei Orgânica da Assistência Social",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm",
+    "identity": "8.742",
+    "last_article": 42,
+    "min_characters": 46654,
+    "daily_camara": false
+  },
+  {
+    "id": "fgts",
+    "name": "Lei do FGTS",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+    "identity": "8.036",
+    "last_article": 32,
+    "min_characters": 74965,
+    "daily_camara": false
+  },
+  {
+    "id": "greve",
+    "name": "Lei de Greve",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l7783.htm",
+    "identity": "7.783",
+    "last_article": 19,
+    "min_characters": 4184,
+    "daily_camara": false
+  },
+  {
+    "id": "trabalho-domestico",
+    "name": "Lei do Trabalho Doméstico",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm",
+    "identity": "150",
+    "last_article": 47,
+    "min_characters": 19590,
+    "daily_camara": false
+  },
+  {
+    "id": "estagio",
+    "name": "Lei do Estágio",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm",
+    "identity": "11.788",
+    "last_article": 22,
+    "min_characters": 8246,
+    "daily_camara": false
+  },
+  {
+    "id": "kandir",
+    "name": "Lei Kandir (ICMS)",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm",
+    "identity": "87",
+    "last_article": 36,
+    "min_characters": 49137,
+    "daily_camara": false
+  },
+  {
+    "id": "iss",
+    "name": "Lei do ISS",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
+    "identity": "116",
+    "last_article": 10,
+    "min_characters": 23760,
+    "daily_camara": false
+  },
+  {
+    "id": "pnma",
+    "name": "Política Nacional do Meio Ambiente",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+    "identity": "6.938",
+    "last_article": 21,
+    "min_characters": 42902,
+    "daily_camara": false
+  },
+  {
+    "id": "eleicoes",
+    "name": "Lei das Eleições",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9504.htm",
+    "identity": "9.504",
+    "last_article": 107,
+    "min_characters": 123675,
+    "daily_camara": false
+  },
+  {
+    "id": "inelegibilidades",
+    "name": "Lei das Inelegibilidades",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp64.htm",
+    "identity": "64",
+    "last_article": 28,
+    "min_characters": 23256,
+    "daily_camara": false
+  },
+  {
+    "id": "seguros",
+    "name": "Lei de Seguros",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15040.htm",
+    "identity": "15.040",
+    "last_article": 134,
+    "min_characters": 29819,
+    "daily_camara": false
+  },
+  {
+    "id": "comercio-eletronico",
+    "name": "Decreto do Comércio Eletrônico",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm",
+    "identity": "7.962",
+    "last_article": 9,
+    "min_characters": 2627,
+    "daily_camara": false
+  },
+  {
+    "id": "sac",
+    "name": "Novo Decreto do SAC",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13135.htm",
+    "identity": "13.135",
+    "last_article": 25,
+    "min_characters": 8303,
+    "daily_camara": false
+  },
+  {
+    "id": "planos-saude",
+    "name": "Lei dos Planos de Saúde",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm",
+    "identity": "9.656",
+    "last_article": 36,
+    "min_characters": 65550,
+    "daily_camara": false
+  },
+  {
+    "id": "reforma-tributaria-ibs-cbs",
+    "name": "Lei Geral do IBS, da CBS e do Imposto Seletivo",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+    "identity": "214",
+    "last_article": 544,
+    "min_characters": 451331,
+    "daily_camara": false
+  },
+  {
+    "id": "comite-gestor-ibs",
+    "name": "Lei do Comitê Gestor do IBS",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+    "identity": "227",
+    "last_article": 182,
+    "min_characters": 205876,
+    "quoted_amendments": [
+      [
+        172,
+        79,
+        79
+      ],
+      [
+        174,
+        98,
+        98
+      ],
+      [
+        174,
+        323,
+        493
+      ]
+    ],
+    "daily_camara": false
+  },
+  {
+    "id": "terceirizacao",
+    "name": "Lei do Trabalho Temporário e Terceirização",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6019.htm",
+    "identity": "6.019",
+    "last_article": 20,
+    "min_characters": 10423,
+    "daily_camara": false
+  },
+  {
+    "id": "aviso-previo",
+    "name": "Lei do Aviso Prévio Proporcional",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm",
+    "identity": "12.506",
+    "last_article": 2,
+    "min_characters": 1000,
+    "daily_camara": false
+  },
+  {
+    "id": "igualdade-salarial",
+    "name": "Lei da Igualdade Salarial",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14611.htm",
+    "identity": "14.611",
+    "last_article": 7,
+    "min_characters": 2782,
+    "daily_camara": false
+  },
+  {
+    "id": "sinase",
+    "name": "Lei do SINASE",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12594.htm",
+    "identity": "12.594",
+    "last_article": 90,
+    "min_characters": 33881,
+    "daily_camara": false
+  },
+  {
+    "id": "escuta-especializada",
+    "name": "Lei da Escuta Especializada",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13431.htm",
+    "identity": "13.431",
+    "last_article": 29,
+    "min_characters": 10932,
+    "daily_camara": false
+  },
+  {
+    "id": "henry-borel",
+    "name": "Lei Henry Borel",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14344.htm",
+    "identity": "14.344",
+    "last_article": 34,
+    "min_characters": 17778,
+    "daily_camara": false
+  },
+  {
+    "id": "eca-digital",
+    "name": "ECA Digital",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm",
+    "identity": "15.211",
+    "last_article": 41,
+    "min_characters": 23476,
+    "daily_camara": false
+  },
+  {
+    "id": "antifeminicidio",
+    "name": "Pacote Antifeminicídio",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm",
+    "identity": "14.994",
+    "last_article": 10,
+    "min_characters": 5424,
+    "quoted_amendments": [
+      [
+        1,
+        129,
+        147
+      ],
+      [
+        2,
+        121,
+        121
+      ]
+    ],
+    "daily_camara": false
+  },
+  {
+    "id": "nao-e-nao",
+    "name": "Protocolo Não é Não",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14786.htm",
+    "identity": "14.786",
+    "last_article": 12,
+    "min_characters": 3493,
+    "daily_camara": false
+  },
+  {
+    "id": "minuto-seguinte",
+    "name": "Lei do Minuto Seguinte",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12845.htm",
+    "identity": "12.845",
+    "last_article": 4,
+    "min_characters": 1562,
+    "daily_camara": false
   }
 ]

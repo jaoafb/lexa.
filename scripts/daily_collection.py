@@ -26,10 +26,11 @@ def run(specs, current, directory, *, compare=probe, transport=None):
     directory.mkdir(parents=True, exist_ok=False)
     transport = transport or EvidenceTransport(directory / 'originals')
     checked = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    unknown = sorted({spec['id'] for spec in specs} - set(CAMARA_IDS))
+    daily_specs = [spec for spec in specs if spec.get('daily_camara', True)]
+    unknown = sorted({spec['id'] for spec in daily_specs} - set(CAMARA_IDS))
     if unknown:
         raise ValueError('Legislações sem fonte diária da Câmara: ' + ', '.join(unknown))
-    jobs = [(spec, 'camara') for spec in specs]
+    jobs = [(spec, 'camara') for spec in daily_specs]
     report = {'schemaVersion': 1, 'checkedAt': checked, 'complete': False,
               'comparisonBasis': 'published_corpus_not_previous_run',
               'expectedComparisons': len(jobs), 'results': []}

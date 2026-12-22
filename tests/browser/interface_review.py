@@ -32,7 +32,7 @@ try:
    expect(page.locator('#quick-reference a')).to_have_attribute('href',expected)
    expect(page.locator('#library-search')).to_have_value(term)
   page.get_by_role('button',name='dignidade',exact=True).click()
-  expect(page.locator('.text-result-group')).to_have_count(12)
+  expect(page.locator('.text-result-group')).to_have_count(34)
   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
   for width in [375,1280]:
    page.set_viewport_size({'width':width,'height':900})

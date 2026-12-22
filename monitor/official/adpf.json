@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "id": "adpf",
+  "name": "Lei da ADPF",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l9882.htm",
+  "captured_at": "2026-12-21T16:36:19+00:00",
+  "raw_sha256": "7cef94fd710efbc881a8b70a5f1657bd32918ba7df651c6f4a385bbaf810e114",
+  "semantic_sha256": "e3e7c5859aaf15e58919530115a7244f0deb4222f3dd8cbb830863252e696c56",
+  "article_counts": {
+    "main": 14
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI No 9.882, DE 3 DE DEZEMBRO DE 1999.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Mensagem de Veto",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "(Vide ADIN 2.231, de 2000)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dispõe sobre o processo e julgamento da argüição de descumprimento de preceito fundamental, nos termos do § 1o do art. 102 da Constituição Federal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O PRESIDENTE DA REPÚBLICA Faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1o A argüição prevista no § 1o do art. 102 da Constituição Federal será proposta perante o Supremo Tribunal Federal, e terá por objeto evitar ou reparar lesão a preceito fundamental, resultante de ato do Poder Público.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Caberá também argüição de descumprimento de preceito fundamental:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - quando for relevante o fundamento da controvérsia constitucional sobre lei ou ato normativo federal, estadual ou municipal, incluídos os anteriores à Constituição;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2o Podem propor argüição de descumprimento de preceito fundamental:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - os legitimados para a ação direta de inconstitucionalidade;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Na hipótese do inciso II, faculta-se ao interessado, mediante representação, solicitar a propositura de argüição de descumprimento de preceito fundamental ao Procurador-Geral da República, que, examinando os fundamentos jurídicos do pedido, decidirá do cabimento do seu ingresso em juízo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3o A petição inicial deverá conter:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - a indicação do preceito fundamental que se considera violado;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a indicação do ato questionado;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - a prova da violação do preceito fundamental;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - o pedido, com suas especificações;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - se for o caso, a comprovação da existência de controvérsia judicial relevante sobre a aplicação do preceito fundamental que se considera violado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A petição inicial, acompanhada de instrumento de mandato, se for o caso, será apresentada em duas vias, devendo conter cópias do ato questionado e dos documentos necessários para comprovar a impugnação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4o A petição inicial será indeferida liminarmente, pelo relator, quando não for o caso de argüição de descumprimento de preceito fundamental, faltar algum dos requisitos prescritos nesta Lei ou for inepta.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Não será admitida argüição de descumprimento de preceito fundamental quando houver qualquer outro meio eficaz de sanar a lesividade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o Da decisão de indeferimento da petição inicial caberá agravo, no prazo de cinco dias.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5o O Supremo Tribunal Federal, por decisão da maioria absoluta de seus membros, poderá deferir pedido de medida liminar na argüição de descumprimento de preceito fundamental.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Em caso de extrema urgência ou perigo de lesão grave, ou ainda, em período de recesso, poderá o relator conceder a liminar, ad referendum do Tribunal Pleno.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O relator poderá ouvir os órgãos ou autoridades responsáveis pelo ato questionado, bem como o Advogado-Geral da União ou o Procurador-Geral da República, no prazo comum de cinco dias.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o A liminar poderá consistir na determinação de que juízes e tribunais suspendam o andamento de processo ou os efeitos de decisões judiciais, ou de qualquer outra medida que apresente relação com a matéria objeto da argüição de descumprimento de preceito fundamental, salvo se decorrentes da coisa julgada.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4o (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6o Apreciado o pedido de liminar, o relator solicitará as informações às autoridades responsáveis pela prática do ato questionado, no prazo de dez dias.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Se entender necessário, poderá o relator ouvir as partes nos processos que ensejaram a argüição, requisitar informações adicionais, designar perito ou comissão de peritos para que emita parecer sobre a questão, ou ainda, fixar data para declarações, em audiência pública, de pessoas com experiência e autoridade na matéria.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o Poderão ser autorizadas, a critério do relator, sustentação oral e juntada de memoriais, por requerimento dos interessados no processo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7o Decorrido o prazo das informações, o relator lançará o relatório, com cópia a todos os ministros, e pedirá dia para julgamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O Ministério Público, nas argüições que não houver formulado, terá vista do processo, por cinco dias, após o decurso do prazo para informações.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8o A decisão sobre a argüição de descumprimento de preceito fundamental somente será tomada se presentes na sessão pelo menos dois terços dos Ministros.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 9o (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 10. Julgada a ação, far-se-á comunicação às autoridades ou órgãos responsáveis pela prática dos atos questionados, fixando-se as condições e o modo de interpretação e aplicação do preceito fundamental.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o O presidente do Tribunal determinará o imediato cumprimento da decisão, lavrando-se o acórdão posteriormente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o Dentro do prazo de dez dias contado a partir do trânsito em julgado da decisão, sua parte dispositiva será publicada em seção especial do Diário da Justiça e do Diário Oficial da União.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o A decisão terá eficácia contra todos e efeito vinculante relativamente aos demais órgãos do Poder Público. (Vide ADPF 774)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 11. Ao declarar a inconstitucionalidade de lei ou ato normativo, no processo de argüição de descumprimento de preceito fundamental, e tendo em vista razões de segurança jurídica ou de excepcional interesse social, poderá o Supremo Tribunal Federal, por maioria de dois terços de seus membros, restringir os efeitos daquela declaração ou decidir que ela só tenha eficácia a partir de seu trânsito em julgado ou de outro momento que venha a ser fixado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 12. A decisão que julgar procedente ou improcedente o pedido em argüição de descumprimento de preceito fundamental é irrecorrível, não podendo ser objeto de ação rescisória.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 13. Caberá reclamação contra o descumprimento da decisão proferida pelo Supremo Tribunal Federal, na forma do seu Regimento Interno.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 14. Esta Lei entra em vigor na data de sua publicação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 3 de dezembro de 1999; 178o da Independência e 1 11o da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "FERNANDO HENRIQUE CARDOSO",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "José Carlos Dias",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 6.12.1999",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

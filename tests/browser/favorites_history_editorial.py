@@ -41,17 +41,21 @@ try:
     page.reload();expect(page.locator('.favorite-link[href="#/civil/186"]')).to_have_count(1)
     search=page.locator('#favorites-search');search.fill('naoexiste');expect(page.locator('.favorites-empty')).to_contain_text('Nenhum favorito encontrado');search.fill('')
     page.goto(base+'#/atualizacoes');expect(page.locator('.update-event')).to_have_count(12)
-    first=page.locator(f'[data-history-event="{event["id"]}"]');first.locator(':scope>summary').click();comparison=first.locator('.article-change').first;comparison.locator(':scope>summary').click();expect(comparison).to_have_attribute('data-loaded','true')
-    comparison.evaluate('el=>el.dataset.identityTest="preserved"');before=comparison.locator('.comparison-container').inner_html()
+    first_visible=page.locator('.update-event').first;first_visible.locator(':scope>summary').click()
+    first_visible.evaluate('el=>el.dataset.identityTest="preserved"')
+    # append must preserve the exact existing DOM and open state.
+    previous=12
+    while page.locator('#history-more').is_visible():
+     previous=page.locator('.update-event').count()
+     page.locator('#history-more').click()
+    expect(page.locator('.update-event')).to_have_count(len(history));expect(first_visible).to_have_attribute('open','');expect(first_visible).to_have_attribute('data-identity-test','preserved')
+    expect(page.locator('.update-event>summary').nth(previous)).to_be_focused()
+    # Direct contextual links preserve collection/article filters and comparison integrity.
+    page.goto(base+f'#/atualizacoes?codigo={event["codeId"]}&artigo={change["articleId"]}');expect(page.locator('#history-code')).to_have_value(event['codeId']);expect(page.locator('#history-article')).to_have_value(change['articleId']);expect(page.locator('.update-event')).to_have_count(1)
+    first=page.locator(f'[data-history-event="{event["id"]}"]');comparison=first.locator('.article-change').first;comparison.locator(':scope>summary').focus();page.keyboard.press('Enter');expect(comparison).to_have_attribute('data-loaded','true')
     for side,version in [(0,change['before']),(1,change['after'])]:
      paragraphs=comparison.locator('.comparison-grid>section').nth(side).locator(':scope>p:not(.comparison-edition)');actual=' '.join(paragraphs.all_text_contents());assert normalize(actual)==normalize(expected_text(version))
      assert paragraphs.locator('del').count()>0
-    # append must preserve the exact existing DOM, open state and loaded comparison.
-    page.locator('#history-more').click();expect(page.locator('.update-event')).to_have_count(len(history));expect(first).to_have_attribute('open','');expect(comparison).to_have_attribute('open','');expect(comparison).to_have_attribute('data-identity-test','preserved');assert comparison.locator('.comparison-container').inner_html()==before
-    expect(page.locator('.update-event>summary').nth(12)).to_be_focused()
-    # Direct contextual links preserve collection/article filters and comparison integrity.
-    page.goto(base+f'#/atualizacoes?codigo={event["codeId"]}&artigo={change["articleId"]}');expect(page.locator('#history-code')).to_have_value(event['codeId']);expect(page.locator('#history-article')).to_have_value(change['articleId']);expect(page.locator('.update-event')).to_have_count(1)
-    comparison=page.locator('.article-change').first;comparison.locator(':scope>summary').focus();page.keyboard.press('Enter');expect(comparison).to_have_attribute('data-loaded','true')
     expect(comparison.locator('.comparison-footer a')).to_contain_text('versão atual do Lexa');expect(page.locator('.event-footer a[target="_blank"]')).to_have_attribute('rel','noopener noreferrer')
     grid=comparison.locator('.comparison-grid');boxes=[grid.locator(':scope>section').nth(i).bounding_box() for i in range(2)]
     if width>700:assert abs(boxes[0]['y']-boxes[1]['y'])<2

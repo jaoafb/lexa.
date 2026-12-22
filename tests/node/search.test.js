@@ -59,11 +59,15 @@ test('todos os números-base até os artigos finais têm entrada ou revogação 
  for(let n=1;n<=138;n++)assert.ok(articleById(code('cf'),'adct-'+n));
 });
 test('PDFs originais preservados e procedência de cada edição consistente',()=>{
- assert.equal(codes.length,13);
+ const sources=JSON.parse(readFileSync(new URL('../../monitor/sources.json',import.meta.url),'utf8'));
+ assert.equal(codes.length,sources.length);
  const archive=JSON.parse(readFileSync(new URL('../../sources/manifest.json',import.meta.url),'utf8'));
+ for(const [id,entry] of Object.entries(archive)){
+  const original=readFileSync(new URL('../../'+entry.pdf,import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'),entry.sha256,id);
+ }
  for(const c of codes){
-  const original=readFileSync(new URL('../../'+archive[c.id].pdf,import.meta.url));
-  assert.equal(createHash('sha256').update(original).digest('hex'),archive[c.id].sha256);
+  if(!archive[c.id])assert.equal(c.source.kind,'official_html');
   let snapshot;
   if(c.source.kind==='official_html'){
    snapshot=JSON.parse(readFileSync(new URL('../../'+c.source.snapshot,import.meta.url),'utf8'));

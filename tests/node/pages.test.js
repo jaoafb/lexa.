@@ -38,7 +38,7 @@ test('pacote publicado inclui HTML, ícones e PDFs íntegros',async()=>{
   }
   const worker=await readFile(join(output,'sw.js'),'utf8');
   const catalog=JSON.parse(await readFile(join(output,'catalog.json'),'utf8'));
-  assert.equal(catalog.collections.length,14);
+  assert.equal(catalog.collections.length,collections.length);
   for(const spec of [...catalog.collections,catalog.history]){
    const bytes=await readFile(join(output,spec.file));
    assert.equal(createHash('sha256').update(bytes).digest('hex'),spec.sha256);

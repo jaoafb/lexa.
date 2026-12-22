@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "id": "comercio-eletronico",
+  "name": "Decreto do Comércio Eletrônico",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm",
+  "captured_at": "2026-12-21T16:58:20+00:00",
+  "raw_sha256": "52d3fc0d5042115aa8d5550a61e6b6866f2b492a23a87939988daff84f6f6777",
+  "semantic_sha256": "4958d631a12736fd8cc00643eeceeda89515d3b7dd4ac1c7ae91d421819a4313",
+  "article_counts": {
+    "main": 9
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DECRETO Nº 7.962, DE 15 DE MARÇO DE 2013",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Regulamenta a Lei nº 8.078, de 11 de setembro de 1990, para dispor sobre a contratação no comércio eletrônico.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "A PRESIDENTA DA REPÚBLICA, no uso da atribuição que lhe confere o art. 84, caput, inciso IV, da Constituição, e tendo em vista o disposto na Lei nº 8.078, de 11 de setembro de 1990,",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DECRETA :",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º Este Decreto regulamenta a Lei nº 8.078, de 11 de setembro de 1990, para dispor sobre a contratação no comércio eletrônico, abrangendo os seguintes aspectos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - informações claras a respeito do produto, serviço e do fornecedor;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - atendimento facilitado ao consumidor; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - respeito ao direito de arrependimento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º Os sítios eletrônicos ou demais meios eletrônicos utilizados para oferta ou conclusão de contrato de consumo devem disponibilizar, em local de destaque e de fácil visualização, as seguintes informações:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - nome empresarial e número de inscrição do fornecedor, quando houver, no Cadastro Nacional de Pessoas Físicas ou no Cadastro Nacional de Pessoas Jurídicas do Ministério da Fazenda;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - endereço físico e eletrônico, e demais informações necessárias para sua localização e contato;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - características essenciais do produto ou do serviço, incluídos os riscos à saúde e à segurança dos consumidores;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - discriminação, no preço, de quaisquer despesas adicionais ou acessórias, tais como as de entrega ou seguros;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - condições integrais da oferta, incluídas modalidades de pagamento, disponibilidade, forma e prazo da execução do serviço ou da entrega ou disponibilização do produto; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - informações claras e ostensivas a respeito de quaisquer restrições à fruição da oferta.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3º Os sítios eletrônicos ou demais meios eletrônicos utilizados para ofertas de compras coletivas ou modalidades análogas de contratação deverão conter, além das informações previstas no art. 2º , as seguintes:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - quantidade mínima de consumidores para a efetivação do contrato;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - prazo para utilização da oferta pelo consumidor; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - identificação do fornecedor responsável pelo sítio eletrônico e do fornecedor do produto ou serviço ofertado, nos termos dos incisos I e II do art. 2º .",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4º Para garantir o atendimento facilitado ao consumidor no comércio eletrônico, o fornecedor deverá:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - apresentar sumário do contrato antes da contratação, com as informações necessárias ao pleno exercício do direito de escolha do consumidor, enfatizadas as cláusulas que limitem direitos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I I - fornecer ferramentas eficazes ao consumidor para identificação e correção imediata de erros ocorridos nas etapas ante riores à finalização da contratação ;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - confirmar imediatamente o recebimento da aceitação da oferta;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - disponibilizar o contrato ao consumidor em meio que permita sua conservação e reprodução, imediatamente após a contratação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - manter serviço adequado e eficaz de atendimento em meio eletrônico, que possibilite ao consumidor a resolução de demandas referentes a informação, dúvida, reclamação, suspensão ou cancelamento do contrato;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - confirmar imediatamente o recebimento d as demandas do consumidor referidas no inciso , pelo mesmo meio empregado pelo consumidor ; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - utilizar mecanismos de segurança eficazes para pagamento e para tratamento de dados do consumidor.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A manifestação do fornecedor às demandas previstas no inciso V do caput será encaminhada em até cinco dias ao consumidor.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5º O fornecedor deve informar, de forma clara e ostensiva, os meios adequados e eficazes para o exercício do direito de arrependimento pelo consumidor.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O consumidor poderá exercer seu direito de arrependimento pela mesma ferramenta utilizada para a contratação, sem prejuízo de outros meios disponibilizados.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O exercício do direito de arrependimento implica a rescisão dos contratos acessórios, sem qualquer ônus para o consumidor.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º O exercício do direito de arrependimento será comunicado imediatamente pelo fornecedor à instituição financeira ou à administradora do cartão de crédito ou similar, para que:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - a transação não seja lançada na fatura do consumidor; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - seja efetivado o estorno do valor, caso o lançamento na fatura já tenha sido realizado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º O fornecedor deve enviar ao consumidor confirmação imediata do recebimento da manifestação de arrependimento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6º As contratações no comércio eletrônico deverão observar o cumprimento das condições da oferta, com a entrega dos produtos e serviços contratados, observados prazos, quantidade, qualidade e adequação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7º A inobservância das condutas descritas neste Decreto ensejará aplicação das sanções previstas no art. 56 da Lei nº 8.078, de 1990.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º O Decreto nº 5.903, de 20 de setembro de 2006, passa a vigorar com as seguintes alterações:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 10. ........................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O disposto nos arts. 2º , 3º e 9º deste Decreto aplica-se às contratações no comércio eletrônico.” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 9º Este Decreto entra em vigor sessenta dias após a data de sua publicação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 15 de março de 2013; 192º da Independência e 125º da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DILMA ROUSSEFF",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "José Eduardo Cardozo",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 15.3.2013 - Edição extra",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "id": "hediondos",
+  "name": "Lei dos Crimes Hediondos",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l8072.htm",
+  "captured_at": "2026-12-21T16:36:26+00:00",
+  "raw_sha256": "4a575653500070f12581e9f6ee2268c054f4ee067b8f86a9d3049842809de734",
+  "semantic_sha256": "a33eb9fbb4f07f0060da74b09c2d9ed5d6885af6eae926bb6759a5683fb79ef9",
+  "article_counts": {
+    "main": 19
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI Nº 8.072, DE 25 DE JULHO DE 1990.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Texto compilado",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Mensagem de veto",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dispõe sobre os crimes hediondos, nos termos do art. 5º, inciso XLIII, da Constituição Federal, e determina outras providências.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O PRESIDENTE DA REPÚBLICA, faço saber que o Congresso Nacional decreta e eu sanciono a seguinte lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º São considerados hediondos os crimes de latrocínio (art. 157, § 3º, in fine), extorsão qualificada pela morte, (art. 158, § 2º), extorsão mediante seqüestro e na forma qualificada (art. 159, caput e seus §§ 1º, 2º e 3º), estupro (art. 213, caput e sua combinação com o art. 223, caput e parágrafo único), atentado violento ao pudor (art. 214 e sua combinação com o art. 223, caput e parágrafo único), epidemia com resultado morte (art. 267, § 1º), envenenamento de água potável ou de substância alimentícia ou medicinal, qualificado pela morte (art. 270, combinado com o art. 285), todos do Código Penal (Decreto-Lei nº 2.848, de 7 de dezembro de 1940), e de genocídio (arts. 1º, 2º e 3º da Lei nº 2.889, de 1º de outubro de 1956), tentados ou consumados.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Art. 1o São considerados hediondos os seguintes crimes, todos tipificados no Decreto-Lei no 2.848, de 7 de dezembro de 1940 - Código Penal, consumados ou tentados: (Redação dada pela Lei nº 8.930, de 1994) (Vide Lei nº 7.210, de 1984)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - homicídio (art. 121), quando praticado em atividade típica de grupo de extermínio, ainda que cometido por um só agente, e homicídio qualificado (art. 121, § 2o, I, II, III, IV e V); (Inciso incluído pela Lei nº 8.930, de 1994)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I - homicídio (art. 121), quando praticado em atividade típica de grupo de extermínio, ainda que cometido por um só agente, e homicídio qualificado (art. 121, § 2o, I, II, III, IV, V e VI); (Redação dada pela Lei nº 13.104, de 2015)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I – homicídio (art. 121), quando praticado em atividade típica de grupo de extermínio, ainda que cometido por um só agente, e homicídio qualificado (art. 121, § 2o, incisos I, II, III, IV, V, VI e VII); (Redação dada pela Lei nº 13.142, de 2015)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I - homicídio (art. 121), quando praticado em atividade típica de grupo de extermínio, ainda que cometido por um só agente, e homicídio qualificado (art. 121, § 2º, incisos I, II, III, IV, V, VI, VII e VIII); (Redação dada pela Lei nº 13.964, de 2019)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I - homicídio (art. 121), quando praticado em atividade típica de grupo de extermínio, ainda que cometido por um só agente, e homicídio qualificado (art. 121, § 2º, incisos I, II, III, IV, V, VI, VII, VIII e IX); (Redação dada pela Lei nº 14.344, de 2022) Vigência",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I – homicídio (art. 121), quando praticado em atividade típica de grupo de extermínio, ainda que cometido por 1 (um) só agente, e homicídio qualificado (art. 121, § 2º, incisos I, II, III, IV, V, VII, VIII e IX); (Redação dada pela Lei nº 14.994, de 2024)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I - homicídio (art. 121), quando praticado em atividade típica de grupo de extermínio, ainda que cometido por 1 (um) só agente, e homicídio qualificado (art. 121, § 2º); (Redação dada pela Lei nº 15.159, de 2025)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I-A – lesão corporal dolosa de natureza gravíssima (art. 129, § 2o) e lesão corporal seguida de morte (art. 129, § 3o), quando praticadas contra autoridade ou agente descrito nos arts. 142 e 144 da Constituição Federal, integrantes do sistema prisional e da Força Nacional de Segurança Pública, no exercício da função ou em decorrência dela, ou contra seu cônjuge, companheiro ou parente consanguíneo até terceiro grau, em razão dessa condição; (Incluído pela Lei nº 13.142, de 2015)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I-A – lesão corporal dolosa de natureza gravíssima (art. 129, § 2º) e lesão corporal seguida de morte (art. 129, § 3º), quando praticadas contra: (Redação dada pela Lei nº 15.134, de 2025)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "a) autoridade ou agente descrito nos arts. 142 e 144 da Constituição Federal, integrantes do sistema prisional e da Força Nacional de Segurança Pública, no exercício da função ou em decorrência dela, ou contra seu cônjuge, companheiro ou parente consanguíneo até o terceiro grau, em razão dessa condição; (Incluída pela Lei nº 15.134, de 2025)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "b) membro do Poder Judiciário, do Ministério Público, da Defensoria Pública ou da Advocacia Pública, de que tratam os arts. 131 e 132 da Constituição Federal, ou oficial de justiça, no exercício da função ou em decorrência dela, ou contra seu cônjuge, companheiro ou parente, inclusive por afinidade, até o terceiro grau, em razão dessa condição; (Incluída pela Lei nº 15.134, de 2025)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I-A - lesão corporal dolosa de natureza gravíssima (art. 129, § 2º) e lesão corporal seguida de morte (art. 129, § 3º), quando praticadas: (Redação dada pela Lei nº 15.159, de 2025)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) contra autoridade ou agente descrito nos arts. 142 e 144 da Constituição Federal ou integrantes do sistema prisional ou da Força Nacional de Segurança Pública, no exercício da função ou em decorrência dela, ou contra seu cônjuge, companheiro ou parente consanguíneo até terceiro grau, em razão dessa condição; (Redação dada pela Lei nº 15.159, de 2025)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) contra membro do Poder Judiciário, do Ministério Público, da Defensoria Pública ou da Advocacia Pública, de que tratam os arts. 131 e 132 da Constituição Federal, ou oficial de justiça, no exercício da função ou em decorrência dela, ou contra seu cônjuge, companheiro ou parente, inclusive por afinidade, até o terceiro grau, em razão dessa condição; ou (Redação dada pela Lei nº 15.159, de 2025)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) nas dependências de instituição de ensino; (Incluído pela Lei nº 15.159, de 2025)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I-B – feminicídio (art. 121-A); (Incluído pela Lei nº 14.994, de 2024)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I-C – vicaricídio (art. 121-B); (Incluído pela Lei nº 15.384, de 2026)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - latrocínio (art. 157, § 3o, in fine); (Inciso incluído pela Lei nº 8.930, de 1994)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "II - roubo: (Redação dada pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) circunstanciado pela restrição de liberdade da vítima (art. 157, § 2º, inciso V); (Incluído pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) circunstanciado pelo emprego de arma de fogo (art. 157, § 2º-A, inciso I) ou pelo emprego de arma de fogo de uso proibido ou restrito (art. 157, § 2º-B); (Incluído pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) qualificado pelo resultado lesão corporal grave ou morte (art. 157, § 3º); (Incluído pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - extorsão qualificada pela morte (art. 158, § 2o); (Inciso incluído pela Lei nº 8.930, de 1994)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "III - extorsão qualificada pela restrição da liberdade da vítima, ocorrência de lesão corporal ou morte (art. 158, § 3º); (Redação dada pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - extorsão mediante seqüestro e na forma qualificada (art. 159, caput, e §§ lo, 2o e 3o); (Inciso incluído pela Lei nº 8.930, de 1994)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - estupro (art. 213 e sua combinação com o art. 223, caput e parágrafo único); (Inciso incluído pela Lei nº 8.930, de 1994)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "V - estupro (art. 213, caput e §§ 1o e 2o); (Redação dada pela Lei nº 12.015, de 2009)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - atentado violento ao pudor (art. 214 e sua combinação com o art. 223, caput e parágrafo único); (Inciso incluído pela Lei nº 8.930, de 1994)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "VI - estupro de vulnerável (art. 217-A, caput e §§ 1o, 2o, 3o e 4o); (Redação dada pela Lei nº 12.015, de 2009)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - epidemia com resultado morte (art. 267, § 1o). (Inciso incluído pela Lei nº 8.930, de 1994)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII-A – (VETADO) (Inciso incluído pela Lei nº 9.695, de 1998)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII-B - falsificação, corrupção, adulteração ou alteração de produto destinado a fins terapêuticos ou medicinais (art. 273, caput e § 1o, § 1o-A e § 1o-B, com a redação dada pela Lei no 9.677, de 2 de julho de 1998). (Inciso incluído pela Lei nº 9.695, de 1998)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - favorecimento da prostituição ou de outra forma de exploração sexual de criança ou adolescente ou de vulnerável (art. 218-B, caput, e §§ 1º e 2º). (Incluído pela Lei nº 12.978, de 2014)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX - furto qualificado pelo emprego de explosivo ou de artefato análogo que cause perigo comum (art. 155, § 4º-A). (Incluído pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "X - induzimento, instigação ou auxílio a suicídio ou a automutilação realizados por meio da rede de computadores, de rede social ou transmitidos em tempo real (art. 122, caput e § 4º); (Incluído pela Lei 14.811, de 2024)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XI - sequestro e cárcere privado cometido contra menor de 18 (dezoito) anos (art. 148, § 1º, inciso IV); (Incluído pela Lei 14.811, de 2024)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XII - tráfico de pessoas cometido contra criança ou adolescente (art. 149-A, caput, incisos I a V, e § 1º, inciso II). (Incluído pela Lei 14.811, de 2024)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Considera-se também hediondo o crime de genocídio previsto nos arts. 1o, 2o e 3o da Lei no 2.889, de 1o de outubro de 1956, tentado ou consumado. (Parágrafo incluído pela Lei nº 8.930, de 1994)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Consideram-se também hediondos o crime de genocídio previsto nos arts. 1o, 2o e 3o da Lei no 2.889, de 1o de outubro de 1956, e o de posse ou porte ilegal de arma de fogo de uso restrito, previsto no art. 16 da Lei no 10.826, de 22 de dezembro de 2003, todos tentados ou consumados. (Redação dada pela Lei nº 13.497, de 2017)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Consideram-se também hediondos, tentados ou consumados: (Redação dada pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - o crime de genocídio, previsto nos arts. 1º, 2º e 3º da Lei nº 2.889, de 1º de outubro de 1956; (Incluído pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - o crime de posse ou porte ilegal de arma de fogo de uso proibido, previsto no art. 16 da Lei nº 10.826, de 22 de dezembro de 2003; (Incluído pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - o crime de comércio ilegal de armas de fogo, previsto no art. 17 da Lei nº 10.826, de 22 de dezembro de 2003; (Incluído pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - o crime de tráfico internacional de arma de fogo, acessório ou munição, previsto no art. 18 da Lei nº 10.826, de 22 de dezembro de 2003; (Incluído pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - o crime de organização criminosa, quando direcionado à prática de crime hediondo ou equiparado. (Incluído pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI – os crimes previstos no Decreto-Lei nº 1.001, de 21 de outubro de 1969 (Código Penal Militar), que apresentem identidade com os crimes previstos no art. 1º desta Lei. (Incluído pela Lei nº 14.688, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - os crimes previstos no § 1º do art. 240 e no art. 241-B da Lei nº 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente). (Incluído pela Lei 14.811, de 2024)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "VII - os crimes previstos no caput e nos §§ 1º e 2º do art. 240, no caput e no parágrafo único do art. 241, no caput e nos §§ 1º e 3º do art. 241-A, no caput do art. 241-B, no caput e nos §§ 1º e 2º do art. 241-D e no caput e no § 1º do art. 244-A da Lei nº 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente); (Redação dada pela Lei nº 15.487, de 2026)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - os crimes de domínio social estruturado e de favorecimento ao domínio social estruturado, previstos no caput e nos §§ 1º e 3º do art. 2º e no art. 3º da lei que institui o marco legal do combate ao crime organizado no Brasil. (Incluído pela Lei nº 15.358, de 2026)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º Os crimes hediondos, a prática da tortura, o tráfico ilícito de entorpecentes e drogas afins e o terrorismo são insuscetíveis de: (Vide Súmula Vinculante)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - anistia, graça e indulto;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - fiança e liberdade provisória.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "II - fiança. (Redação dada pela Lei nº 11.464, de 2007)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A pena por crime previsto neste artigo será cumprida integralmente em regime fechado.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 1o A pena por crime previsto neste artigo será cumprida inicialmente em regime fechado. (Redação dada pela Lei nº 11.464, de 2007)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Em caso de sentença condenatória, o juiz decidirá fundamentadamente se o réu poderá apelar em liberdade.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 2o A progressão de regime, no caso dos condenados aos crimes previstos neste artigo, dar-se-á após o cumprimento de 2/5 (dois quintos) da pena, se o apenado for primário, e de 3/5 (três quintos), se reincidente. (Redação dada pela Lei nº 11.464, de 2007)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A progressão de regime, no caso dos condenados pelos crimes previstos neste artigo, dar-se-á após o cumprimento de 2/5 (dois quintos) da pena, se o apenado for primário, e de 3/5 (três quintos), se reincidente, observado o disposto nos §§ 3º e 4º do art. 112 da Lei nº 7.210, de 11 de julho de 1984 (Lei de Execução Penal). (Redação dada pela Lei nº 13.769, de 2018) ",
+          "deleted": true
+        },
+        {
+          "text": " (Revogado pela Lei nº 13.964, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º A prisão temporária, sobre a qual dispõe a Lei nº 7.960, de 21 de dezembro de 1989, nos crimes previstos neste artigo, terá o prazo de trinta dias, prorrogável por igual período em caso de extrema e comprovada necessidade.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 3o Em caso de sentença condenatória, o juiz decidirá fundamentadamente se o réu poderá apelar em liberdade. (Redação dada pela Lei nº 11.464, de 2007)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4o A prisão temporária, sobre a qual dispõe a Lei no 7.960, de 21 de dezembro de 1989, nos crimes previstos neste artigo, terá o prazo de 30 (trinta) dias, prorrogável por igual período em caso de extrema e comprovada necessidade. (Incluído pela Lei nº 11.464, de 2007)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3º A União manterá estabelecimentos penais, de segurança máxima, destinados ao cumprimento de penas impostas a condenados de alta periculosidade, cuja permanência em presídios estaduais ponha em risco a ordem ou incolumidade pública.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4º (Vetado).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5º Ao art. 83 do Código Penal é acrescido o seguinte inciso:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "\"Art. 83. ..............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "........................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - cumprido mais de dois terços da pena, nos casos de condenação por crime hediondo, prática da tortura, tráfico ilícito de entorpecentes e drogas afins, e terrorismo, se o apenado não for reincidente específico em crimes dessa natureza.\"",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6º Os arts. 157, § 3º; 159, caput e seus §§ 1º, 2º e 3º; 213; 214; 223, caput e seu parágrafo único; 267, caput e 270; caput, todos do Código Penal, passam a vigorar com a seguinte redação:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "\"Art. 157. .............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Se da violência resulta lesão corporal grave, a pena é de reclusão, de cinco a quinze anos, além da multa; se resulta morte, a reclusão é de vinte a trinta anos, sem prejuízo da multa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "........................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 159. ...............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de oito a quinze anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º .................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de doze a vinte anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º .................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de dezesseis a vinte e quatro anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º .................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de vinte e quatro a trinta anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "........................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 213. ...............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de seis a dez anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 214. ...............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de seis a dez anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "........................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 223. ...............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de oito a doze anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. ........................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de doze a vinte e cinco anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "........................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 267. ...............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de dez a quinze anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "........................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 270. ...............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de dez a quinze anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".......................................................................\"",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7º Ao art. 159 do Código Penal fica acrescido o seguinte parágrafo:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "\"Art. 159. ..............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "........................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º Se o crime é cometido por quadrilha ou bando, o co-autor que denunciá-lo à autoridade, facilitando a libertação do seqüestrado, terá sua pena reduzida de um a dois terços.\"",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º Será de três a seis anos de reclusão a pena prevista no art. 288 do Código Penal, quando se tratar de crimes hediondos, prática da tortura, tráfico ilícito de entorpecentes e drogas afins ou terrorismo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O participante e o associado que denunciar à autoridade o bando ou quadrilha, possibilitando seu desmantelamento, terá a pena reduzida de um a dois terços.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 9º As penas fixadas no art. 6º para os crimes capitulados nos arts. 157, § 3º, 158, § 2º, 159, caput e seus §§ 1º, 2º e 3º, 213, caput e sua combinação com o art. 223, caput e parágrafo único, 214 e sua combinação com o art. 223, caput e parágrafo único, todos do Código Penal, são acrescidas de metade, respeitado o limite superior de trinta anos de reclusão, estando a vítima em qualquer das hipóteses referidas no art. 224 também do Código Penal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 10. O art. 35 da Lei nº 6.368, de 21 de outubro de 1976, passa a vigorar acrescido de parágrafo único, com a seguinte redação:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "\"Art. 35. ................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Os prazos procedimentais deste capítulo serão contados em dobro quando se tratar dos crimes previstos nos arts. 12, 13 e 14.\"",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 11. (Vetado).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 12. Esta lei entra em vigor na data de sua publicação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 13. Revogam-se as disposições em contrário.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 25 de julho de 1990; 169º da Independência e 102º da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "FERNANDO COLLOR",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Bernardo Cabral",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 26.7.1990",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

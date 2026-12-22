@@ -256,7 +256,7 @@ def prepare(root=ROOT):
         event=history_event(spec['id'],previous,candidate,history)
         if event:
             history.append(event)
-        report[spec['id']]={**changes(current.get(spec['id'],archived[spec['id']]),candidate),
+        report[spec['id']]={**changes(current.get(spec['id'],archived.get(spec['id'],{'articles':[]})),candidate),
                             'articles':len(candidate['articles']),'source':candidate['source']}
     # Validate every document first; no generated output is written on failure.
     payload='export const officialImported = '+json.dumps(candidates,ensure_ascii=False,separators=(',',':'))+';\n'

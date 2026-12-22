@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "id": "greve",
+  "name": "Lei de Greve",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l7783.htm",
+  "captured_at": "2026-12-21T16:37:00+00:00",
+  "raw_sha256": "8b635fe363f92a515d6444576e721d5eb2b5aaa5a3edf5b69c929fcb23def585",
+  "semantic_sha256": "ea9e315cabd2e43053b98e1f0be1cf7cc4525c34f83fe79ff672ba8bebf14c9b",
+  "article_counts": {
+    "main": 19
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI Nº 7.783, DE 28 DE JUNHO DE 1989.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Conversão da Medida Provisória nº 59, de 1989",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dispõe sobre o exercício do direito de greve, define as atividades essenciais, regula o atendimento das necessidades inadiáveis da comunidade, e dá outras providências.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O PRESIDENTE DA REPÚBLICA, faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º É assegurado o direito de greve, competindo aos trabalhadores decidir sobre a oportunidade de exercê-lo e sobre os interesses que devam por meio dele defender.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O direito de greve será exercido na forma estabelecida nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º Para os fins desta Lei, considera-se legítimo exercício do direito de greve a suspensão coletiva, temporária e pacífica, total ou parcial, de prestação pessoal de serviços a empregador.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3º Frustrada a negociação ou verificada a impossibilidade de recursos via arbitral, é facultada a cessação coletiva do trabalho.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A entidade patronal correspondente ou os empregadores diretamente interessados serão notificados, com antecedência mínima de 48 (quarenta e oito) horas, da paralisação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4º Caberá à entidade sindical correspondente convocar, na forma do seu estatuto, assembléia geral que definirá as reivindicações da categoria e deliberará sobre a paralisação coletiva da prestação de serviços.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O estatuto da entidade sindical deverá prever as formalidades de convocação e o quorum para a deliberação, tanto da deflagração quanto da cessação da greve.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Na falta de entidade sindical, a assembléia geral dos trabalhadores interessados deliberará para os fins previstos no \"caput\", constituindo comissão de negociação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5º A entidade sindical ou comissão especialmente eleita representará os interesses dos trabalhadores nas negociações ou na Justiça do Trabalho.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6º São assegurados aos grevistas, dentre outros direitos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - o emprego de meios pacíficos tendentes a persuadir ou aliciar os trabalhadores a aderirem à greve;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a arrecadação de fundos e a livre divulgação do movimento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Em nenhuma hipótese, os meios adotados por empregados e empregadores poderão violar ou constranger os direitos e garantias fundamentais de outrem.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º É vedado às empresas adotar meios para constranger o empregado ao comparecimento ao trabalho, bem como capazes de frustrar a divulgação do movimento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º As manifestações e atos de persuasão utilizados pelos grevistas não poderão impedir o acesso ao trabalho nem causar ameaça ou dano à propriedade ou pessoa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7º Observadas as condições previstas nesta Lei, a participação em greve suspende o contrato de trabalho, devendo as relações obrigacionais, durante o período, ser regidas pelo acordo, convenção, laudo arbitral ou decisão da Justiça do Trabalho.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. É vedada a rescisão de contrato de trabalho durante a greve, bem como a contratação de trabalhadores substitutos, exceto na ocorrência das hipóteses previstas nos arts. 9º e 14.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º A Justiça do Trabalho, por iniciativa de qualquer das partes ou do Ministério Público do Trabalho, decidirá sobre a procedência, total ou parcial, ou improcedência das reivindicações, cumprindo ao Tribunal publicar, de imediato, o competente acórdão.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 9º Durante a greve, o sindicato ou a comissão de negociação, mediante acordo com a entidade patronal ou diretamente com o empregador, manterá em atividade equipes de empregados com o propósito de assegurar os serviços cuja paralisação resultem em prejuízo irreparável, pela deterioração irreversível de bens, máquinas e equipamentos, bem como a manutenção daqueles essenciais à retomada das atividades da empresa quando da cessação do movimento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Não havendo acordo, é assegurado ao empregador, enquanto perdurar a greve, o direito de contratar diretamente os serviços necessários a que se refere este artigo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 10 São considerados serviços ou atividades essenciais:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - tratamento e abastecimento de água; produção e distribuição de energia elétrica, gás e combustíveis;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - assistência médica e hospitalar;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - distribuição e comercialização de medicamentos e alimentos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - funerários;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - transporte coletivo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - captação e tratamento de esgoto e lixo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - telecomunicações;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - guarda, uso e controle de substâncias radioativas, equipamentos e materiais nucleares;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX - processamento de dados ligados a serviços essenciais;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "X - controle de tráfego aéreo;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "X - controle de tráfego aéreo e navegação aérea; e",
+          "deleted": true
+        },
+        {
+          "text": " ",
+          "deleted": false
+        },
+        {
+          "text": " (Redação dada pela Medida Provisória nº 866, de 2018)",
+          "deleted": true
+        },
+        {
+          "text": " ",
+          "deleted": false
+        },
+        {
+          "text": " (Revogada pela Medida Provisória nº 883, de 2019)",
+          "deleted": true
+        },
+        {
+          "text": " (Vigência Encerrada)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "X - controle de tráfego aéreo;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "X - controle de tráfego aéreo e navegação aérea; e (Redação dada pela Medida Provisória nº 866, de 2018)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "X - controle de tráfego aéreo e navegação aérea; (Redação dada pela Lei nº 13.903, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XI compensação bancária.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XII - atividades médico-periciais relacionadas com o regime geral de previdência social e a assistência social; (Incluído pela Lei nº 13.846, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIII - atividades médico-periciais relacionadas com a caracterização do impedimento físico, mental, intelectual ou sensorial da pessoa com deficiência, por meio da integração de equipes multiprofissionais e interdisciplinares, para fins de reconhecimento de direitos previstos em lei, em especial na Lei nº 13.146, de 6 de julho de 2015 (Estatuto da Pessoa com Deficiência); e (Incluído pela Lei nº 13.846, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIV - outras prestações médico-periciais da carreira de Perito Médico Federal indispensáveis ao atendimento das necessidades inadiáveis da comunidade. (Incluído pela Lei nº 13.846, de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XV - atividades portuárias. (Incluído pela Medida Provisória nº 945, de 2020).",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "XV - atividades portuárias. (Incluído pela Lei nº 14.047, de 2020)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 11. Nos serviços ou atividades essenciais, os sindicatos, os empregadores e os trabalhadores ficam obrigados, de comum acordo, a garantir, durante a greve, a prestação dos serviços indispensáveis ao atendimento das necessidades inadiáveis da comunidade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. São necessidades inadiáveis, da comunidade aquelas que, não atendidas, coloquem em perigo iminente a sobrevivência, a saúde ou a segurança da população.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 12. No caso de inobservância do disposto no artigo anterior, o Poder Público assegurará a prestação dos serviços indispensáveis.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 13 Na greve, em serviços ou atividades essenciais, ficam as entidades sindicais ou os trabalhadores, conforme o caso, obrigados a comunicar a decisão aos empregadores e aos usuários com antecedência mínima de 72 (setenta e duas) horas da paralisação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 14 Constitui abuso do direito de greve a inobservância das normas contidas na presente Lei, bem como a manutenção da paralisação após a celebração de acordo, convenção ou decisão da Justiça do Trabalho.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Na vigência de acordo, convenção ou sentença normativa não constitui abuso do exercício do direito de greve a paralisação que:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - tenha por objetivo exigir o cumprimento de cláusula ou condição;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - seja motivada pela superveniência de fatos novo ou acontecimento imprevisto que modifique substancialmente a relação de trabalho.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 15 A responsabilidade pelos atos praticados, ilícitos ou crimes cometidos, no curso da greve, será apurada, conforme o caso, segundo a legislação trabalhista, civil ou penal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Deverá o Ministério Público, de ofício, requisitar a abertura do competente inquérito e oferecer denúncia quando houver indício da prática de delito.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 16. Para os fins previstos no art. 37, inciso VII, da Constituição, lei complementar definirá os termos e os limites em que o direito de greve poderá ser exercido.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 17. Fica vedada a paralisação das atividades, por iniciativa do empregador, com o objetivo de frustrar negociação ou dificultar o atendimento de reivindicações dos respectivos empregados (lockout).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A prática referida no caput assegura aos trabalhadores o direito à percepção dos salários durante o período de paralisação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 18. Ficam revogados a Lei nº 4.330, de 1º de junho de 1964, o Decreto-Lei nº 1.632, de 4 de agosto de 1978, e demais disposições em contrário.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 19 Esta Lei entra em vigor na data de sua publicação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 28 de junho de 1989; 168º da Independência e 101º da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "JOSÉ SARNEY",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Oscar Dias Corrêa",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dorothea Werneck",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 29.6.1989",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

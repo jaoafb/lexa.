@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {officialImported} from '../../data/official/legislation.js';
 import {readingArticle} from '../../src/legislative-history-model.js';
 
-test('leitor separa todos os runs riscados das 13 fontes sem modificar as fontes',()=>{
- assert.equal(Object.keys(officialImported).length,13);
+test('leitor separa todos os runs riscados das fontes oficiais sem modificar as fontes',()=>{
+ const sources=JSON.parse(readFileSync(new URL('../../monitor/sources.json',import.meta.url),'utf8'));
+ assert.equal(Object.keys(officialImported).length,sources.length);
  for(const [code,collection] of Object.entries(officialImported)){
   const snapshot=JSON.stringify(collection);
   for(const article of collection.articles){

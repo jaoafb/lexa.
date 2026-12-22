@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "id": "nao-e-nao",
+  "name": "Protocolo Não é Não",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14786.htm",
+  "captured_at": "2026-12-21T16:58:39+00:00",
+  "raw_sha256": "b8eea8d046daf7aa9ca432071fea7a453c3ccd01adc543fe16493284e6627321",
+  "semantic_sha256": "52aa310ae281ac32df5ee57e85f5b9bec34f72df859b70460fb060e1ce0814fd",
+  "article_counts": {
+    "main": 12
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Secretaria Especial para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI Nº 14.786, DE 28 DE DEZEMBRO DE 2023",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Cria o protocolo “Não é Não”, para prevenção ao constrangimento e à violência contra a mulher e para proteção à vítima; institui o selo “Não é Não - Mulheres Seguras”; e altera a Lei nº 14.597, de 14 de junho de 2023 (Lei Geral do Esporte).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O PRESIDENTE DA REPÚBLICA Faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º Esta Lei cria o protocolo “Não é Não”, para prevenção ao constrangimento e à violência contra a mulher e para proteção à vítima, bem como institui o selo “Não é Não - Mulheres Seguras”.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º O protocolo “Não é Não” será implementado no ambiente de casas noturnas e de boates, em espetáculos musicais realizados em locais fechados e em shows, com venda de bebida alcoólica, para promover a proteção das mulheres e para prevenir e enfrentar o constrangimento e a violência contra elas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O disposto nesta Lei não se aplica a cultos nem a outros eventos realizados em locais de natureza religiosa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3º Para os fins desta Lei, considera-se:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - constrangimento: qualquer insistência, física ou verbal, sofrida pela mulher depois de manifestada a sua discordância com a interação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - violência: uso da força que tenha como resultado lesão, morte ou dano, entre outros, conforme legislação penal em vigor.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4º Na aplicação do protocolo “Não é Não”, devem ser observados os seguintes princípios:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - respeito ao relato da vítima acerca do constrangimento ou da violência sofrida;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - preservação da dignidade, da honra, da intimidade e da integridade física e psicológica da vítima;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - celeridade no cumprimento do disposto nesta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - articulação de esforços públicos e privados para o enfrentamento do constrangimento e da violência contra a mulher.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5º São direitos da mulher:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - ser prontamente protegida pela equipe do estabelecimento a fim de que possa relatar o constrangimento ou a violência sofridos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - ser informada sobre os seus direitos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - ser imediatamente afastada e protegida do agressor;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - ter respeitadas as suas decisões em relação às medidas de apoio previstas nesta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - ter as providências previstas nesta Lei cumpridas com celeridade;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - ser acompanhada por pessoa de sua escolha;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - definir se sofreu constrangimento ou violência, para os efeitos das medidas previstas nesta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - ser acompanhada até o seu transporte, caso decida deixar o local.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6º São deveres dos estabelecimentos referidos no caput dos arts. 2º e 9º desta Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - assegurar que na sua equipe tenha pelo menos uma pessoa qualificada para atender ao protocolo “Não é Não”;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - manter, em locais visíveis, informação sobre a forma de acionar o protocolo “Não é Não” e os números de telefone de contato da Polícia Militar e da Central de Atendimento à Mulher - Ligue 180;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - certificar-se com a vítima, quando observada possível situação de constrangimento, da necessidade de assistência, facultada a aplicação das medidas previstas no art. 7º desta Lei para fazer cessar o constrangimento;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - se houver indícios de violência:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) proteger a mulher e proceder às medidas de apoio previstas nesta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) afastar a vítima do agressor, inclusive do seu alcance visual, facultado a ela ter o acompanhamento de pessoa de sua escolha;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) colaborar para a identificação das possíveis testemunhas do fato;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) solicitar o comparecimento da Polícia Militar ou do agente público competente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e) isolar o local específico onde existam vestígios da violência, até a chegada da Polícia Militar ou do agente público competente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - se o estabelecimento dispuser de sistema de câmeras de segurança:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) garantir o acesso às imagens à Polícia Civil, à perícia oficial e aos diretamente envolvidos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) preservar, pelo período mínimo de 30 (trinta) dias, as imagens relacionadas com o ocorrido;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - garantir todos os direitos da denunciante previstos no art. 5º desta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7º A seu critério, os estabelecimentos abrangidos por esta Lei ou os que ostentarem o selo “Não é Não - Mulheres Seguras”, nos termos do art. 9º desta Lei, poderão, entre outras medidas:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - adotar ações que julgarem cabíveis para preservar a dignidade e a integridade física e psicológica da denunciante e para subsidiar a atuação dos órgãos de saúde e de segurança pública eventualmente acionados;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - retirar o ofensor do estabelecimento e impedir o seu reingresso até o término das atividades, nos casos de constrangimento;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - criar um código próprio, divulgado nos sanitários femininos, para que as mulheres possam alertar os funcionários sobre a necessidade de ajuda, a fim de que eles tomem as providências necessárias.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º O poder público promoverá:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - campanhas educativas sobre o protocolo “Não é Não”;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - ações de formação periódica para conscientização e implementação do protocolo “Não é Não”, direcionadas aos empreendedores e aos trabalhadores dos estabelecimentos previstos nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 9º Fica instituído o selo “Não é Não - Mulheres Seguras”, que será concedido pelo poder público a qualquer estabelecimento comercial não abrangido pela obrigatoriedade prevista no caput do art. 2º desta Lei que implementar o protocolo “Não é Não”, conforme regulamentação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O poder público manterá e divulgará a lista “Local Seguro Para Mulheres” com as empresas que possuírem o selo “Não é Não - Mulheres Seguras”.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 10. O descumprimento total ou parcial do protocolo “Não é Não” implica as seguintes penalidades:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - aos estabelecimentos previstos no caput do art. 2º desta Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) advertência;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) outras penalidades previstas em lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - aos estabelecimentos que receberam o selo “Não é Não - Mulheres Seguras”, nos termos do art. 9º desta Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) advertência;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) revogação da concessão do selo “Não é Não - Mulheres Seguras”;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) exclusão do estabelecimento da lista “Local Seguro para Mulheres”;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) outras penalidades previstas em lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Aos estabelecimentos previstos no caput do art. 2º que comprovadamente tenham atendido a todas as disposições desta Lei fica assegurada a não aplicabilidade de quaisquer sanções em decorrência dos atos previstos no art. 3º desta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 11. O caput do art. 150 da Lei nº 14.597, de 14 de junho de 2023 (Lei Geral do Esporte) passa a vigorar acrescido do seguinte inciso III:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 150. ...............................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".........................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - aplicar as disposições dos arts. 5º a 9º da lei que cria o protocolo ‘Não é Não’.” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 12. Esta Lei entra em vigor após decorridos 180 (cento e oitenta) dias de sua publicação oficial.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 28 de dezembro de 2023; 202o da Independência e 135o da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LUIZ INÁCIO LULA DA SILVA",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Camilo Sobreira de Santana",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Ricardo Garcia Cappelli",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Aparecida Gonçalves",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Nísia Verônica Trindade Lima.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 29.12.2023 e retificado no DOU de 29.12.2023",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

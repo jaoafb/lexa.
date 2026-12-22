@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "aviso-previo",
+  "name": "Lei do Aviso Prévio Proporcional",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm",
+  "captured_at": "2026-12-21T16:58:30+00:00",
+  "raw_sha256": "ba7703752e1949817afbbac714fc3f362d9b5e6c1f0fac314be2442f657fdc03",
+  "semantic_sha256": "2ecbb72149d558e98a8b54640db34eca730c4d3fd4847db57d56cbe2ae33136f",
+  "article_counts": {
+    "main": 2
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI Nº 12.506, DE 11 DE OUTUBRO DE 2011.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dispõe sobre o aviso prévio e dá outras providências.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "A PRESIDENTA DA REPÚBLICA Faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º O aviso prévio, de que trata o Capítulo VI do Título IV da Consolidação das Leis do Trabalho - CLT, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, será concedido na proporção de 30 (trinta) dias aos empregados que contem até 1 (um) ano de serviço na mesma empresa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Ao aviso prévio previsto neste artigo serão acrescidos 3 (três) dias por ano de serviço prestado na mesma empresa, até o máximo de 60 (sessenta) dias, perfazendo um total de até 90 (noventa) dias.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º Esta Lei entra em vigor na data de sua publicação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 11 de outubro de 2011; 190º da Independência e 123º da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DILMA ROUSSEFF",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "José Eduardo Cardozo",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Guido Mantega",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Carlos Lupi",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Fernando Damata Pimentel",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Miriam Belchior",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Garibaldi Alves Filho",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Luis Inácio Lucena Adams",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 13.10.2011",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

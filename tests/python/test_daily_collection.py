@@ -59,7 +59,8 @@ class DailyCollectionTests(unittest.TestCase):
         from pilot_official_sources import ROOT
 
         specs = json.loads((ROOT / 'monitor/sources.json').read_text(encoding='utf-8'))
-        self.assertEqual({spec['id'] for spec in specs}, set(CAMARA_IDS))
+        daily_ids = {spec['id'] for spec in specs if spec.get('daily_camara', True)}
+        self.assertEqual(daily_ids, set(CAMARA_IDS))
 
     def test_existing_run_directory_is_never_overwritten(self):
         with TemporaryDirectory() as temporary:

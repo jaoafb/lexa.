@@ -1,0 +1,2426 @@
+{
+  "schema_version": 1,
+  "id": "cidade",
+  "name": "Estatuto da Cidade",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm",
+  "captured_at": "2026-12-21T14:59:13+00:00",
+  "raw_sha256": "490a3c026d7d57d08afcf27ddf5049bf4bacdf48c4f1f52774cc3fdbd0b33027",
+  "semantic_sha256": "b77cf059c4c1be9b94741733c55aa57c77bb39fe52f1ad7a0dcaed9ba8bae1b3",
+  "article_counts": {
+    "main": 58
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI No 10.257, DE 10 DE JULHO DE 2001.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Mensagem de Veto nº 730",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "(Vide Lei nº 15.432, de 2026) Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Regulamenta os arts. 182 e 183 da Constituição Federal, estabelece diretrizes gerais da política urbana e dá outras providências.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O PRESIDENTE DA REPÚBLICA Faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DIRETRIZES GERAIS",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1o Na execução da política urbana, de que tratam os arts. 182 e 183 da Constituição Federal, será aplicado o previsto nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Para todos os efeitos, esta Lei, denominada Estatuto da Cidade, estabelece normas de ordem pública e interesse social que regulam o uso da propriedade urbana em prol do bem coletivo, da segurança e do bem-estar dos cidadãos, bem como do equilíbrio ambiental.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2o A política urbana tem por objetivo ordenar o pleno desenvolvimento das funções sociais da cidade e da propriedade urbana, mediante as seguintes diretrizes gerais:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – garantia do direito a cidades sustentáveis, entendido como o direito à terra urbana, à moradia, ao saneamento ambiental, à infra-estrutura urbana, ao transporte e aos serviços públicos, ao trabalho e ao lazer, para as presentes e futuras gerações;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – gestão democrática por meio da participação da população e de associações representativas dos vários segmentos da comunidade na formulação, execução e acompanhamento de planos, programas e projetos de desenvolvimento urbano;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – cooperação entre os governos, a iniciativa privada e os demais setores da sociedade no processo de urbanização, em atendimento ao interesse social;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV – planejamento do desenvolvimento das cidades, da distribuição espacial da população e das atividades econômicas do Município e do território sob sua área de influência, de modo a evitar e corrigir as distorções do crescimento urbano e seus efeitos negativos sobre o meio ambiente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V – oferta de equipamentos urbanos e comunitários, transporte e serviços públicos adequados aos interesses e necessidades da população e às características locais;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI – ordenação e controle do uso do solo, de forma a evitar:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) a utilização inadequada dos imóveis urbanos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) a proximidade de usos incompatíveis ou inconvenientes;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) o parcelamento do solo, a edificação ou o uso excessivos ou inadequados em relação à infra-estrutura urbana;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) a instalação de empreendimentos ou atividades que possam funcionar como pólos geradores de tráfego, sem a previsão da infra-estrutura correspondente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e) a retenção especulativa de imóvel urbano, que resulte na sua subutilização ou não utilização;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "f) a deterioração das áreas urbanizadas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "g) a poluição e a degradação ambiental;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "h) a exposição da população a riscos de desastres naturais; (Incluído pela Medida Provisória nº 547, de 2011).",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "h) a exposição da população a riscos de desastres. (Incluído dada pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII – integração e complementaridade entre as atividades urbanas e rurais, tendo em vista o desenvolvimento socioeconômico do Município e do território sob sua área de influência;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII – adoção de padrões de produção e consumo de bens e serviços e de expansão urbana compatíveis com os limites da sustentabilidade ambiental, social e econômica do Município e do território sob sua área de influência;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX – justa distribuição dos benefícios e ônus decorrentes do processo de urbanização;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "X – adequação dos instrumentos de política econômica, tributária e financeira e dos gastos públicos aos objetivos do desenvolvimento urbano, de modo a privilegiar os investimentos geradores de bem-estar geral e a fruição dos bens pelos diferentes segmentos sociais;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XI – recuperação dos investimentos do Poder Público de que tenha resultado a valorização de imóveis urbanos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XII – proteção, preservação e recuperação do meio ambiente natural e construído, do patrimônio cultural, histórico, artístico, paisagístico e arqueológico;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIII – audiência do Poder Público municipal e da população interessada nos processos de implantação de empreendimentos ou atividades com efeitos potencialmente negativos sobre o meio ambiente natural ou construído, o conforto ou a segurança da população;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIV – regularização fundiária e urbanização de áreas ocupadas por população de baixa renda mediante o estabelecimento de normas especiais de urbanização, uso e ocupação do solo e edificação, consideradas a situação socioeconômica da população e as normas ambientais;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XV – simplificação da legislação de parcelamento, uso e ocupação do solo e das normas edilícias, com vistas a permitir a redução dos custos e o aumento da oferta dos lotes e unidades habitacionais;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XVI – isonomia de condições para os agentes públicos e privados na promoção de empreendimentos e atividades relativos ao processo de urbanização, atendido o interesse social.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XVII - estímulo à utilização, nos parcelamentos do solo e nas edificações urbanas, de sistemas operacionais, padrões construtivos e aportes tecnológicos que objetivem a redução de impactos ambientais e a economia de recursos naturais. (Incluído pela Lei nº 12.836, de 2013)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XVIII - tratamento prioritário às obras e edificações de infraestrutura de energia, telecomunicações, abastecimento de água e saneamento. (Incluído pela Lei nº 13.116, de 2015)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIX – garantia de condições condignas de acessibilidade, utilização e conforto nas dependências internas das edificações urbanas, inclusive nas destinadas à moradia e ao serviço dos trabalhadores domésticos, observados requisitos mínimos de dimensionamento, ventilação, iluminação, ergonomia, privacidade e qualidade dos materiais empregados. (Incluído pela Lei nº 13.699, de 2018)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XX - promoção de conforto, abrigo, descanso, bem-estar e acessibilidade na fruição dos espaços livres de uso público, de seu mobiliário e de suas interfaces com os espaços de uso privado, vedado o emprego de materiais, estruturas, equipamentos e técnicas construtivas hostis que tenham como objetivo ou resultado o afastamento de pessoas em situação de rua, idosos, jovens e outros segmentos da população. (Redação dada pela Lei nº 14.489, de 2022) Regulamento",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XXI – adequada construção, instalação, sinalização, higienização e conservação dos equipamentos públicos e privados de uso coletivo, com vistas à prevenção de acidentes e à proteção da saúde dos usuários. (Incluído pela Lei nº 15.333, de 2026) Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3o Compete à União, entre outras atribuições de interesse da política urbana:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – legislar sobre normas gerais de direito urbanístico;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – legislar sobre normas para a cooperação entre a União, os Estados, o Distrito Federal e os Municípios em relação à política urbana, tendo em vista o equilíbrio do desenvolvimento e do bem-estar em âmbito nacional;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – promover, por iniciativa própria e em conjunto com os Estados, o Distrito Federal e os Municípios, programas de construção de moradias e a melhoria das condições habitacionais e de saneamento básico;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "III - promover, por iniciativa própria e em conjunto com os Estados, o Distrito Federal e os Municípios, programas de construção de moradias e melhoria das condições habitacionais, de saneamento básico, das calçadas, dos passeios públicos, do mobiliário urbano e dos demais espaços de uso público; (Redação dada pela Lei nº 13.146, de 2015) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV – instituir diretrizes para o desenvolvimento urbano, inclusive habitação, saneamento básico e transportes urbanos;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "IV - instituir diretrizes para o desenvolvimento urbano, inclusive habitação, saneamento básico, transportes urbanos e infraestrutura de energia e telecomunicações; (Redação dada pela Lei nº 13.116, de 2015)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "IV - instituir diretrizes para desenvolvimento urbano, inclusive habitação, saneamento básico, transporte e mobilidade urbana, que incluam regras de acessibilidade aos locais de uso público; (Redação dada pela Lei nº 13.146, de 2015) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V – elaborar e executar planos nacionais e regionais de ordenação do território e de desenvolvimento econômico e social.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DOS INSTRUMENTOS DA POLÍTICA URBANA",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dos instrumentos em geral",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4o Para os fins desta Lei, serão utilizados, entre outros instrumentos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – planos nacionais, regionais e estaduais de ordenação do território e de desenvolvimento econômico e social;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – planejamento das regiões metropolitanas, aglomerações urbanas e microrregiões;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – planejamento municipal, em especial:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) plano diretor;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) disciplina do parcelamento, do uso e da ocupação do solo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) zoneamento ambiental;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) plano plurianual;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e) diretrizes orçamentárias e orçamento anual;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "f) gestão orçamentária participativa;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "g) planos, programas e projetos setoriais;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "h) planos de desenvolvimento econômico e social;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV – institutos tributários e financeiros:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) imposto sobre a propriedade predial e territorial urbana - IPTU;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) contribuição de melhoria;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) incentivos e benefícios fiscais e financeiros;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V – institutos jurídicos e políticos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) desapropriação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) servidão administrativa;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) limitações administrativas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) tombamento de imóveis ou de mobiliário urbano;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e) instituição de unidades de conservação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "f) instituição de zonas especiais de interesse social;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "g) concessão de direito real de uso;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "h) concessão de uso especial para fins de moradia;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "i) parcelamento, edificação ou utilização compulsórios;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "j) usucapião especial de imóvel urbano;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "l) direito de superfície;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "m) direito de preempção;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "n) outorga onerosa do direito de construir e de alteração de uso;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "o) transferência do direito de construir;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "p) operações urbanas consorciadas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "q) regularização fundiária;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "r) assistência técnica e jurídica gratuita para as comunidades e grupos sociais menos favorecidos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "s) referendo popular e plebiscito;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "t) demarcação urbanística para fins de regularização fundiária; (Incluído pela Medida Provisória nº 459, de 2009)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "t) demarcação urbanística para fins de regularização fundiária; (Incluído pela Lei nº 11.977, de 2009)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "u) legitimação de posse. (Incluído pela Medida Provisória nº 459, de 2009)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "u) legitimação de posse. (Incluído pela Lei nº 11.977, de 2009)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI – estudo prévio de impacto ambiental (EIA) e estudo prévio de impacto de vizinhança (EIV).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Os instrumentos mencionados neste artigo regem-se pela legislação que lhes é própria, observado o disposto nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o Nos casos de programas e projetos habitacionais de interesse social, desenvolvidos por órgãos ou entidades da Administração Pública com atuação específica nessa área, a concessão de direito real de uso de imóveis públicos poderá ser contratada coletivamente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o Os instrumentos previstos neste artigo que demandam dispêndio de recursos por parte do Poder Público municipal devem ser objeto de controle social, garantida a participação de comunidades, movimentos e entidades da sociedade civil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do parcelamento, edificação ou utilização compulsórios",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5o Lei municipal específica para área incluída no plano diretor poderá determinar o parcelamento, a edificação ou a utilização compulsórios do solo urbano não edificado, subutilizado ou não utilizado, devendo fixar as condições e os prazos para implementação da referida obrigação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Considera-se subutilizado o imóvel:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – cujo aproveitamento seja inferior ao mínimo definido no plano diretor ou em legislação dele decorrente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O proprietário será notificado pelo Poder Executivo municipal para o cumprimento da obrigação, devendo a notificação ser averbada no cartório de registro de imóveis.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o A notificação far-se-á:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – por funcionário do órgão competente do Poder Público municipal, ao proprietário do imóvel ou, no caso de este ser pessoa jurídica, a quem tenha poderes de gerência geral ou administração;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – por edital quando frustrada, por três vezes, a tentativa de notificação na forma prevista pelo inciso I.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4o Os prazos a que se refere o caput não poderão ser inferiores a:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - um ano, a partir da notificação, para que seja protocolado o projeto no órgão municipal competente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - dois anos, a partir da aprovação do projeto, para iniciar as obras do empreendimento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5o Em empreendimentos de grande porte, em caráter excepcional, a lei municipal específica a que se refere o caput poderá prever a conclusão em etapas, assegurando-se que o projeto aprovado compreenda o empreendimento como um todo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6o A transmissão do imóvel, por ato inter vivos ou causa mortis, posterior à data da notificação, transfere as obrigações de parcelamento, edificação ou utilização previstas no art. 5o desta Lei, sem interrupção de quaisquer prazos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do IPTU progressivo no tempo",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7o Em caso de descumprimento das condições e dos prazos previstos na forma do caput do art. 5o desta Lei, ou não sendo cumpridas as etapas previstas no § 5o do art. 5o desta Lei, o Município procederá à aplicação do imposto sobre a propriedade predial e territorial urbana (IPTU) progressivo no tempo, mediante a majoração da alíquota pelo prazo de cinco anos consecutivos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o O valor da alíquota a ser aplicado a cada ano será fixado na lei específica a que se refere o caput do art. 5o desta Lei e não excederá a duas vezes o valor referente ao ano anterior, respeitada a alíquota máxima de quinze por cento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o Caso a obrigação de parcelar, edificar ou utilizar não esteja atendida em cinco anos, o Município manterá a cobrança pela alíquota máxima, até que se cumpra a referida obrigação, garantida a prerrogativa prevista no art. 8o.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o É vedada a concessão de isenções ou de anistia relativas à tributação progressiva de que trata este artigo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção IV",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da desapropriação com pagamento em títulos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8o Decorridos cinco anos de cobrança do IPTU progressivo sem que o proprietário tenha cumprido a obrigação de parcelamento, edificação ou utilização, o Município poderá proceder à desapropriação do imóvel, com pagamento em títulos da dívida pública.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Os títulos da dívida pública terão prévia aprovação pelo Senado Federal e serão resgatados no prazo de até dez anos, em prestações anuais, iguais e sucessivas, assegurados o valor real da indenização e os juros legais de seis por cento ao ano.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O valor real da indenização:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – refletirá o valor da base de cálculo do IPTU, descontado o montante incorporado em função de obras realizadas pelo Poder Público na área onde o mesmo se localiza após a notificação de que trata o § 2o do art. 5o desta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – não computará expectativas de ganhos, lucros cessantes e juros compensatórios.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o Os títulos de que trata este artigo não terão poder liberatório para pagamento de tributos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4o O Município procederá ao adequado aproveitamento do imóvel no prazo máximo de cinco anos, contado a partir da sua incorporação ao patrimônio público.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5o O aproveitamento do imóvel poderá ser efetivado diretamente pelo Poder Público ou por meio de alienação ou concessão a terceiros, observando-se, nesses casos, o devido procedimento licitatório.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 6o Ficam mantidas para o adquirente de imóvel nos termos do § 5o as mesmas obrigações de parcelamento, edificação ou utilização previstas no art. 5o desta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção V",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da usucapião especial de imóvel urbano",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 9o Aquele que possuir como sua área ou edificação urbana de até duzentos e cinqüenta metros quadrados, por cinco anos, ininterruptamente e sem oposição, utilizando-a para sua moradia ou de sua família, adquirir-lhe-á o domínio, desde que não seja proprietário de outro imóvel urbano ou rural.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o O título de domínio será conferido ao homem ou à mulher, ou a ambos, independentemente do estado civil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O direito de que trata este artigo não será reconhecido ao mesmo possuidor mais de uma vez.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o Para os efeitos deste artigo, o herdeiro legítimo continua, de pleno direito, a posse de seu antecessor, desde que já resida no imóvel por ocasião da abertura da sucessão.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 10. As áreas urbanas com mais de duzentos e cinqüenta metros quadrados, ocupadas por população de baixa renda para sua moradia, por cinco anos, ininterruptamente e sem oposição, onde não for possível identificar os terrenos ocupados por cada possuidor, são susceptíveis de serem usucapidas coletivamente, desde que os possuidores não sejam proprietários de outro imóvel urbano ou rural.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Art. 10. Os núcleos urbanos informais existentes sem oposição há mais de cinco anos e cuja área total dividida pelo número de possuidores seja inferior a duzentos e cinquenta metros quadrados por possuidor são suscetíveis de serem usucapidos coletivamente, desde que os possuidores não sejam proprietários de outro imóvel urbano ou rural. (Redação dada pela lei nº 13.465, de 2017)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o O possuidor pode, para o fim de contar o prazo exigido por este artigo, acrescentar sua posse à de seu antecessor, contanto que ambas sejam contínuas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o A usucapião especial coletiva de imóvel urbano será declarada pelo juiz, mediante sentença, a qual servirá de título para registro no cartório de registro de imóveis.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o Na sentença, o juiz atribuirá igual fração ideal de terreno a cada possuidor, independentemente da dimensão do terreno que cada um ocupe, salvo hipótese de acordo escrito entre os condôminos, estabelecendo frações ideais diferenciadas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4o O condomínio especial constituído é indivisível, não sendo passível de extinção, salvo deliberação favorável tomada por, no mínimo, dois terços dos condôminos, no caso de execução de urbanização posterior à constituição do condomínio.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5o As deliberações relativas à administração do condomínio especial serão tomadas por maioria de votos dos condôminos presentes, obrigando também os demais, discordantes ou ausentes.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 11. Na pendência da ação de usucapião especial urbana, ficarão sobrestadas quaisquer outras ações, petitórias ou possessórias, que venham a ser propostas relativamente ao imóvel usucapiendo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 12. São partes legítimas para a propositura da ação de usucapião especial urbana:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – o possuidor, isoladamente ou em litisconsórcio originário ou superveniente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – os possuidores, em estado de composse;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – como substituto processual, a associação de moradores da comunidade, regularmente constituída, com personalidade jurídica, desde que explicitamente autorizada pelos representados.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Na ação de usucapião especial urbana é obrigatória a intervenção do Ministério Público.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O autor terá os benefícios da justiça e da assistência judiciária gratuita, inclusive perante o cartório de registro de imóveis.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 13. A usucapião especial de imóvel urbano poderá ser invocada como matéria de defesa, valendo a sentença que a reconhecer como título para registro no cartório de registro de imóveis.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 14. Na ação judicial de usucapião especial de imóvel urbano, o rito processual a ser observado é o sumário.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção VI",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da concessão de uso especial para fins de moradia",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 15. (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 16. (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 17. (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 18. (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 19. (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 20. (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção VII",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do direito de superfície",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 21. O proprietário urbano poderá conceder a outrem o direito de superfície do seu terreno, por tempo determinado ou indeterminado, mediante escritura pública registrada no cartório de registro de imóveis.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o O direito de superfície abrange o direito de utilizar o solo, o subsolo ou o espaço aéreo relativo ao terreno, na forma estabelecida no contrato respectivo, atendida a legislação urbanística.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o A concessão do direito de superfície poderá ser gratuita ou onerosa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o O superficiário responderá integralmente pelos encargos e tributos que incidirem sobre a propriedade superficiária, arcando, ainda, proporcionalmente à sua parcela de ocupação efetiva, com os encargos e tributos sobre a área objeto da concessão do direito de superfície, salvo disposição em contrário do contrato respectivo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4o O direito de superfície pode ser transferido a terceiros, obedecidos os termos do contrato respectivo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5o Por morte do superficiário, os seus direitos transmitem-se a seus herdeiros.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 22. Em caso de alienação do terreno, ou do direito de superfície, o superficiário e o proprietário, respectivamente, terão direito de preferência, em igualdade de condições à oferta de terceiros.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 23. Extingue-se o direito de superfície:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – pelo advento do termo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – pelo descumprimento das obrigações contratuais assumidas pelo superficiário.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 24. Extinto o direito de superfície, o proprietário recuperará o pleno domínio do terreno, bem como das acessões e benfeitorias introduzidas no imóvel, independentemente de indenização, se as partes não houverem estipulado o contrário no respectivo contrato.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Antes do termo final do contrato, extinguir-se-á o direito de superfície se o superficiário der ao terreno destinação diversa daquela para a qual for concedida.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o A extinção do direito de superfície será averbada no cartório de registro de imóveis.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção VIII",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do direito de preempção",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 25. O direito de preempção confere ao Poder Público municipal preferência para aquisição de imóvel urbano objeto de alienação onerosa entre particulares.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Lei municipal, baseada no plano diretor, delimitará as áreas em que incidirá o direito de preempção e fixará prazo de vigência, não superior a cinco anos, renovável a partir de um ano após o decurso do prazo inicial de vigência.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O direito de preempção fica assegurado durante o prazo de vigência fixado na forma do § 1o, independentemente do número de alienações referentes ao mesmo imóvel.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 26. O direito de preempção será exercido sempre que o Poder Público necessitar de áreas para:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – regularização fundiária;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – execução de programas e projetos habitacionais de interesse social;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – constituição de reserva fundiária;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV – ordenamento e direcionamento da expansão urbana;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V – implantação de equipamentos urbanos e comunitários;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI – criação de espaços públicos de lazer e áreas verdes;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII – criação de unidades de conservação ou proteção de outras áreas de interesse ambiental;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII – proteção de áreas de interesse histórico, cultural ou paisagístico;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX – (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A lei municipal prevista no § 1o do art. 25 desta Lei deverá enquadrar cada área em que incidirá o direito de preempção em uma ou mais das finalidades enumeradas por este artigo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 27. O proprietário deverá notificar sua intenção de alienar o imóvel, para que o Município, no prazo máximo de trinta dias, manifeste por escrito seu interesse em comprá-lo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o À notificação mencionada no caput será anexada proposta de compra assinada por terceiro interessado na aquisição do imóvel, da qual constarão preço, condições de pagamento e prazo de validade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O Município fará publicar, em órgão oficial e em pelo menos um jornal local ou regional de grande circulação, edital de aviso da notificação recebida nos termos do caput e da intenção de aquisição do imóvel nas condições da proposta apresentada.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o Transcorrido o prazo mencionado no caput sem manifestação, fica o proprietário autorizado a realizar a alienação para terceiros, nas condições da proposta apresentada.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4o Concretizada a venda a terceiro, o proprietário fica obrigado a apresentar ao Município, no prazo de trinta dias, cópia do instrumento público de alienação do imóvel.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5o A alienação processada em condições diversas da proposta apresentada é nula de pleno direito.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 6o Ocorrida a hipótese prevista no § 5o o Município poderá adquirir o imóvel pelo valor da base de cálculo do IPTU ou pelo valor indicado na proposta apresentada, se este for inferior àquele.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção IX",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da outorga onerosa do direito de construir",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 28. O plano diretor poderá fixar áreas nas quais o direito de construir poderá ser exercido acima do coeficiente de aproveitamento básico adotado, mediante contrapartida a ser prestada pelo beneficiário.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Para os efeitos desta Lei, coeficiente de aproveitamento é a relação entre a área edificável e a área do terreno.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O plano diretor poderá fixar coeficiente de aproveitamento básico único para toda a zona urbana ou diferenciado para áreas específicas dentro da zona urbana.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o O plano diretor definirá os limites máximos a serem atingidos pelos coeficientes de aproveitamento, considerando a proporcionalidade entre a infra-estrutura existente e o aumento de densidade esperado em cada área.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 29. O plano diretor poderá fixar áreas nas quais poderá ser permitida alteração de uso do solo, mediante contrapartida a ser prestada pelo beneficiário.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 30. Lei municipal específica estabelecerá as condições a serem observadas para a outorga onerosa do direito de construir e de alteração de uso, determinando:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – a fórmula de cálculo para a cobrança;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – os casos passíveis de isenção do pagamento da outorga;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – a contrapartida do beneficiário.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 31. Os recursos auferidos com a adoção da outorga onerosa do direito de construir e de alteração de uso serão aplicados com as finalidades previstas nos incisos I a IX do art. 26 desta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção X",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Das operações urbanas consorciadas",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 32. Lei municipal específica, baseada no plano diretor, poderá delimitar área para aplicação de operações consorciadas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Considera-se operação urbana consorciada o conjunto de intervenções e medidas coordenadas pelo Poder Público municipal, com a participação dos proprietários, moradores, usuários permanentes e investidores privados, com o objetivo de alcançar em uma área transformações urbanísticas estruturais, melhorias sociais e a valorização ambiental.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o Poderão ser previstas nas operações urbanas consorciadas, entre outras medidas:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – a modificação de índices e características de parcelamento, uso e ocupação do solo e subsolo, bem como alterações das normas edilícias, considerado o impacto ambiental delas decorrente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – a regularização de construções, reformas ou ampliações executadas em desacordo com a legislação vigente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - a concessão de incentivos a operações urbanas que utilizam tecnologias visando a redução de impactos ambientais, e que comprovem a utilização, nas construções e uso de edificações urbanas, de tecnologias que reduzam os impactos ambientais e economizem recursos naturais, especificadas as modalidades de design e de obras a serem contempladas. (Incluído pela Lei nº 12.836, de 2013)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 33. Da lei específica que aprovar a operação urbana consorciada constará o plano de operação urbana consorciada, contendo, no mínimo:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – definição da área a ser atingida;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – programa básico de ocupação da área;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – programa de atendimento econômico e social para a população diretamente afetada pela operação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV – finalidades da operação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V – estudo prévio de impacto de vizinhança;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI – contrapartida a ser exigida dos proprietários, usuários permanentes e investidores privados em função da utilização dos benefícios previstos nos incisos I e II do § 2o do art. 32 desta Lei;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "VI - contrapartida a ser exigida dos proprietários, usuários permanentes e investidores privados em função da utilização dos benefícios previstos nos incisos I, II e III do § 2o do art. 32 desta Lei; (Redação dada pela Lei nº 12.836, de 2013)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII – forma de controle da operação, obrigatoriamente compartilhado com representação da sociedade civil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - natureza dos incentivos a serem concedidos aos proprietários, usuários permanentes e investidores privados, uma vez atendido o disposto no inciso III do § 2o do art. 32 desta Lei. (Incluído pela Lei nº 12.836, de 2013)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Os recursos obtidos pelo Poder Público municipal na forma do inciso VI deste artigo serão aplicados exclusivamente na própria operação urbana consorciada.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o A partir da aprovação da lei específica de que trata o caput, são nulas as licenças e autorizações a cargo do Poder Público municipal expedidas em desacordo com o plano de operação urbana consorciada.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 34. A lei específica que aprovar a operação urbana consorciada poderá prever a emissão pelo Município de quantidade determinada de certificados de potencial adicional de construção, que serão alienados em leilão ou utilizados diretamente no pagamento das obras necessárias à própria operação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Os certificados de potencial adicional de construção serão livremente negociados, mas conversíveis em direito de construir unicamente na área objeto da operação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o Apresentado pedido de licença para construir, o certificado de potencial adicional será utilizado no pagamento da área de construção que supere os padrões estabelecidos pela legislação de uso e ocupação do solo, até o limite fixado pela lei específica que aprovar a operação urbana consorciada.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 34-A. Nas regiões metropolitanas ou nas aglomerações urbanas instituídas por lei complementar estadual, poderão ser realizadas operações urbanas consorciadas interfederativas, aprovadas por leis estaduais específicas. (Incluído pela Lei nº 13.089, de 2015)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. As disposições dos arts. 32 a 34 desta Lei aplicam-se às operações urbanas consorciadas interfederativas previstas no caput deste artigo, no que couber. (Incluído pela Lei nº 13.089, de 2015)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção XI",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da transferência do direito de construir",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 35. Lei municipal, baseada no plano diretor, poderá autorizar o proprietário de imóvel urbano, privado ou público, a exercer em outro local, ou alienar, mediante escritura pública, o direito de construir previsto no plano diretor ou em legislação urbanística dele decorrente, quando o referido imóvel for considerado necessário para fins de:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – implantação de equipamentos urbanos e comunitários;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – preservação, quando o imóvel for considerado de interesse histórico, ambiental, paisagístico, social ou cultural;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – servir a programas de regularização fundiária, urbanização de áreas ocupadas por população de baixa renda e habitação de interesse social.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o A mesma faculdade poderá ser concedida ao proprietário que doar ao Poder Público seu imóvel, ou parte dele, para os fins previstos nos incisos I a III do caput.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o A lei municipal referida no caput estabelecerá as condições relativas à aplicação da transferência do direito de construir.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção XII",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do estudo de impacto de vizinhança",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 36. Lei municipal definirá os empreendimentos e atividades privados ou públicos em área urbana que dependerão de elaboração de estudo prévio de impacto de vizinhança (EIV) para obter as licenças ou autorizações de construção, ampliação ou funcionamento a cargo do Poder Público municipal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 37. O EIV será executado de forma a contemplar os efeitos positivos e negativos do empreendimento ou atividade quanto à qualidade de vida da população residente na área e suas proximidades, incluindo a análise, no mínimo, das seguintes questões:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – adensamento populacional;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – equipamentos urbanos e comunitários;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – uso e ocupação do solo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV – valorização imobiliária;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V – geração de tráfego e demanda por transporte público;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "V - mobilidade urbana, geração de tráfego e demanda por transporte público; (Redação dada pela Lei nº 14.849, de 2024)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI – ventilação e iluminação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII – paisagem urbana e patrimônio natural e cultural.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Dar-se-á publicidade aos documentos integrantes do EIV, que ficarão disponíveis para consulta, no órgão competente do Poder Público municipal, por qualquer interessado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 38. A elaboração do EIV não substitui a elaboração e a aprovação de estudo prévio de impacto ambiental (EIA), requeridas nos termos da legislação ambiental.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DO PLANO DIRETOR",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 39. A propriedade urbana cumpre sua função social quando atende às exigências fundamentais de ordenação da cidade expressas no plano diretor, assegurando o atendimento das necessidades dos cidadãos quanto à qualidade de vida, à justiça social e ao desenvolvimento das atividades econômicas, respeitadas as diretrizes previstas no art. 2o desta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 40. O plano diretor, aprovado por lei municipal, é o instrumento básico da política de desenvolvimento e expansão urbana.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o O plano diretor é parte integrante do processo de planejamento municipal, devendo o plano plurianual, as diretrizes orçamentárias e o orçamento anual incorporar as diretrizes e as prioridades nele contidas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O plano diretor deverá englobar o território do Município como um todo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o A lei que instituir o plano diretor deverá ser revista, pelo menos, a cada dez anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4o No processo de elaboração do plano diretor e na fiscalização de sua implementação, os Poderes Legislativo e Executivo municipais garantirão:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – a promoção de audiências públicas e debates com a participação da população e de associações representativas dos vários segmentos da comunidade;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – a publicidade quanto aos documentos e informações produzidos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – o acesso de qualquer interessado aos documentos e informações produzidos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5o (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 41. O plano diretor é obrigatório para cidades:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – com mais de vinte mil habitantes;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – integrantes de regiões metropolitanas e aglomerações urbanas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – onde o Poder Público municipal pretenda utilizar os instrumentos previstos no § 4o do art. 182 da Constituição Federal;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV – integrantes de áreas de especial interesse turístico;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V – inseridas na área de influência de empreendimentos ou atividades com significativo impacto ambiental de âmbito regional ou nacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - incluídas no cadastro nacional de Municípios com áreas suscetíveis à ocorrência de deslizamentos de grande impacto, inundações bruscas ou processos geológicos ou hidrológicos correlatos. (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o No caso da realização de empreendimentos ou atividades enquadrados no inciso V do caput, os recursos técnicos e financeiros para a elaboração do plano diretor estarão inseridos entre as medidas de compensação adotadas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o No caso de cidades com mais de quinhentos mil habitantes, deverá ser elaborado um plano de transporte urbano integrado, compatível com o plano diretor ou nele inserido.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o As cidades de que trata o caput deste artigo devem elaborar plano de rotas acessíveis, compatível com o plano diretor no qual está inserido, que disponha sobre os passeios públicos a serem implantados ou reformados pelo poder público, com vistas a garantir acessibilidade da pessoa com deficiência ou com mobilidade reduzida a todas as rotas e vias existentes, inclusive as que concentrem os focos geradores de maior circulação de pedestres, como os órgãos públicos e os locais de prestação de serviços públicos e privados de saúde, educação, assistência social, esporte, cultura, correios e telégrafos, bancos, entre outros, sempre que possível de maneira integrada com os sistemas de transporte coletivo de passageiros. (Incluído pela Lei nº 13.146, de 2015) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 42. O plano diretor deverá conter no mínimo:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – a delimitação das áreas urbanas onde poderá ser aplicado o parcelamento, edificação ou utilização compulsórios, considerando a existência de infra-estrutura e de demanda para utilização, na forma do art. 5o desta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – disposições requeridas pelos arts. 25, 28, 29, 32 e 35 desta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – sistema de acompanhamento e controle.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 42-A. Os municípios que possuam áreas de expansão urbana deverão elaborar Plano de Expansão Urbana no qual constarão, no mínimo: (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I - demarcação da área de expansão urbana; (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "II - delimitação dos trechos com restrições à urbanização e dos trechos sujeitos a controle especial em função de ameaça de desastres naturais; (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "III - definição de diretrizes específicas e de áreas que serão utilizadas para infraestrutura, sistema viário, equipamentos e instalações públicas, urbanas e sociais; (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "IV - definição de parâmetros de parcelamento, uso e ocupação do solo, de modo a promover a diversidade de usos e contribuir para a geração de emprego e renda; (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "V - a previsão de áreas para habitação de interesse social por meio da demarcação de zonas especiais de interesse social e de outros instrumentos de política urbana, quando o uso habitacional for permitido; (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "VI - definição de diretrizes e instrumentos específicos para proteção ambiental e do patrimônio histórico e cultural; e (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "VII - definição de mecanismos para garantir a justa distribuição dos ônus e benefícios decorrentes do processo de urbanização do território de expansão urbana e a recuperação para a coletividade da valorização imobiliária resultante da ação do Poder Público. (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Consideram-se áreas de expansão urbana aquelas destinadas pelo Plano Diretor ou lei municipal ao crescimento ordenado das cidades, vilas e demais núcleos urbanos, bem como aquelas que forem incluídas no perímetro urbano a partir da publicação desta Medida Provisória. (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O Plano de Expansão Urbana deverá atender às diretrizes do Plano Diretor, quando houver. (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 3o § 3o A aprovação de projetos de parcelamento do solo urbano em áreas de expansão urbana ficará condicionada à existência do Plano de Expansão Urbana. (Vide Medida Provisória nº 547, de 2011) Vigência)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 4o Quando o Plano Diretor contemplar as exigências estabelecidas no caput, o Município ficará dispensado da elaboração do Plano de Expansão Urbana. (Incluído pela Medida Provisória nº 547, de 2011)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Art. 42-A. Além do conteúdo previsto no art. 42, o plano diretor dos Municípios incluídos no cadastro nacional de municípios com áreas suscetíveis à ocorrência de deslizamentos de grande impacto, inundações bruscas ou processos geológicos ou hidrológicos correlatos deverá conter: (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - parâmetros de parcelamento, uso e ocupação do solo, de modo a promover a diversidade de usos e a contribuir para a geração de emprego e renda; (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - mapeamento contendo as áreas suscetíveis à ocorrência de deslizamentos de grande impacto, inundações bruscas ou processos geológicos ou hidrológicos correlatos; (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - planejamento de ações de intervenção preventiva e realocação de população de áreas de risco de desastre; (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - medidas de drenagem urbana necessárias à prevenção e à mitigação de impactos de desastres; e (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - diretrizes para a regularização fundiária de assentamentos urbanos irregulares, se houver, observadas a Lei no 11.977, de 7 de julho de 2009, e demais normas federais e estaduais pertinentes, e previsão de áreas para habitação de interesse social por meio da demarcação de zonas especiais de interesse social e de outros instrumentos de política urbana, onde o uso habitacional for permitido. (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - identificação e diretrizes para a preservação e ocupação das áreas verdes municipais, quando for o caso, com vistas à redução da impermeabilização das cidades. (Incluído pela Lei nº 12.983, de 2014)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o A identificação e o mapeamento de áreas de risco levarão em conta as cartas geotécnicas. (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O conteúdo do plano diretor deverá ser compatível com as disposições insertas nos planos de recursos hídricos, formulados consoante a Lei no 9.433, de 8 de janeiro de 1997. (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o Os Municípios adequarão o plano diretor às disposições deste artigo, por ocasião de sua revisão, observados os prazos legais. (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4o Os Municípios enquadrados no inciso VI do art. 41 desta Lei e que não tenham plano diretor aprovado terão o prazo de 5 (cinco) anos para o seu encaminhamento para aprovação pela Câmara Municipal. (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 42-B. Os Municípios que pretendam ampliar o seu perímetro urbano após a data de publicação desta Lei deverão elaborar projeto específico que contenha, no mínimo: (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - demarcação do novo perímetro urbano; (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - delimitação dos trechos com restrições à urbanização e dos trechos sujeitos a controle especial em função de ameaça de desastres naturais; (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - definição de diretrizes específicas e de áreas que serão utilizadas para infraestrutura, sistema viário, equipamentos e instalações públicas, urbanas e sociais; (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - definição de parâmetros de parcelamento, uso e ocupação do solo, de modo a promover a diversidade de usos e contribuir para a geração de emprego e renda; (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - a previsão de áreas para habitação de interesse social por meio da demarcação de zonas especiais de interesse social e de outros instrumentos de política urbana, quando o uso habitacional for permitido; (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - definição de diretrizes e instrumentos específicos para proteção ambiental e do patrimônio histórico e cultural; e (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - definição de mecanismos para garantir a justa distribuição dos ônus e benefícios decorrentes do processo de urbanização do território de expansão urbana e a recuperação para a coletividade da valorização imobiliária resultante da ação do poder público.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - planejamento integrado de transporte urbano, inclusive por meio de veículos não motorizados, com vistas a melhorar a mobilidade. (Incluído pela Lei nº 14.729, de 2023) Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o O projeto específico de que trata o caput deste artigo deverá ser instituído por lei municipal e atender às diretrizes do plano diretor, quando houver. (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o Quando o plano diretor contemplar as exigências estabelecidas no caput, o Município ficará dispensado da elaboração do projeto específico de que trata o caput deste artigo. (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o A aprovação de projetos de parcelamento do solo no novo perímetro urbano ficará condicionada à existência do projeto específico e deverá obedecer às suas disposições. (Incluído pela Lei nº 12.608, de 2012)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO IV",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DA GESTÃO DEMOCRÁTICA DA CIDADE",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 43. Para garantir a gestão democrática da cidade, deverão ser utilizados, entre outros, os seguintes instrumentos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – órgãos colegiados de política urbana, nos níveis nacional, estadual e municipal;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – debates, audiências e consultas públicas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – conferências sobre assuntos de interesse urbano, nos níveis nacional, estadual e municipal;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV – iniciativa popular de projeto de lei e de planos, programas e projetos de desenvolvimento urbano;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V – (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 44. No âmbito municipal, a gestão orçamentária participativa de que trata a alínea f do inciso III do art. 4o desta Lei incluirá a realização de debates, audiências e consultas públicas sobre as propostas do plano plurianual, da lei de diretrizes orçamentárias e do orçamento anual, como condição obrigatória para sua aprovação pela Câmara Municipal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 45. Os organismos gestores das regiões metropolitanas e aglomerações urbanas incluirão obrigatória e significativa participação da população e de associações representativas dos vários segmentos da comunidade, de modo a garantir o controle direto de suas atividades e o pleno exercício da cidadania.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO V",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DISPOSIÇÕES GERAIS",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 46. O Poder Público municipal poderá facultar ao proprietário de área atingida pela obrigação de que trata o caput do art. 5o desta Lei, a requerimento deste, o estabelecimento de consórcio imobiliário como forma de viabilização financeira do aproveitamento do imóvel.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Art. 46. O poder público municipal poderá facultar ao proprietário da área atingida pela obrigação de que trata o caput do art. 5o desta Lei, ou objeto de regularização fundiária urbana para fins de regularização fundiária, o estabelecimento de consórcio imobiliário como forma de viabilização financeira do aproveitamento do imóvel. (Redação dada pela lei nº 13.465, de 2017)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Considera-se consórcio imobiliário a forma de viabilização de planos de urbanização ou edificação por meio da qual o proprietário transfere ao Poder Público municipal seu imóvel e, após a realização das obras, recebe, como pagamento, unidades imobiliárias devidamente urbanizadas ou edificadas.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Considera-se consórcio imobiliário a forma de viabilização de planos de urbanização, de regularização fundiária ou de reforma, conservação ou construção de edificação por meio da qual o proprietário transfere ao poder público municipal seu imóvel e, após a realização das obras, recebe, como pagamento, unidades imobiliárias devidamente urbanizadas ou edificadas, ficando as demais unidades incorporadas ao patrimônio público. (Redação dada pela lei nº 13.465, de 2017)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O valor das unidades imobiliárias a serem entregues ao proprietário será correspondente ao valor do imóvel antes da execução das obras, observado o disposto no § 2o do art. 8o desta Lei.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 2o O valor das unidades imobiliárias a serem entregues ao proprietário será correspondente ao valor do imóvel antes da execução das obras. (Redação dada pela lei nº 13.465, de 2017)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3o A instauração do consórcio imobiliário por proprietários que tenham dado causa à formação de núcleos urbanos informais, ou por seus sucessores, não os eximirá das responsabilidades administrativa, civil ou criminal (incluído pela lei nº 13.465, de 2017)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 47. Os tributos sobre imóveis urbanos, assim como as tarifas relativas a serviços públicos urbanos, serão diferenciados em função do interesse social.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 48. Nos casos de programas e projetos habitacionais de interesse social, desenvolvidos por órgãos ou entidades da Administração Pública com atuação específica nessa área, os contratos de concessão de direito real de uso de imóveis públicos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – terão, para todos os fins de direito, caráter de escritura pública, não se aplicando o disposto no inciso II do art. 134 do Código Civil;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – constituirão título de aceitação obrigatória em garantia de contratos de financiamentos habitacionais.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 49. Os Estados e Municípios terão o prazo de noventa dias, a partir da entrada em vigor desta Lei, para fixar prazos, por lei, para a expedição de diretrizes de empreendimentos urbanísticos, aprovação de projetos de parcelamento e de edificação, realização de vistorias e expedição de termo de verificação e conclusão de obras.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Não sendo cumprida a determinação do caput, fica estabelecido o prazo de sessenta dias para a realização de cada um dos referidos atos administrativos, que valerá até que os Estados e Municípios disponham em lei de forma diversa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 50. Os Municípios que estejam enquadrados na obrigação prevista nos incisos I e II do art. 41 desta Lei que não tenham plano diretor aprovado na data de entrada em vigor desta Lei, deverão aprová-lo no prazo de cinco anos.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Art. 50. Os Municípios que estejam enquadrados na obrigação prevista nos incisos I e II do caput do art. 41 desta Lei e que não tenham plano diretor aprovado na data de entrada em vigor desta Lei deverão aprová-lo até 30 de junho de 2008. (Redação dada pela Lei nº 11.673, 2008) Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 51. Para os efeitos desta Lei, aplicam-se ao Distrito Federal e ao Governador do Distrito Federal as disposições relativas, respectivamente, a Município e a Prefeito.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 52. Sem prejuízo da punição de outros agentes públicos envolvidos e da aplicação de outras sanções cabíveis, o Prefeito incorre em improbidade administrativa, nos termos da Lei no 8.429, de 2 de junho de 1992, quando:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – deixar de proceder, no prazo de cinco anos, o adequado aproveitamento do imóvel incorporado ao patrimônio público, conforme o disposto no § 4o do art. 8o desta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – utilizar áreas obtidas por meio do direito de preempção em desacordo com o disposto no art. 26 desta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV – aplicar os recursos auferidos com a outorga onerosa do direito de construir e de alteração de uso em desacordo com o previsto no art. 31 desta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V – aplicar os recursos auferidos com operações consorciadas em desacordo com o previsto no § 1o do art. 33 desta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI – impedir ou deixar de garantir os requisitos contidos nos incisos I a III do § 4o do art. 40 desta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII – deixar de tomar as providências necessárias para garantir a observância do disposto no § 3o do art. 40 e no art. 50 desta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII – adquirir imóvel objeto de direito de preempção, nos termos dos arts. 25 a 27 desta Lei, pelo valor da proposta apresentada, se este for, comprovadamente, superior ao de mercado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 53. O art. 1o da ",
+          "deleted": true
+        },
+        {
+          "text": " Lei nº 7.347, de 24 de julho de 1985",
+          "deleted": false
+        },
+        {
+          "text": ", passa a vigorar acrescido de novo inciso III, renumerando o atual inciso III e os subseqüentes:",
+          "deleted": true
+        },
+        {
+          "text": " (Revogado pela Medida Provisória nº 2.180-35, de 24.8.2001)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "\"Art. 1o .......................................................",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "...................................................................",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "III – à ordem urbanística;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "..........................................................\" (NR)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Art. 54. O art. 4o da Lei nº 7.347, de 1985, passa a vigorar com a seguinte redação:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "\"Art. 4o Poderá ser ajuizada ação cautelar para os fins desta Lei, objetivando, inclusive, evitar o dano ao meio ambiente, ao consumidor, à ordem urbanística ou aos bens e direitos de valor artístico, estético, histórico, turístico e paisagístico (VETADO).\" (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 55. O art. 167, inciso I, item 28, da Lei no 6.015, de 31 de dezembro de 1973, alterado pela Lei no 6.216, de 30 de junho de 1975, passa a vigorar com a seguinte redação:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "\"Art. 167. ...................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - ..............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "..................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "28) das sentenças declaratórias de usucapião, independente da regularidade do parcelamento do solo ou da edificação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".........................................................\" (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 56. O art. 167, inciso I, da Lei no 6.015, de 1973, passa a vigorar acrescido dos seguintes itens 37, 38 e 39:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "\"Art. 167. ....................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – ..............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "37) dos termos administrativos ou das sentenças declaratórias da concessão de uso especial para fins de moradia, independente da regularidade do parcelamento do solo ou da edificação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "38) (VETADO)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "39) da constituição do direito de superfície de imóvel urbano;\" (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 57. O art. 167, inciso II, da Lei no 6.015, de 1973, passa a vigorar acrescido dos seguintes itens 18, 19 e 20:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "\"Art. 167. ....................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – ..............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "18) da notificação para parcelamento, edificação ou utilização compulsórios de imóvel urbano;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "19) da extinção da concessão de uso especial para fins de moradia;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "20) da extinção do direito de superfície do imóvel urbano.\" (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 57-A. A administradora ferroviária, inclusive metroferroviária, poderá constituir o direito real de laje de que trata a Lei nº 10.406, de 10 de janeiro de 2002, e de superfície de que trata esta Lei, sobre ou sob a faixa de domínio de sua via férrea, observado o Plano Diretor e o procedimento a ser delineado em ato do Poder Executivo Federal. (Incluído pela Medida Provisória nº 1.065, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " Vigência encerrada",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A constituição do direito real de laje ou de superfície de que trata o caput é condicionada a licenciamento urbanístico municipal, que estabelecerá os ônus urbanísticos a serem observados e o direito de construir incorporado a cada unidade imobiliária. (Incluído pela Medida Provisória nº 1.065, de 2021)",
+          "deleted": true
+        },
+        {
+          "text": " Vigência encerrada",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 57-A. A operadora ferroviária, inclusive metroferroviária, poderá constituir o direito real de laje de que trata a Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil), e o de superfície de que trata esta Lei, sobre ou sob a faixa de domínio de sua via férrea, observado o plano diretor e o respectivo contrato de outorga com o poder concedente. (Incluído pela Lei nº 14.273, de 2021) Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A constituição do direito real de laje ou de superfície a que se refere o caput deste artigo é condicionada à existência prévia de licenciamento urbanístico municipal, que estabelecerá os ônus urbanísticos a serem observados e o direito de construir incorporado a cada unidade imobiliária. (Incluído pela Lei nº 14.273, de 2021) Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 58. Esta Lei entra em vigor após decorridos noventa dias de sua publicação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 10 de julho de 2001; 180o da Independência e 113o da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "FERNANDO HENRIQUE CARDOSO",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Paulo de Tarso Ramos Ribeiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Geraldo Magela da Cruz Quintão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pedro Malan",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Benjamin Benzaquen Sicsú",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Martus Tavares",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "José Sarney Filho",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Alberto Mendes Cardoso",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 11.7.2001 e retificado em 17.7.2001",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

@@ -1,0 +1,570 @@
+{
+  "schema_version": 1,
+  "id": "antifeminicidio",
+  "name": "Pacote Antifeminicídio",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm",
+  "captured_at": "2026-12-21T16:58:35+00:00",
+  "raw_sha256": "64abfc86c2eb7e20f9eb09c14ff235c167ad7fe9cb776419b76a4e44dd8ccefb",
+  "semantic_sha256": "4ae9620694a1505f725127f34d2b8eb31d23f481b43ebb50c08279afb5dc0202",
+  "article_counts": {
+    "main": 14
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Secretaria Especial para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI Nº 14.994, DE 9 DE OUTUBRO DE 2024",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), o Decreto-Lei nº 3.688, de 3 de outubro de 1941 (Lei das Contravenções Penais), a Lei nº 7.210, de 11 de julho de 1984 (Lei de Execução Penal), a Lei nº 8.072, de 25 de julho de 1990 (Lei dos Crimes Hediondos), a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha) e o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para tornar o feminicídio crime autônomo, agravar a sua pena e a de outros crimes praticados contra a mulher por razões da condição do sexo feminino, bem como para estabelecer outras medidas destinadas a prevenir e coibir a violência praticada contra a mulher.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O PRESIDENTE DA REPÚBLICA Faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º Os arts. 92, 129, 141 e 147 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), passam a vigorar com a seguinte redação:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 92. ......................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".....................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – a incapacidade para o exercício do poder familiar, da tutela ou da curatela nos crimes dolosos sujeitos à pena de reclusão cometidos contra outrem igualmente titular do mesmo poder familiar, contra filho, filha ou outro descendente, tutelado ou curatelado, bem como nos crimes cometidos contra a mulher por razões da condição do sexo feminino, nos termos do § 1º do art. 121-A deste Código;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".....................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Os efeitos de que trata este artigo não são automáticos, devendo ser motivadamente declarados na sentença pelo juiz, mas independem de pedido expresso da acusação, observado o disposto no inciso III do § 2º deste artigo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Ao condenado por crime praticado contra a mulher por razões da condição do sexo feminino, nos termos do § 1º do art. 121-A deste Código serão:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – aplicados os efeitos previstos nos incisos I e II do caput deste artigo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – vedadas a sua nomeação, designação ou diplomação em qualquer cargo, função pública ou mandato eletivo entre o trânsito em julgado da condenação até o efetivo cumprimento da pena;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – automáticos os efeitos dos incisos I e II do caput e do inciso II do § 2º deste artigo.” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Lesão corporal",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 129. ......................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".....................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Violência doméstica",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 9º .............................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena – reclusão, de 2 (dois) a 5 (cinco) anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "....................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 13. Se a lesão é praticada contra a mulher, por razões da condição do sexo feminino, nos termos do § 1º do art. 121-A deste Código:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena – reclusão, de 2 (dois) a 5 (cinco) anos.” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Disposições comuns",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 141. .....................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "....................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Se o crime é cometido contra a mulher por razões da condição do sexo feminino, nos termos do § 1º do art. 121-A deste Código, aplica-se a pena em dobro.” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Ameaça",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 147. ......................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".....................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Se o crime é cometido contra a mulher por razões da condição do sexo feminino, nos termos do § 1º do art. 121-A deste Código, aplica-se a pena em dobro.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Somente se procede mediante representação, exceto na hipótese prevista no § 1º deste artigo.” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º O Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), passa a vigorar acrescido do seguinte art. 121-A:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Feminicídio",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 121-A. Matar mulher por razões da condição do sexo feminino:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena – reclusão, de 20 (vinte) a 40 (quarenta) anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Considera-se que há razões da condição do sexo feminino quando o crime envolve:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – violência doméstica e familiar;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – menosprezo ou discriminação à condição de mulher.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A pena do feminicídio é aumentada de 1/3 (um terço) até a metade se o crime é praticado:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – durante a gestação, nos 3 (três) meses posteriores ao parto ou se a vítima é a mãe ou a responsável por criança, adolescente ou pessoa com deficiência de qualquer idade;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II – contra pessoa menor de 14 (catorze) anos, maior de 60 (sessenta) anos, com deficiência ou portadora de doenças degenerativas que acarretem condição limitante ou de vulnerabilidade física ou mental;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III – na presença física ou virtual de descendente ou de ascendente da vítima;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV – em descumprimento das medidas protetivas de urgência previstas nos incisos I, II e III do caput do art. 22 da Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V – nas circunstâncias previstas nos incisos III, IV e VIII do § 2º do art. 121 deste Código.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Coautoria",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Comunicam-se ao coautor ou partícipe as circunstâncias pessoais elementares do crime previstas no § 1º deste artigo.”",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3º O art. 21 do Decreto-Lei nº 3.688, de 3 de outubro de 1941 (Lei das Contravenções Penais), passa a vigorar com a seguinte redação, numerando-se o atual parágrafo único como § 1º:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 21. .......................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "......................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º ...............................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Se a contravenção é praticada contra a mulher por razões da condição do sexo feminino, nos termos do § 1º do art. 121-A do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), aplica-se a pena em triplo.” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4º Os arts. 41, 86 e 112 da Lei nº 7.210, de 11 de julho de 1984 (Lei de Execução Penal), passam a vigorar com a seguinte redação:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 41. ......................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".....................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Os direitos previstos nos incisos V, X e XV poderão ser suspensos ou restringidos mediante ato motivado do juiz da execução penal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O preso condenado por crime contra a mulher por razões da condição do sexo feminino, nos termos do § 1º do art. 121-A do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), não poderá usufruir do direito previsto no inciso X em relação à visita íntima ou conjugal.” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 86. ......................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".....................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º Será transferido para estabelecimento penal distante do local de residência da vítima, ainda que localizado em outra unidade federativa, inclusive da União, o condenado ou preso provisório que, tendo cometido crime de violência doméstica e familiar contra a mulher, ameace ou pratique violência contra a vítima ou seus familiares durante o cumprimento da pena.” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 112. ....................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".....................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI-A – 55% (cinquenta e cinco por cento) da pena, se o apenado for condenado pela prática de feminicídio, se for primário, vedado o livramento condicional;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "...........................................................................................................” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5º A Lei nº 7.210, de 11 de julho de 1984 (Lei de Execução Penal), passa a vigorar acrescida do seguinte art. 146-E:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 146-E. O condenado por crime contra a mulher por razões da condição do sexo feminino, nos termos do § 1º do art. 121-A do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), ao usufruir de qualquer benefício em que ocorra a sua saída de estabelecimento penal, será fiscalizado por meio de monitoração eletrônica.”",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6º O art. 1º da Lei nº 8.072, de 25 de julho de 1990 (Lei dos Crimes Hediondos), passa a vigorar com a seguinte redação:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 1º ........................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I – homicídio (art. 121), quando praticado em atividade típica de grupo de extermínio, ainda que cometido por 1 (um) só agente, e homicídio qualificado (art. 121, § 2º, incisos I, II, III, IV, V, VII, VIII e IX);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "......................................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I-B – feminicídio (art. 121-A);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": ".............................................................................................................” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7º O art. 24-A da Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), passa a vigorar com a seguinte redação:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 24-A. ......................................................................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena – reclusão, de 2 (dois) a 5 (cinco) anos, e multa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "...............................................................................................................” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º O art. 394-A do Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), passa a vigorar com a seguinte redação:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“Art. 394-A. Os processos que apurem a prática de crime hediondo ou violência contra a mulher terão prioridade de tramitação em todas as instâncias.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Os processos que apurem violência contra a mulher independerão do pagamento de custas, taxas ou despesas processuais, salvo em caso de má-fé.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º As isenções de que trata o § 1º deste artigo aplicam-se apenas à vítima e, em caso de morte, ao cônjuge, ascendente, descendente ou irmão, quando a estes couber o direito de representação ou de oferecer queixa ou prosseguir com a ação.” (NR)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 9º Revogam-se o inciso VI do § 2º e os §§ 2º-A e 7º, todos do art. 121 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 10. Esta Lei entra em vigor na data de sua publicação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 9 de outubro de 2024; 203º da Independência e 136º da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LUIZ INÁCIO LULA DA SILVA",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Macaé Maria Evaristo dos Santos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Manoel Carlos de Almeida Neto",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Aparecida Gonçalves",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Simone Nassar Tebet",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 10.10.2024",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

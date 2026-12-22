@@ -147,6 +147,8 @@ class MonitorTests(unittest.TestCase):
         imported = json.loads(content[len('export const imported = '):-2])
         specs = json.loads((ROOT/'monitor/sources.json').read_text(encoding='utf-8'))
         for spec in specs:
+            if spec['id'] not in imported:
+                continue
             with self.subTest(source=spec['id']):
                 doc = imported[spec['id']]
                 blocks = ['<h1>'+escape(spec['identity'])+'</h1>']

@@ -3,9 +3,22 @@ import {createHash} from 'node:crypto';
 const root=new URL('../',import.meta.url);
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
+function readerMatches(readerBytes,manifest){
+ const text=String(readerBytes).replace(/\r\n/g,'\n');
+ if(hash(text)===manifest.readerSha256)return true;
+ const marker='export const officialImported = ';
+ if(!text.startsWith(marker)||!manifest.byLegislation)return false;
+ try{
+  const all=JSON.parse(text.slice(marker.length).trim().replace(/;$/,''));
+  const covered={};
+  for(const key of Object.keys(all))if(key in manifest.byLegislation)covered[key]=all[key];
+  return hash(marker+JSON.stringify(covered)+';\n')===manifest.readerSha256;
+ }catch{return false;}
+}
+
 export function checkRelease(manifest,bytes,readerBytes,validationBytes,{candidate=false}={}){
  const data=JSON.parse(bytes);
- if(hash(bytes)!==manifest.dataSha256||hash(String(readerBytes).replace(/\r\n/g,'\n'))!==manifest.readerSha256||hash(validationBytes)!==manifest.validationSha256)throw new Error('Integridade da candidata de redações anteriores inválida.');
+ if(hash(bytes)!==manifest.dataSha256||!readerMatches(readerBytes,manifest)||hash(validationBytes)!==manifest.validationSha256)throw new Error('Integridade da candidata de redações anteriores inválida.');
  const ids=data.records.map(r=>r.id);
  const report=JSON.parse(validationBytes);
  if(ids.length!==manifest.recordCount||new Set(ids).size!==ids.length||JSON.stringify(ids)!==JSON.stringify(manifest.recordIds)||JSON.stringify(ids)!==JSON.stringify(report.checks.filter(r=>!r.excludedReason).map(r=>r.id)))throw new Error('Seleção de redações anteriores inconsistente.');

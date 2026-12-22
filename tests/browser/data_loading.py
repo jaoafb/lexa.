@@ -15,7 +15,7 @@ try:
   page.on('pageerror',lambda error:errors.append(str(error)))
   page.on('request',lambda req:requested.append(req.url))
   base=f'http://127.0.0.1:{server.server_port}/'
-  page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(14)
+  page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(118)
   assert not [url for url in requested if '/data/' in url]
   assert app_evaluate(page,'collections.every(code=>!code.loaded)')
   held=[]
@@ -34,11 +34,11 @@ try:
   page.unroute('**/data/civil.*.json');page.locator('#retry-load').click()
   expect(page.locator('#art-186')).to_be_visible()
   page.goto(base);page.locator('#library-search').fill('dignidade')
-  expect(page.locator('.text-result-group')).to_have_count(12)
+  expect(page.locator('.text-result-group')).to_have_count(34)
   actual=app_evaluate(page,"searchLibraryText('dignidade').map(g=>({id:g.code.id,ids:g.matches.map(m=>m.article.id)}))")
   expected=json.loads((root/'tests/fixtures/dignidade-results.json').read_text(encoding='utf-8'))
   assert actual==expected
-  assert sum(len(group['ids']) for group in actual)==52
+  assert sum(len(group['ids']) for group in actual)==99
   assert app_evaluate(page,'collections.every(code=>code.searchIndex)')
   assert app_evaluate(page,"!collections.find(code=>code.id==='clt').loaded")
   assert not errors,errors

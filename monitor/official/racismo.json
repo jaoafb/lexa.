@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "id": "racismo",
+  "name": "Lei do Racismo",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l7716.htm",
+  "captured_at": "2026-12-21T16:36:34+00:00",
+  "raw_sha256": "ee1ac4e2f77129b88a779c6350074f393976d2b556d54cb69edaa7110b48df73",
+  "semantic_sha256": "67e9816b125884f04f8b2dc724eda8846378013c45c6fb559850d4815e69554c",
+  "article_counts": {
+    "main": 22
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI Nº 7.716, DE 5 DE JANEIRO DE 1989.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Mensagem de veto",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Vide Lei nº 12.735, de 2012",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Texto compilado",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "(Vide ADO Nº 26) Define os crimes resultantes de preconceito de raça ou de cor.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O PRESIDENTE DA REPÚBLICA, faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º Serão punidos, na forma desta Lei, os crimes resultantes de preconceitos de raça ou de cor.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º Serão punidos, na forma desta Lei, os crimes resultantes de discriminação ou preconceito de raça, cor, etnia, religião ou procedência nacional. (Redação dada pela Lei nº 9.459, de 15/05/97)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º (Vetado).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º-A Injuriar alguém, ofendendo-lhe a dignidade ou o decoro, em razão de raça, cor, etnia ou procedência nacional. (Incluído pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão, de 2 (dois) a 5 (cinco) anos, e multa. (Incluído pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A pena é aumentada de metade se o crime for cometido mediante concurso de 2 (duas) ou mais pessoas. (Incluído pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3º Impedir ou obstar o acesso de alguém, devidamente habilitado, a qualquer cargo da Administração Direta ou Indireta, bem como das concessionárias de serviços públicos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de dois a cinco anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Incorre na mesma pena quem, por motivo de discriminação de raça, cor, etnia, religião ou procedência nacional, obstar a promoção funcional. (Incluído pela Lei nº 12.288, de 2010) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4º Negar ou obstar emprego em empresa privada.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de dois a cinco anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1o Incorre na mesma pena quem, por motivo de discriminação de raça ou de cor ou práticas resultantes do preconceito de descendência ou origem nacional ou étnica: (Incluído pela Lei nº 12.288, de 2010) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - deixar de conceder os equipamentos necessários ao empregado em igualdade de condições com os demais trabalhadores; (Incluído pela Lei nº 12.288, de 2010) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - impedir a ascensão funcional do empregado ou obstar outra forma de benefício profissional; (Incluído pela Lei nº 12.288, de 2010) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - proporcionar ao empregado tratamento diferenciado no ambiente de trabalho, especialmente quanto ao salário. (Incluído pela Lei nº 12.288, de 2010) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2o Ficará sujeito às penas de multa e de prestação de serviços à comunidade, incluindo atividades de promoção da igualdade racial, quem, em anúncios ou qualquer outra forma de recrutamento de trabalhadores, exigir aspectos de aparência próprios de raça ou etnia para emprego cujas atividades não justifiquem essas exigências. (Incluído pela Lei nº 12.288, de 2010) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5º Recusar ou impedir acesso a estabelecimento comercial, negando-se a servir, atender ou receber cliente ou comprador.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de um a três anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6º Recusar, negar ou impedir a inscrição ou ingresso de aluno em estabelecimento de ensino público ou privado de qualquer grau.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de três a cinco anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Se o crime for praticado contra menor de dezoito anos a pena é agravada de 1/3 (um terço).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7º Impedir o acesso ou recusar hospedagem em hotel, pensão, estalagem, ou qualquer estabelecimento similar.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de três a cinco anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º Impedir o acesso ou recusar atendimento em restaurantes, bares, confeitarias, ou locais semelhantes abertos ao público.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de um a três anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 9º Impedir o acesso ou recusar atendimento em estabelecimentos esportivos, casas de diversões, ou clubes sociais abertos ao público.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de um a três anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 10. Impedir o acesso ou recusar atendimento em salões de cabeleireiros, barbearias, termas ou casas de massagem ou estabelecimento com as mesmas finalidades.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de um a três anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 11. Impedir o acesso às entradas sociais em edifícios públicos ou residenciais e elevadores ou escada de acesso aos mesmos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de um a três anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 12. Impedir o acesso ou uso de transportes públicos, como aviões, navios barcas, barcos, ônibus, trens, metrô ou qualquer outro meio de transporte concedido.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de um a três anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 13. Impedir ou obstar o acesso de alguém ao serviço em qualquer ramo das Forças Armadas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de dois a quatro anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 14. Impedir ou obstar, por qualquer meio ou forma, o casamento ou convivência familiar e social.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de dois a quatro anos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 15. (Vetado).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 16. Constitui efeito da condenação a perda do cargo ou função pública, para o servidor público, e a suspensão do funcionamento do estabelecimento particular por prazo não superior a três meses.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 17. (Vetado).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 18. Os efeitos de que tratam os arts. 16 e 17 desta Lei não são automáticos, devendo ser motivadamente declarados na sentença.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 19. (Vetado).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 20. Praticar, induzir ou incitar, pelos meios de comunicação social ou por publicação de qualquer natureza, a discriminação ou preconceito de raça, por religião, etnia ou procedência nacional. (Artigo incluído pela Lei nº 8.081, de 21.9.1990)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de dois a cinco anos.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Incorre na mesma pena quem fabricar, comercializar, distribuir ou veicular símbolos, emblemas, ornamentos, distintivos ou propaganda que utilizem a cruz suástica ou gamada, para fins de divulgação do nazismo. (Parágrafo incluído pela Lei nº 8.882, de 3.6.1994)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Poderá o juiz determinar, ouvido o Ministério Público ou a pedido deste, ainda antes do inquérito policial, sob pena de desobediência:(Parágrafo renumerado pela Lei nº 8.882, de 3.6.1994)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I - o recolhimento imediato ou a busca e apreensão dos exemplares do material respectivo;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "II - a cessação das respectivas transmissões radiofônicas ou televisivas.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Constitui efeito da condenação, após o trânsito em julgado da decisão, a destruição do material apreendido. (Parágrafo renumerado pela Lei nº 8.882, de 3.6.1994)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Art. 20. Praticar, induzir ou incitar a discriminação ou preconceito de raça, cor, etnia, religião ou procedência nacional. (Redação dada pela Lei nº 9.459, de 15/05/97)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de um a três anos e multa.(Redação dada pela Lei nº 9.459, de 15/05/97)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Fabricar, comercializar, distribuir ou veicular símbolos, emblemas, ornamentos, distintivos ou propaganda que utilizem a cruz suástica ou gamada, para fins de divulgação do nazismo. (Redação dada pela Lei nº 9.459, de 15/05/97)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de dois a cinco anos e multa.(Incluído pela Lei nº 9.459, de 15/05/97)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Se qualquer dos crimes previstos no caput é cometido por intermédio dos meios de comunicação social ou publicação de qualquer natureza: (Redação dada pela Lei nº 9.459, de 15/05/97)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Se qualquer dos crimes previstos neste artigo for cometido por intermédio dos meios de comunicação social, de publicação em redes sociais, da rede mundial de computadores ou de publicação de qualquer natureza: (Redação dada pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão de dois a cinco anos e multa.(Incluído pela Lei nº 9.459, de 15/05/97)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º-A Se qualquer dos crimes previstos neste artigo for cometido no contexto de atividades esportivas, religiosas, artísticas ou culturais destinadas ao público: (Incluído pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena: reclusão, de 2 (dois) a 5 (cinco) anos, e proibição de frequência, por 3 (três) anos, a locais destinados a práticas esportivas, artísticas ou culturais destinadas ao público, conforme o caso. (Incluído pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º-B Sem prejuízo da pena correspondente à violência, incorre nas mesmas penas previstas no caput deste artigo quem obstar, impedir ou empregar violência contra quaisquer manifestações ou práticas religiosas. (Incluído pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º No caso do parágrafo anterior, o juiz poderá determinar, ouvido o Ministério Público ou a pedido deste, ainda antes do inquérito policial, sob pena de desobediência: (Redação dada pela Lei nº 9.459, de 15/05/97)",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 3º No caso do § 2º deste artigo, o juiz poderá determinar, ouvido o Ministério Público ou a pedido deste, ainda antes do inquérito policial, sob pena de desobediência: (Redação dada pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - o recolhimento imediato ou a busca e apreensão dos exemplares do material respectivo;(Incluído pela Lei nº 9.459, de 15/05/97)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a cessação das respectivas transmissões radiofônicas ou televisivas.",
+          "deleted": true
+        },
+        {
+          "text": "(Incluído pela Lei nº 9.459, de 15/05/97)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a cessação das respectivas transmissões radiofônicas, televisivas, eletrônicas ou da publicação por qualquer meio; (Redação dada pela Lei nº 12.735, de 2012) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - a interdição das respectivas mensagens ou páginas de informação na rede mundial de computadores. (Incluído pela Lei nº 12.288, de 2010) (Vigência)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º Na hipótese do § 2º, constitui efeito da condenação, após o trânsito em julgado da decisão, a destruição do material apreendido. (Incluído pela Lei nº 9.459, de 15/05/97)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 20-A. Os crimes previstos nesta Lei terão as penas aumentadas de 1/3 (um terço) até a metade, quando ocorrerem em contexto ou com intuito de descontração, diversão ou recreação. (Incluído pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 20-B. Os crimes previstos nos arts. 2º-A e 20 desta Lei terão as penas aumentadas de 1/3 (um terço) até a metade, quando praticados por funcionário público, conforme definição prevista no Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), no exercício de suas funções ou a pretexto de exercê-las. (Incluído pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 20-C. Na interpretação desta Lei, o juiz deve considerar como discriminatória qualquer atitude ou tratamento dado à pessoa ou a grupos minoritários que cause constrangimento, humilhação, vergonha, medo ou exposição indevida, e que usualmente não se dispensaria a outros grupos em razão da cor, etnia, religião ou procedência. (Incluído pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 20-D. Em todos os atos processuais, cíveis e criminais, a vítima dos crimes de racismo deverá estar acompanhada de advogado ou defensor público. (Incluído pela Lei nº 14.532, de 2023)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 21. Esta Lei entra em vigor na data de sua publicação. (Renumerado pela Lei nº 8.081, de 21.9.1990)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 22. Revogam-se as disposições em contrário. (Renumerado pela Lei nº 8.081, de 21.9.1990)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 5 de janeiro de 1989; 168º da Independência e 101º da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "JOSÉ SARNEY",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Paulo Brossard",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 6.1.1989 e retificada em 9.1.1989",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

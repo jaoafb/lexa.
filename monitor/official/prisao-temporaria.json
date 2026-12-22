@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "id": "prisao-temporaria",
+  "name": "Lei da Prisão Temporária",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l7960.htm",
+  "captured_at": "2026-12-21T16:36:33+00:00",
+  "raw_sha256": "0a144f2df9eaaa195663949732ba8984ce7c817f4f4d3c725a3f162455a7ad2e",
+  "semantic_sha256": "9c4c2d4a2f9bf445304000e7a523027a7b2c83e5969a44e8c04b1deec899635b",
+  "article_counts": {
+    "main": 7
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Casa Civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI Nº 7.960, DE 21 DE DEZEMBRO DE 1989.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Conversão da Medida Provisória nº 111, de 1989 Dispõe sobre prisão temporária.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O PRESIDENTE DA REPÚBLICA, faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1° Caberá prisão temporária: (Vide ADI 3360) (Vide ADI 4109)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - quando imprescindível para as investigações do inquérito policial;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - quando o indicado não tiver residência fixa ou não fornecer elementos necessários ao esclarecimento de sua identidade;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - quando houver fundadas razões, de acordo com qualquer prova admitida na legislação penal, de autoria ou participação do indiciado nos seguintes crimes:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) homicídio doloso (art. 121, caput, e seu § 2°);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) seqüestro ou cárcere privado (art. 148, caput, e seus §§ 1° e 2°);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) roubo (art. 157, caput, e seus §§ 1°, 2° e 3°);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) extorsão (art. 158, caput, e seus §§ 1° e 2°);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e) extorsão mediante seqüestro (art. 159, caput, e seus §§ 1°, 2° e 3°);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "f) estupro (art. 213, caput, e sua combinação com o art. 223, caput, e parágrafo único); (Vide Decreto-Lei nº 2.848, de 1940)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "g) atentado violento ao pudor (art. 214, caput, e sua combinação com o art. 223, caput, e parágrafo único); (Vide Decreto-Lei nº 2.848, de 1940)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "h) rapto violento (art. 219, e sua combinação com o art. 223 caput, e parágrafo único); (Vide Decreto-Lei nº 2.848, de 1940)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "i) epidemia com resultado de morte (art. 267, § 1°);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "j) envenenamento de água potável ou substância alimentícia ou medicinal qualificado pela morte (art. 270, caput, combinado com art. 285);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "l) quadrilha ou bando (art. 288), todos do Código Penal;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "m) genocídio (arts. 1°, 2° e 3° da Lei n° 2.889, de 1° de outubro de 1956), em qualquer de sua formas típicas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "n) tráfico de drogas (art. 12 da Lei n° 6.368, de 21 de outubro de 1976);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "o) crimes contra o sistema financeiro (Lei n° 7.492, de 16 de junho de 1986).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "p) crimes previstos na Lei de Terrorismo. (Incluído pela Lei nº 13.260, de 2016)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2° A prisão temporária será decretada pelo Juiz, em face da representação da autoridade policial ou de requerimento do Ministério Público, e terá o prazo de 5 (cinco) dias, prorrogável por igual período em caso de extrema e comprovada necessidade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1° Na hipótese de representação da autoridade policial, o Juiz, antes de decidir, ouvirá o Ministério Público.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2° O despacho que decretar a prisão temporária deverá ser fundamentado e prolatado dentro do prazo de 24 (vinte e quatro) horas, contadas a partir do recebimento da representação ou do requerimento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3° O Juiz poderá, de ofício, ou a requerimento do Ministério Público e do Advogado, determinar que o preso lhe seja apresentado, solicitar informações e esclarecimentos da autoridade policial e submetê-lo a exame de corpo de delito.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4° Decretada a prisão temporária, expedir-se-á mandado de prisão, em duas vias, uma das quais será entregue ao indiciado e servirá como nota de culpa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º-A O mandado de prisão conterá necessariamente o período de duração da prisão temporária estabelecido no caput deste artigo, bem como o dia em que o preso deverá ser libertado. (Incluído pela Lei nº 13.869. de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5° A prisão somente poderá ser executada depois da expedição de mandado judicial.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 6° Efetuada a prisão, a autoridade policial informará o preso dos direitos previstos no art. 5° da Constituição Federal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 7° Decorrido o prazo de cinco dias de detenção, o preso deverá ser posto imediatamente em liberdade, salvo se já tiver sido decretada sua prisão preventiva.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 7º Decorrido o prazo contido no mandado de prisão, a autoridade responsável pela custódia deverá, independentemente de nova ordem da autoridade judicial, pôr imediatamente o preso em liberdade, salvo se já tiver sido comunicada da prorrogação da prisão temporária ou da decretação da prisão preventiva. (Redação dada pela Lei nº 13.869. de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 8º Inclui-se o dia do cumprimento do mandado de prisão no cômputo do prazo de prisão temporária. (Incluído pela Lei nº 13.869. de 2019)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3° Os presos temporários deverão permanecer, obrigatoriamente, separados dos demais detentos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4° O art. 4° da Lei n° 4.898, de 9 de dezembro de 1965, fica acrescido da alínea i, com a seguinte redação:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "\"Art. 4° ...............................................................",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "i) prolongar a execução de prisão temporária, de pena ou de medida de segurança, deixando de expedir em tempo oportuno ou de cumprir imediatamente ordem de liberdade;\"",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5° Em todas as comarcas e seções judiciárias haverá um plantão permanente de vinte e quatro horas do Poder Judiciário e do Ministério Público para apreciação dos pedidos de prisão temporária.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6° Esta Lei entra em vigor na data de sua publicação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7° Revogam-se as disposições em contrário.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 21 de dezembro de 1989; 168° da Independência e 101° da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "JOSÉ SARNEY",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "J. Saulo Ramos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 22.12.1989",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

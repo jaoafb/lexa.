@@ -1,0 +1,7074 @@
+{
+  "schema_version": 1,
+  "id": "migracao",
+  "name": "Lei de Migração",
+  "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13445.htm",
+  "captured_at": "2026-12-21T14:59:15+00:00",
+  "raw_sha256": "2a8f7bacc563863e6f2ad5f28b2ab349c9f5ba52bbb0254a2c566febcf92d6db",
+  "semantic_sha256": "49e18b0cf27581312aff9876e14077fd3fba92e2b2c13ddb0bd59c80dc3ad7a9",
+  "article_counts": {
+    "main": 126
+  },
+  "document": {
+    "blocks": [
+      [
+        {
+          "text": "Presidência da República",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Secretaria-Geral",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subchefia para Assuntos Jurídicos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "LEI Nº 13.445, DE 24 DE MAIO DE 2017.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Mensagem de veto",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Regulamento",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Institui a Lei de Migração.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O PRESIDENTE DA REPÚBLICA Faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DISPOSIÇÕES PRELIMINARES",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Disposições Gerais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 1º Esta Lei dispõe sobre os direitos e os deveres do migrante e do visitante, regula a sua entrada e estada no País e estabelece princípios e diretrizes para as políticas públicas para o emigrante.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Para os fins desta Lei, considera-se:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - (VETADO);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - imigrante: pessoa nacional de outro país ou apátrida que trabalha ou reside e se estabelece temporária ou definitivamente no Brasil;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - emigrante: brasileiro que se estabelece temporária ou definitivamente no exterior;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - residente fronteiriço: pessoa nacional de país limítrofe ou apátrida que conserva a sua residência habitual em município fronteiriço de país vizinho;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - visitante: pessoa nacional de outro país ou apátrida que vem ao Brasil para estadas de curta duração, sem pretensão de se estabelecer temporária ou definitivamente no território nacional;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - apátrida: pessoa que não seja considerada como nacional por nenhum Estado, segundo a sua legislação, nos termos da Convenção sobre o Estatuto dos Apátridas, de 1954, promulgada pelo Decreto nº 4.246, de 22 de maio de 2002 , ou assim reconhecida pelo Estado brasileiro.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 2º Esta Lei não prejudica a aplicação de normas internas e internacionais específicas sobre refugiados, asilados, agentes e pessoal diplomático ou consular, funcionários de organização internacional e seus familiares.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dos Princípios e das Garantias",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 3º A política migratória brasileira rege-se pelos seguintes princípios e diretrizes:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - universalidade, indivisibilidade e interdependência dos direitos humanos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - repúdio e prevenção à xenofobia, ao racismo e a quaisquer formas de discriminação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - não criminalização da migração;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - não discriminação em razão dos critérios ou dos procedimentos pelos quais a pessoa foi admitida em território nacional;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - promoção de entrada regular e de regularização documental;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - acolhida humanitária;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - desenvolvimento econômico, turístico, social, cultural, esportivo, científico e tecnológico do Brasil;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - garantia do direito à reunião familiar;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX - igualdade de tratamento e de oportunidade ao migrante e a seus familiares;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "X - inclusão social, laboral e produtiva do migrante por meio de políticas públicas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XI - acesso igualitário e livre do migrante a serviços, programas e benefícios sociais, bens públicos, educação, assistência jurídica integral pública, trabalho, moradia, serviço bancário e seguridade social;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XII - promoção e difusão de direitos, liberdades, garantias e obrigações do migrante;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIII - diálogo social na formulação, na execução e na avaliação de políticas migratórias e promoção da participação cidadã do migrante;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIV - fortalecimento da integração econômica, política, social e cultural dos povos da América Latina, mediante constituição de espaços de cidadania e de livre circulação de pessoas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XV - cooperação internacional com Estados de origem, de trânsito e de destino de movimentos migratórios, a fim de garantir efetiva proteção aos direitos humanos do migrante;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XVI - integração e desenvolvimento das regiões de fronteira e articulação de políticas públicas regionais capazes de garantir efetividade aos direitos do residente fronteiriço;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XVII - proteção integral e atenção ao superior interesse da criança e do adolescente migrante;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XVIII - observância ao disposto em tratado;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIX - proteção ao brasileiro no exterior;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XX - migração e desenvolvimento humano no local de origem, como direitos inalienáveis de todas as pessoas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XXI - promoção do reconhecimento acadêmico e do exercício profissional no Brasil, nos termos da lei; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XXII - repúdio a práticas de expulsão ou de deportação coletivas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 4º Ao migrante é garantida no território nacional, em condição de igualdade com os nacionais, a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à propriedade, bem como são assegurados:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - direitos e liberdades civis, sociais, culturais e econômicos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - direito à liberdade de circulação em território nacional;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - direito à reunião familiar do migrante com seu cônjuge ou companheiro e seus filhos, familiares e dependentes;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - medidas de proteção a vítimas e testemunhas de crimes e de violações de direitos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - direito de transferir recursos decorrentes de sua renda e economias pessoais a outro país, observada a legislação aplicável;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - direito de reunião para fins pacíficos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - direito de associação, inclusive sindical, para fins lícitos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - acesso a serviços públicos de saúde e de assistência social e à previdência social, nos termos da lei, sem discriminação em razão da nacionalidade e da condição migratória;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX - amplo acesso à justiça e à assistência jurídica integral gratuita aos que comprovarem insuficiência de recursos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "X - direito à educação pública, vedada a discriminação em razão da nacionalidade e da condição migratória;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XI - garantia de cumprimento de obrigações legais e contratuais trabalhistas e de aplicação das normas de proteção ao trabalhador, sem discriminação em razão da nacionalidade e da condição migratória;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XII - isenção das taxas de que trata esta Lei, mediante declaração de hipossuficiência econômica, na forma de regulamento;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIII - direito de acesso à informação e garantia de confidencialidade quanto aos dados pessoais do migrante, nos termos da Lei nº 12.527, de 18 de novembro de 2011 ;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XIV - direito a abertura de conta bancária;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XV - direito de sair, de permanecer e de reingressar em território nacional, mesmo enquanto pendente pedido de autorização de residência, de prorrogação de estada ou de transformação de visto em autorização de residência; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "XVI - direito do imigrante de ser informado sobre as garantias que lhe são asseguradas para fins de regularização migratória.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Os direitos e as garantias previstos nesta Lei serão exercidos em observância ao disposto na Constituição Federal, independentemente da situação migratória, observado o disposto no § 4º deste artigo, e não excluem outros decorrentes de tratado de que o Brasil seja parte.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DA SITUAÇÃO DOCUMENTAL DO MIGRANTE E DO VISITANTE",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dos Documentos de Viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 5º São documentos de viagem:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - passaporte;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - laissez-passer ;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - autorização de retorno;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - salvo-conduto;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - carteira de identidade de marítimo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - carteira de matrícula consular;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - documento de identidade civil ou documento estrangeiro equivalente, quando admitidos em tratado;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - certificado de membro de tripulação de transporte aéreo; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX - outros que vierem a ser reconhecidos pelo Estado brasileiro em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Os documentos previstos nos incisos I, II, III, IV, V, VI e IX, quando emitidos pelo Estado brasileiro, são de propriedade da União, cabendo a seu titular a posse direta e o uso regular.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º As condições para a concessão dos documentos de que trata o § 1º serão previstas em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dos Vistos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subseção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Disposições Gerais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 6º O visto é o documento que dá a seu titular expectativa de ingresso em território nacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 7º O visto será concedido por embaixadas, consulados-gerais, consulados, vice-consulados e, quando habilitados pelo órgão competente do Poder Executivo, por escritórios comerciais e de representação do Brasil no exterior.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Excepcionalmente, os vistos diplomático, oficial e de cortesia poderão ser concedidos no Brasil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 8º Poderão ser cobrados taxas e emolumentos consulares pelo processamento do visto.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 9º Regulamento disporá sobre:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - requisitos de concessão de visto, bem como de sua simplificação, inclusive por reciprocidade;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - prazo de validade do visto e sua forma de contagem;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - prazo máximo para a primeira entrada e para a estada do imigrante e do visitante no País;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - hipóteses e condições de dispensa recíproca ou unilateral de visto e de taxas e emolumentos consulares por seu processamento; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - solicitação e emissão de visto por meio eletrônico.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A simplificação e a dispensa recíproca de visto ou de cobrança de taxas e emolumentos consulares por seu processamento poderão ser definidas por comunicação diplomática.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 10. Não se concederá visto:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - a quem não preencher os requisitos para o tipo de visto pleiteado;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a quem comprovadamente ocultar condição impeditiva de concessão de visto ou de ingresso no País; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - a menor de 18 (dezoito) anos desacompanhado ou sem autorização de viagem por escrito dos responsáveis legais ou de autoridade competente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 11. Poderá ser denegado visto a quem se enquadrar em pelo menos um dos casos de impedimento definidos nos incisos I, II, III, IV e IX do art. 45.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A pessoa que tiver visto brasileiro denegado será impedida de ingressar no País enquanto permanecerem as condições que ensejaram a denegação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subseção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dos Tipos de Visto",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 12. Ao solicitante que pretenda ingressar ou permanecer em território nacional poderá ser concedido visto:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - de visita;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - temporário;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - diplomático;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - oficial;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - de cortesia.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subseção III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do Visto de Visita",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 13. O visto de visita poderá ser concedido ao visitante que venha ao Brasil para estada de curta duração, sem intenção de estabelecer residência, nos seguintes casos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - turismo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - negócios;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - trânsito;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - atividades artísticas ou desportivas; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - outras hipóteses definidas em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º É vedado ao beneficiário de visto de visita exercer atividade remunerada no Brasil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O beneficiário de visto de visita poderá receber pagamento do governo, de empregador brasileiro ou de entidade privada a título de diária, ajuda de custo, cachê, pró-labore ou outras despesas com a viagem, bem como concorrer a prêmios, inclusive em dinheiro, em competições desportivas ou em concursos artísticos ou culturais.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º O visto de visita não será exigido em caso de escala ou conexão em território nacional, desde que o visitante não deixe a área de trânsito internacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subseção IV",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do Visto Temporário",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 14. O visto temporário poderá ser concedido ao imigrante que venha ao Brasil com o intuito de estabelecer residência por tempo determinado e que se enquadre em pelo menos uma das seguintes hipóteses:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - o visto temporário tenha como finalidade:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) pesquisa, ensino ou extensão acadêmica;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) tratamento de saúde;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) acolhida humanitária;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) estudo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e) trabalho;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "f) férias-trabalho;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "g) prática de atividade religiosa ou serviço voluntário;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "h) realização de investimento ou de atividade com relevância econômica, social, científica, tecnológica ou cultural;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "i) reunião familiar;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "j) atividades artísticas ou desportivas com contrato por prazo determinado;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - o imigrante seja beneficiário de tratado em matéria de vistos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - outras hipóteses definidas em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O visto temporário para pesquisa, ensino ou extensão acadêmica poderá ser concedido ao imigrante com ou sem vínculo empregatício com a instituição de pesquisa ou de ensino brasileira, exigida, na hipótese de vínculo, a comprovação de formação superior compatível ou equivalente reconhecimento científico.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O visto temporário para tratamento de saúde poderá ser concedido ao imigrante e a seu acompanhante, desde que o imigrante comprove possuir meios de subsistência suficientes.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º O visto temporário para acolhida humanitária poderá ser concedido ao apátrida ou ao nacional de qualquer país em situação de grave ou iminente instabilidade institucional, de conflito armado, de calamidade de grande proporção, de desastre ambiental ou de grave violação de direitos humanos ou de direito internacional humanitário, ou em outras hipóteses, na forma de regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º O visto temporário para estudo poderá ser concedido ao imigrante que pretenda vir ao Brasil para frequentar curso regular ou realizar estágio ou intercâmbio de estudo ou de pesquisa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5º Observadas as hipóteses previstas em regulamento, o visto temporário para trabalho poderá ser concedido ao imigrante que venha exercer atividade laboral, com ou sem vínculo empregatício no Brasil, desde que comprove oferta de trabalho formalizada por pessoa jurídica em atividade no País, dispensada esta exigência se o imigrante comprovar titulação em curso de ensino superior ou equivalente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 6º O visto temporário para férias-trabalho poderá ser concedido ao imigrante maior de 16 (dezesseis) anos que seja nacional de país que conceda idêntico benefício ao nacional brasileiro, em termos definidos por comunicação diplomática.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 7º Não se exigirá do marítimo que ingressar no Brasil em viagem de longo curso ou em cruzeiros marítimos pela costa brasileira o visto temporário de que trata a alínea “e” do inciso I do caput , bastando a apresentação da carteira internacional de marítimo, nos termos de regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 8º É reconhecida ao imigrante a quem se tenha concedido visto temporário para trabalho a possibilidade de modificação do local de exercício de sua atividade laboral.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 9º O visto para realização de investimento poderá ser concedido ao imigrante que aporte recursos em projeto com potencial para geração de empregos ou de renda no País.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 10. (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subseção V",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dos Vistos Diplomático, Oficial e de Cortesia",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 15. Os vistos diplomático, oficial e de cortesia serão concedidos, prorrogados ou dispensados na forma desta Lei e de regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Os vistos diplomático e oficial poderão ser transformados em autorização de residência, o que importará cessação de todas as prerrogativas, privilégios e imunidades decorrentes do respectivo visto.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 16. Os vistos diplomático e oficial poderão ser concedidos a autoridades e funcionários estrangeiros que viajem ao Brasil em missão oficial de caráter transitório ou permanente, representando Estado estrangeiro ou organismo internacional reconhecido.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Não se aplica ao titular dos vistos referidos no caput o disposto na legislação trabalhista brasileira.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Os vistos diplomático e oficial poderão ser estendidos aos dependentes das autoridades referidas no caput .",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 17. O titular de visto diplomático ou oficial somente poderá ser remunerado por Estado estrangeiro ou organismo internacional, ressalvado o disposto em tratado que contenha cláusula específica sobre o assunto.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O dependente de titular de visto diplomático ou oficial poderá exercer atividade remunerada no Brasil, sob o amparo da legislação trabalhista brasileira, desde que seja nacional de país que assegure reciprocidade de tratamento ao nacional brasileiro, por comunicação diplomática.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 18. O empregado particular titular de visto de cortesia somente poderá exercer atividade remunerada para o titular de visto diplomático, oficial ou de cortesia ao qual esteja vinculado, sob o amparo da legislação trabalhista brasileira.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O titular de visto diplomático, oficial ou de cortesia será responsável pela saída de seu empregado do território nacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do Registro e da Identificação Civil do Imigrante e dos Detentores de Vistos Diplomático, Oficial e de Cortesia",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 19. O registro consiste na identificação civil por dados biográficos e biométricos, e é obrigatório a todo imigrante detentor de visto temporário ou de autorização de residência.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O registro gerará número único de identificação que garantirá o pleno exercício dos atos da vida civil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O documento de identidade do imigrante será expedido com base no número único de identificação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Enquanto não for expedida identificação civil, o documento comprobatório de que o imigrante a solicitou à autoridade competente garantirá ao titular o acesso aos direitos disciplinados nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 20. A identificação civil de solicitante de refúgio, de asilo, de reconhecimento de apatridia e de acolhimento humanitário poderá ser realizada com a apresentação dos documentos de que o imigrante dispuser.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 21. Os documentos de identidade emitidos até a data de publicação desta Lei continuarão válidos até sua total substituição.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 22. A identificação civil, o documento de identidade e as formas de gestão da base cadastral dos detentores de vistos diplomático, oficial e de cortesia atenderão a disposições específicas previstas em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DA CONDIÇÃO JURÍDICA DO MIGRANTE E DO VISITANTE",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do Residente Fronteiriço",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 23. A fim de facilitar a sua livre circulação, poderá ser concedida ao residente fronteiriço, mediante requerimento, autorização para a realização de atos da vida civil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Condições específicas poderão ser estabelecidas em regulamento ou tratado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 24. A autorização referida no caput do art. 23 indicará o Município fronteiriço no qual o residente estará autorizado a exercer os direitos a ele atribuídos por esta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O residente fronteiriço detentor da autorização gozará das garantias e dos direitos assegurados pelo regime geral de migração desta Lei, conforme especificado em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O espaço geográfico de abrangência e de validade da autorização será especificado no documento de residente fronteiriço.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 25. O documento de residente fronteiriço será cancelado, a qualquer tempo, se o titular:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - tiver fraudado documento ou utilizado documento falso para obtê-lo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - obtiver outra condição migratória;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - sofrer condenação penal; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - exercer direito fora dos limites previstos na autorização.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Proteção do Apátrida e da Redução da Apatridia",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 26. Regulamento disporá sobre instituto protetivo especial do apátrida, consolidado em processo simplificado de naturalização.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O processo de que trata o caput será iniciado tão logo seja reconhecida a situação de apatridia.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Durante a tramitação do processo de reconhecimento da condição de apátrida, incidem todas as garantias e mecanismos protetivos e de facilitação da inclusão social relativos à Convenção sobre o Estatuto dos Apátridas de 1954, promulgada pelo Decreto nº 4.246, de 22 de maio de 2002 , à Convenção relativa ao Estatuto dos Refugiados, promulgada pelo Decreto nº 50.215, de 28 de janeiro de 1961 , e à Lei nº 9.474, de 22 de julho de 1997 .",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Aplicam-se ao apátrida residente todos os direitos atribuídos ao migrante relacionados no art. 4º.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º O reconhecimento da condição de apátrida assegura os direitos e garantias previstos na Convenção sobre o Estatuto dos Apátridas, de 1954, promulgada pelo Decreto nº 4.246, de 22 de maio de 2002 , bem como outros direitos e garantias reconhecidos pelo Brasil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5º O processo de reconhecimento da condição de apátrida tem como objetivo verificar se o solicitante é considerado nacional pela legislação de algum Estado e poderá considerar informações, documentos e declarações prestadas pelo próprio solicitante e por órgãos e organismos nacionais e internacionais.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 6º Reconhecida a condição de apátrida, nos termos do inciso VI do § 1º do art. 1º, o solicitante será consultado sobre o desejo de adquirir a nacionalidade brasileira.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 7º Caso o apátrida opte pela naturalização, a decisão sobre o reconhecimento será encaminhada ao órgão competente do Poder Executivo para publicação dos atos necessários à efetivação da naturalização no prazo de 30 (trinta) dias, observado o art. 65.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 8º O apátrida reconhecido que não opte pela naturalização imediata terá a autorização de residência outorgada em caráter definitivo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 9º Caberá recurso contra decisão negativa de reconhecimento da condição de apátrida.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 10. Subsistindo a denegação do reconhecimento da condição de apátrida, é vedada a devolução do indivíduo para país onde sua vida, integridade pessoal ou liberdade estejam em risco.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 11. Será reconhecido o direito de reunião familiar a partir do reconhecimento da condição de apátrida.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 12. Implica perda da proteção conferida por esta Lei:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - a renúncia;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a prova da falsidade dos fundamentos invocados para o reconhecimento da condição de apátrida; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - a existência de fatos que, se fossem conhecidos por ocasião do reconhecimento, teriam ensejado decisão negativa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do Asilado",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 27. O asilo político, que constitui ato discricionário do Estado, poderá ser diplomático ou territorial e será outorgado como instrumento de proteção à pessoa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Regulamento disporá sobre as condições para a concessão e a manutenção de asilo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 28. Não se concederá asilo a quem tenha cometido crime de genocídio, crime contra a humanidade, crime de guerra ou crime de agressão, nos termos do Estatuto de Roma do Tribunal Penal Internacional, de 1998, promulgado pelo Decreto nº 4.388, de 25 de setembro de 2002 .",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 29. A saída do asilado do País sem prévia comunicação implica renúncia ao asilo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção IV",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Autorização de Residência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 30. A residência poderá ser autorizada, mediante registro, ao imigrante, ao residente fronteiriço ou ao visitante que se enquadre em uma das seguintes hipóteses:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - a residência tenha como finalidade:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) pesquisa, ensino ou extensão acadêmica;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) tratamento de saúde;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) acolhida humanitária;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) estudo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e) trabalho;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "f) férias-trabalho;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "g) prática de atividade religiosa ou serviço voluntário;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "h) realização de investimento ou de atividade com relevância econômica, social, científica, tecnológica ou cultural;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "i) reunião familiar;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a pessoa:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) seja beneficiária de tratado em matéria de residência e livre circulação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) seja detentora de oferta de trabalho;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) já tenha possuído a nacionalidade brasileira e não deseje ou não reúna os requisitos para readquiri-la;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) (VETADO);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e) seja beneficiária de refúgio, de asilo ou de proteção ao apátrida;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "f) seja menor nacional de outro país ou apátrida, desacompanhado ou abandonado, que se encontre nas fronteiras brasileiras ou em território nacional;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "g) tenha sido vítima de tráfico de pessoas, de trabalho escravo ou de violação de direito agravada por sua condição migratória;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "h) esteja em liberdade provisória ou em cumprimento de pena no Brasil;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - outras hipóteses definidas em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Não se concederá a autorização de residência a pessoa condenada criminalmente no Brasil ou no exterior por sentença transitada em julgado, desde que a conduta esteja tipificada na legislação penal brasileira, ressalvados os casos em que:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - a conduta caracterize infração de menor potencial ofensivo;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - (VETADO); ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - a pessoa se enquadre nas hipóteses previstas nas alíneas “b”, “c” e “i” do inciso I e na alínea “a” do inciso II do caput deste artigo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O disposto no § 1º não obsta progressão de regime de cumprimento de pena, nos termos da Lei nº 7.210, de 11 de julho de 1984 , ficando a pessoa autorizada a trabalhar quando assim exigido pelo novo regime de cumprimento de pena.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Nos procedimentos conducentes ao cancelamento de autorização de residência e no recurso contra a negativa de concessão de autorização de residência devem ser respeitados o contraditório e a ampla defesa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 31. Os prazos e o procedimento da autorização de residência de que trata o art. 30 serão dispostos em regulamento, observado o disposto nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Será facilitada a autorização de residência nas hipóteses das alíneas “a” e “e” do inciso I do art. 30 desta Lei, devendo a deliberação sobre a autorização ocorrer em prazo não superior a 60 (sessenta) dias, a contar de sua solicitação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Nova autorização de residência poderá ser concedida, nos termos do art. 30, mediante requerimento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º O requerimento de nova autorização de residência após o vencimento do prazo da autorização anterior implicará aplicação da sanção prevista no inciso II do art. 109.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º O solicitante de refúgio, de asilo ou de proteção ao apátrida fará jus a autorização provisória de residência até a obtenção de resposta ao seu pedido.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5º Poderá ser concedida autorização de residência independentemente da situação migratória.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 32. Poderão ser cobradas taxas pela autorização de residência.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 33. Regulamento disporá sobre a perda e o cancelamento da autorização de residência em razão de fraude ou de ocultação de condição impeditiva de concessão de visto, de ingresso ou de permanência no País, observado procedimento administrativo que garanta o contraditório e a ampla defesa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 34. Poderá ser negada autorização de residência com fundamento nas hipóteses previstas nos incisos I, II, III, IV e IX do art. 45.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 35. A posse ou a propriedade de bem no Brasil não confere o direito de obter visto ou autorização de residência em território nacional, sem prejuízo do disposto sobre visto para realização de investimento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 36. O visto de visita ou de cortesia poderá ser transformado em autorização de residência, mediante requerimento e registro, desde que satisfeitos os requisitos previstos em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção V",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Reunião Familiar",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 37. O visto ou a autorização de residência para fins de reunião familiar será concedido ao imigrante:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - cônjuge ou companheiro, sem discriminação alguma;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - filho de imigrante beneficiário de autorização de residência, ou que tenha filho brasileiro ou imigrante beneficiário de autorização de residência;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - ascendente, descendente até o segundo grau ou irmão de brasileiro ou de imigrante beneficiário de autorização de residência; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - que tenha brasileiro sob sua tutela ou guarda.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO IV",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DA ENTRADA E DA SAÍDA DO TERRITÓRIO NACIONAL",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Fiscalização Marítima, Aeroportuária e de Fronteira",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 38. As funções de polícia marítima, aeroportuária e de fronteira serão realizadas pela Polícia Federal nos pontos de entrada e de saída do território nacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. É dispensável a fiscalização de passageiro, tripulante e estafe de navio em passagem inocente, exceto quando houver necessidade de descida de pessoa a terra ou de subida a bordo do navio.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 39. O viajante deverá permanecer em área de fiscalização até que seu documento de viagem tenha sido verificado, salvo os casos previstos em lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 40. Poderá ser autorizada a admissão excepcional no País de pessoa que se encontre em uma das seguintes condições, desde que esteja de posse de documento de viagem válido:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - não possua visto;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - seja titular de visto emitido com erro ou omissão;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - tenha perdido a condição de residente por ter permanecido ausente do País na forma especificada em regulamento e detenha as condições objetivas para a concessão de nova autorização de residência;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - (VETADO); ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - seja criança ou adolescente desacompanhado de responsável legal e sem autorização expressa para viajar desacompanhado, independentemente do documento de viagem que portar, hipótese em que haverá imediato encaminhamento ao Conselho Tutelar ou, em caso de necessidade, a instituição indicada pela autoridade competente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Regulamento poderá dispor sobre outras hipóteses excepcionais de admissão, observados os princípios e as diretrizes desta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 41. A entrada condicional, em território nacional, de pessoa que não preencha os requisitos de admissão poderá ser autorizada mediante a assinatura, pelo transportador ou por seu agente, de termo de compromisso de custear as despesas com a permanência e com as providências para a repatriação do viajante.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 42. O tripulante ou o passageiro que, por motivo de força maior, for obrigado a interromper a viagem em território nacional poderá ter seu desembarque permitido mediante termo de responsabilidade pelas despesas decorrentes do transbordo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 43. A autoridade responsável pela fiscalização contribuirá para a aplicação de medidas sanitárias em consonância com o Regulamento Sanitário Internacional e com outras disposições pertinentes",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Do Impedimento de Ingresso",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 44. (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 45. Poderá ser impedida de ingressar no País, após entrevista individual e mediante ato fundamentado, a pessoa:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - anteriormente expulsa do País, enquanto os efeitos da expulsão vigorarem;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - condenada ou respondendo a processo por ato de terrorismo ou por crime de genocídio, crime contra a humanidade, crime de guerra ou crime de agressão, nos termos definidos pelo Estatuto de Roma do Tribunal Penal Internacional, de 1998, promulgado pelo Decreto nº 4.388, de 25 de setembro de 2002 ;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - condenada ou respondendo a processo em outro país por crime doloso passível de extradição segundo a lei brasileira;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - que tenha o nome incluído em lista de restrições por ordem judicial ou por compromisso assumido pelo Brasil perante organismo internacional;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - que apresente documento de viagem que:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) não seja válido para o Brasil;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) esteja com o prazo de validade vencido; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) esteja com rasura ou indício de falsificação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - que não apresente documento de viagem ou documento de identidade, quando admitido;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - cuja razão da viagem não seja condizente com o visto ou com o motivo alegado para a isenção de visto;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - que tenha, comprovadamente, fraudado documentação ou prestado informação falsa por ocasião da solicitação de visto; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX - que tenha praticado ato contrário aos princípios e objetivos dispostos na Constituição Federal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Ninguém será impedido de ingressar no País por motivo de raça, religião, nacionalidade, pertinência a grupo social ou opinião política.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO V",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DAS MEDIDAS DE RETIRADA COMPULSÓRIA",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Disposições Gerais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 46. A aplicação deste Capítulo observará o disposto na Lei nº 9.474, de 22 de julho de 1997 , e nas disposições legais, tratados, instrumentos e mecanismos que tratem da proteção aos apátridas ou de outras situações humanitárias.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 47. A repatriação, a deportação e a expulsão serão feitas para o país de nacionalidade ou de procedência do migrante ou do visitante, ou para outro que o aceite, em observância aos tratados dos quais o Brasil seja parte.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 48. Nos casos de deportação ou expulsão, o chefe da unidade da Polícia Federal poderá representar perante o juízo federal, respeitados, nos procedimentos judiciais, os direitos à ampla defesa e ao devido processo legal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Repatriação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 49. A repatriação consiste em medida administrativa de devolução de pessoa em situação de impedimento ao país de procedência ou de nacionalidade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Será feita imediata comunicação do ato fundamentado de repatriação à empresa transportadora e à autoridade consular do país de procedência ou de nacionalidade do migrante ou do visitante, ou a quem o representa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A Defensoria Pública da União será notificada, preferencialmente por via eletrônica, no caso do § 4º deste artigo ou quando a repatriação imediata não seja possível.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Condições específicas de repatriação podem ser definidas por regulamento ou tratado, observados os princípios e as garantias previstos nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º Não será aplicada medida de repatriação à pessoa em situação de refúgio ou de apatridia, de fato ou de direito, ao menor de 18 (dezoito) anos desacompanhado ou separado de sua família, exceto nos casos em que se demonstrar favorável para a garantia de seus direitos ou para a reintegração a sua família de origem, ou a quem necessite de acolhimento humanitário, nem, em qualquer caso, medida de devolução para país ou região que possa apresentar risco à vida, à integridade pessoal ou à liberdade da pessoa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5º (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Deportação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 50. A deportação é medida decorrente de procedimento administrativo que consiste na retirada compulsória de pessoa que se encontre em situação migratória irregular em território nacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A deportação será precedida de notificação pessoal ao deportando, da qual constem, expressamente, as irregularidades verificadas e prazo para a regularização não inferior a 60 (sessenta) dias, podendo ser prorrogado, por igual período, por despacho fundamentado e mediante compromisso de a pessoa manter atualizadas suas informações domiciliares.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A notificação prevista no § 1º não impede a livre circulação em território nacional, devendo o deportando informar seu domicílio e suas atividades.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Vencido o prazo do § 1º sem que se regularize a situação migratória, a deportação poderá ser executada.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º A deportação não exclui eventuais direitos adquiridos em relações contratuais ou decorrentes da lei brasileira.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5º A saída voluntária de pessoa notificada para deixar o País equivale ao cumprimento da notificação de deportação para todos os fins.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 6º O prazo previsto no § 1º poderá ser reduzido nos casos que se enquadrem no inciso IX do art. 45.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 51. Os procedimentos conducentes à deportação devem respeitar o contraditório e a ampla defesa e a garantia de recurso com efeito suspensivo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A Defensoria Pública da União deverá ser notificada, preferencialmente por meio eletrônico, para prestação de assistência ao deportando em todos os procedimentos administrativos de deportação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A ausência de manifestação da Defensoria Pública da União, desde que prévia e devidamente notificada, não impedirá a efetivação da medida de deportação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 52. Em se tratando de apátrida, o procedimento de deportação dependerá de prévia autorização da autoridade competente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 53. Não se procederá à deportação se a medida configurar extradição não admitida pela legislação brasileira.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção IV",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Expulsão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 54. A expulsão consiste em medida administrativa de retirada compulsória de migrante ou visitante do território nacional, conjugada com o impedimento de reingresso por prazo determinado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Poderá dar causa à expulsão a condenação com sentença transitada em julgado relativa à prática de:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - crime de genocídio, crime contra a humanidade, crime de guerra ou crime de agressão, nos termos definidos pelo Estatuto de Roma do Tribunal Penal Internacional, de 1998, promulgado pelo Decreto nº 4.388, de 25 de setembro de 2002 ; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - crime comum doloso passível de pena privativa de liberdade, consideradas a gravidade e as possibilidades de ressocialização em território nacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Caberá à autoridade competente resolver sobre a expulsão, a duração do impedimento de reingresso e a suspensão ou a revogação dos efeitos da expulsão, observado o disposto nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º O processamento da expulsão em caso de crime comum não prejudicará a progressão de regime, o cumprimento da pena, a suspensão condicional do processo, a comutação da pena ou a concessão de pena alternativa, de indulto coletivo ou individual, de anistia ou de quaisquer benefícios concedidos em igualdade de condições ao nacional brasileiro.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º O prazo de vigência da medida de impedimento vinculada aos efeitos da expulsão será proporcional ao prazo total da pena aplicada e nunca será superior ao dobro de seu tempo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 55. Não se procederá à expulsão quando:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - a medida configurar extradição inadmitida pela legislação brasileira;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - o expulsando:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "a) tiver filho brasileiro que esteja sob sua guarda ou dependência econômica ou socioafetiva ou tiver pessoa brasileira sob sua tutela;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "b) tiver cônjuge ou companheiro residente no Brasil, sem discriminação alguma, reconhecido judicial ou legalmente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "c) tiver ingressado no Brasil até os 12 (doze) anos de idade, residindo desde então no País;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "d) for pessoa com mais de 70 (setenta) anos que resida no País há mais de 10 (dez) anos, considerados a gravidade e o fundamento da expulsão; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e) (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 56. Regulamento definirá procedimentos para apresentação e processamento de pedidos de suspensão e de revogação dos efeitos das medidas de expulsão e de impedimento de ingresso e permanência em território nacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 57. Regulamento disporá sobre condições especiais de autorização de residência para viabilizar medidas de ressocialização a migrante e a visitante em cumprimento de penas aplicadas ou executadas em território nacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 58. No processo de expulsão serão garantidos o contraditório e a ampla defesa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A Defensoria Pública da União será notificada da instauração de processo de expulsão, se não houver defensor constituído.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Caberá pedido de reconsideração da decisão sobre a expulsão no prazo de 10 (dez) dias, a contar da notificação pessoal do expulsando.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 59. Será considerada regular a situação migratória do expulsando cujo processo esteja pendente de decisão, nas condições previstas no art. 55.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 60. A existência de processo de expulsão não impede a saída voluntária do expulsando do País.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção V",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Das Vedações",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 61. Não se procederá à repatriação, à deportação ou à expulsão coletivas.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Entende-se por repatriação, deportação ou expulsão coletiva aquela que não individualiza a situação migratória irregular de cada pessoa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 62. Não se procederá à repatriação, à deportação ou à expulsão de nenhum indivíduo quando subsistirem razões para acreditar que a medida poderá colocar em risco a vida ou a integridade pessoal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO VI",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DA OPÇÃO DE NACIONALIDADE E DA NATURALIZAÇÃO",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Opção de Nacionalidade",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 63. O filho de pai ou de mãe brasileiro nascido no exterior e que não tenha sido registrado em repartição consular poderá, a qualquer tempo, promover ação de opção de nacionalidade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O órgão de registro deve informar periodicamente à autoridade competente os dados relativos à opção de nacionalidade, conforme regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Das Condições da Naturalização",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 64. A naturalização pode ser:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - ordinária;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - extraordinária;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - especial; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - provisória.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 65. Será concedida a naturalização ordinária àquele que preencher as seguintes condições:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - ter capacidade civil, segundo a lei brasileira;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - ter residência em território nacional, pelo prazo mínimo de 4 (quatro) anos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - comunicar-se em língua portuguesa, consideradas as condições do naturalizando; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - não possuir condenação penal ou estiver reabilitado, nos termos da lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 66. O prazo de residência fixado no inciso II do caput do art. 65 será reduzido para, no mínimo, 1 (um) ano se o naturalizando preencher quaisquer das seguintes condições:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - (VETADO);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - ter filho brasileiro;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - ter cônjuge ou companheiro brasileiro e não estar dele separado legalmente ou de fato no momento de concessão da naturalização;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - (VETADO);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - haver prestado ou poder prestar serviço relevante ao Brasil; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - recomendar-se por sua capacidade profissional, científica ou artística.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O preenchimento das condições previstas nos incisos V e VI do caput será avaliado na forma disposta em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 67. A naturalização extraordinária será concedida a pessoa de qualquer nacionalidade fixada no Brasil há mais de 15 (quinze) anos ininterruptos e sem condenação penal, desde que requeira a nacionalidade brasileira.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 68. A naturalização especial poderá ser concedida ao estrangeiro que se encontre em uma das seguintes situações:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - seja cônjuge ou companheiro, há mais de 5 (cinco) anos, de integrante do Serviço Exterior Brasileiro em atividade ou de pessoa a serviço do Estado brasileiro no exterior; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - seja ou tenha sido empregado em missão diplomática ou em repartição consular do Brasil por mais de 10 (dez) anos ininterruptos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 69. São requisitos para a concessão da naturalização especial:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - ter capacidade civil, segundo a lei brasileira;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - comunicar-se em língua portuguesa, consideradas as condições do naturalizando; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - não possuir condenação penal ou estiver reabilitado, nos termos da lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 70. A naturalização provisória poderá ser concedida ao migrante criança ou adolescente que tenha fixado residência em território nacional antes de completar 10 (dez) anos de idade e deverá ser requerida por intermédio de seu representante legal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. A naturalização prevista no caput será convertida em definitiva se o naturalizando expressamente assim o requerer no prazo de 2 (dois) anos após atingir a maioridade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 71. O pedido de naturalização será apresentado e processado na forma prevista pelo órgão competente do Poder Executivo, sendo cabível recurso em caso de denegação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º No curso do processo de naturalização, o naturalizando poderá requerer a tradução ou a adaptação de seu nome à língua portuguesa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Será mantido cadastro com o nome traduzido ou adaptado associado ao nome anterior.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 72. No prazo de até 1 (um) ano após a concessão da naturalização, deverá o naturalizado comparecer perante a Justiça Eleitoral para o devido cadastramento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dos Efeitos da Naturalização",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 73. A naturalização produz efeitos após a publicação no Diário Oficial do ato de naturalização.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 74. (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção IV",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Perda da Nacionalidade",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 75. O naturalizado perderá a nacionalidade em razão de condenação transitada em julgado por atividade nociva ao interesse nacional, nos termos do inciso I do § 4º do art. 12 da Constituição Federal .",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. O risco de geração de situação de apatridia será levado em consideração antes da efetivação da perda da nacionalidade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção V",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Reaquisição da Nacionalidade",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 76. O brasileiro que, em razão do previsto no inciso II do § 4º do art. 12 da Constituição Federal , houver perdido a nacionalidade, uma vez cessada a causa, poderá readquiri-la ou ter o ato que declarou a perda revogado, na forma definida pelo órgão competente do Poder Executivo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO VII",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DO EMIGRANTE",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Das Políticas Públicas para os Emigrantes",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 77. As políticas públicas para os emigrantes observarão os seguintes princípios e diretrizes:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - proteção e prestação de assistência consular por meio das representações do Brasil no exterior;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - promoção de condições de vida digna, por meio, entre outros, da facilitação do registro consular e da prestação de serviços consulares relativos às áreas de educação, saúde, trabalho, previdência social e cultura;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - promoção de estudos e pesquisas sobre os emigrantes e as comunidades de brasileiros no exterior, a fim de subsidiar a formulação de políticas públicas;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - atuação diplomática, nos âmbitos bilateral, regional e multilateral, em defesa dos direitos do emigrante brasileiro, conforme o direito internacional",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - ação governamental integrada, com a participação de órgãos do governo com atuação nas áreas temáticas mencionadas nos incisos I, II, III e IV, visando a assistir as comunidades brasileiras no exterior; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - esforço permanente de desburocratização, atualização e modernização do sistema de atendimento, com o objetivo de aprimorar a assistência ao emigrante.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Dos Direitos do Emigrante",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 78. Todo emigrante que decida retornar ao Brasil com ânimo de residência poderá introduzir no País, com isenção de direitos de importação e de taxas aduaneiras, os bens novos ou usados que um viajante, em compatibilidade com as circunstâncias de sua viagem, puder destinar para seu uso ou consumo pessoal e profissional, sempre que, por sua quantidade, natureza ou variedade, não permitam presumir importação ou exportação com fins comerciais ou industriais.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 79. Em caso de ameaça à paz social e à ordem pública por grave ou iminente instabilidade institucional ou de calamidade de grande proporção na natureza, deverá ser prestada especial assistência ao emigrante pelas representações brasileiras no exterior.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 80. O tripulante brasileiro contratado por embarcação ou armadora estrangeira, de cabotagem ou a longo curso e com sede ou filial no Brasil, que explore economicamente o mar territorial e a costa brasileira terá direito a seguro a cargo do contratante, válido para todo o período da contratação, conforme o disposto no Registro de Embarcações Brasileiras (REB), contra acidente de trabalho, invalidez total ou parcial e morte, sem prejuízo de benefícios de apólice mais favorável vigente no exterior.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO VIII",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DAS MEDIDAS DE COOPERAÇÃO",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção I",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Extradição",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 81. A extradição é a medida de cooperação internacional entre o Estado brasileiro e outro Estado pela qual se concede ou solicita a entrega de pessoa sobre quem recaia condenação criminal definitiva ou para fins de instrução de processo penal em curso.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A extradição será requerida por via diplomática ou pelas autoridades centrais designadas para esse fim.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A extradição e sua rotina de comunicação serão realizadas pelo órgão competente do Poder Executivo em coordenação com as autoridades judiciárias e policiais competentes.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 82. Não se concederá a extradição quando:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - o indivíduo cuja extradição é solicitada ao Brasil for brasileiro nato;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - o fato que motivar o pedido não for considerado crime no Brasil ou no Estado requerente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - o Brasil for competente, segundo suas leis, para julgar o crime imputado ao extraditando;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - a lei brasileira impuser ao crime pena de prisão inferior a 2 (dois) anos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - o extraditando estiver respondendo a processo ou já houver sido condenado ou absolvido no Brasil pelo mesmo fato em que se fundar o pedido;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - a punibilidade estiver extinta pela prescrição, segundo a lei brasileira ou a do Estado requerente;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - o fato constituir crime político ou de opinião;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIII - o extraditando tiver de responder, no Estado requerente, perante tribunal ou juízo de exceção; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IX - o extraditando for beneficiário de refúgio, nos termos da Lei nº 9.474, de 22 de julho de 1997 , ou de asilo territorial.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A previsão constante do inciso VII do caput não impedirá a extradição quando o fato constituir, principalmente, infração à lei penal comum ou quando o crime comum, conexo ao delito político, constituir o fato principal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Caberá à autoridade judiciária competente a apreciação do caráter da infração.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Para determinação da incidência do disposto no inciso I, será observada, nos casos de aquisição de outra nacionalidade por naturalização, a anterioridade do fato gerador da extradição.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º O Supremo Tribunal Federal poderá deixar de considerar crime político o atentado contra chefe de Estado ou quaisquer autoridades, bem como crime contra a humanidade, crime de guerra, crime de genocídio e terrorismo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5º Admite-se a extradição de brasileiro naturalizado, nas hipóteses previstas na Constituição Federal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 83. São condições para concessão da extradição:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - ter sido o crime cometido no território do Estado requerente ou serem aplicáveis ao extraditando as leis penais desse Estado; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - estar o extraditando respondendo a processo investigatório ou a processo penal ou ter sido condenado pelas autoridades judiciárias do Estado requerente a pena privativa de liberdade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 84. Em caso de urgência, o Estado interessado na extradição poderá, previamente ou conjuntamente com a formalização do pedido extradicional, requerer, por via diplomática ou por meio de autoridade central do Poder Executivo, prisão cautelar com o objetivo de assegurar a executoriedade da medida de extradição que, após exame da presença dos pressupostos formais de admissibilidade exigidos nesta Lei ou em tratado, deverá representar à autoridade judicial competente, ouvido previamente o Ministério Público Federal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O pedido de prisão cautelar deverá conter informação sobre o crime cometido e deverá ser fundamentado, podendo ser apresentado por correio, fax, mensagem eletrônica ou qualquer outro meio que assegure a comunicação por escrito.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º O pedido de prisão cautelar poderá ser transmitido à autoridade competente para extradição no Brasil por meio de canal estabelecido com o ponto focal da Organização Internacional de Polícia Criminal (Interpol) no País, devidamente instruído com a documentação comprobatória da existência de ordem de prisão proferida por Estado estrangeiro, e, em caso de ausência de tratado, com a promessa de reciprocidade recebida por via diplomática.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Efetivada a prisão do extraditando, o pedido de extradição será encaminhado à autoridade judiciária competente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º Na ausência de disposição específica em tratado, o Estado estrangeiro deverá formalizar o pedido de extradição no prazo de 60 (sessenta) dias, contado da data em que tiver sido cientificado da prisão do extraditando.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 5º Caso o pedido de extradição não seja apresentado no prazo previsto no § 4º, o extraditando deverá ser posto em liberdade, não se admitindo novo pedido de prisão cautelar pelo mesmo fato sem que a extradição tenha sido devidamente requerida.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 6º A prisão cautelar poderá ser prorrogada até o julgamento final da autoridade judiciária competente quanto à legalidade do pedido de extradição.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 85. Quando mais de um Estado requerer a extradição da mesma pessoa, pelo mesmo fato, terá preferência o pedido daquele em cujo território a infração foi cometida.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Em caso de crimes diversos, terá preferência, sucessivamente:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - o Estado requerente em cujo território tenha sido cometido o crime mais grave, segundo a lei brasileira;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - o Estado que em primeiro lugar tenha pedido a entrega do extraditando, se a gravidade dos crimes for idêntica;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - o Estado de origem, ou, em sua falta, o domiciliar do extraditando, se os pedidos forem simultâneos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Nos casos não previstos nesta Lei, o órgão competente do Poder Executivo decidirá sobre a preferência do pedido, priorizando o Estado requerente que mantiver tratado de extradição com o Brasil.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Havendo tratado com algum dos Estados requerentes, prevalecerão suas normas no que diz respeito à preferência de que trata este artigo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 86. O Supremo Tribunal Federal, ouvido o Ministério Público, poderá autorizar prisão albergue ou domiciliar ou determinar que o extraditando responda ao processo de extradição em liberdade, com retenção do documento de viagem ou outras medidas cautelares necessárias, até o julgamento da extradição ou a entrega do extraditando, se pertinente, considerando a situação administrativa migratória, os antecedentes do extraditando e as circunstâncias do caso.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 87. O extraditando poderá entregar-se voluntariamente ao Estado requerente, desde que o declare expressamente, esteja assistido por advogado e seja advertido de que tem direito ao processo judicial de extradição e à proteção que tal direito encerra, caso em que o pedido será decidido pelo Supremo Tribunal Federal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 88. Todo pedido que possa originar processo de extradição em face de Estado estrangeiro deverá ser encaminhado ao órgão competente do Poder Executivo diretamente pelo órgão do Poder Judiciário responsável pela decisão ou pelo processo penal que a fundamenta.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Compete a órgão do Poder Executivo o papel de orientação, de informação e de avaliação dos elementos formais de admissibilidade dos processos preparatórios para encaminhamento ao Estado requerido.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Compete aos órgãos do sistema de Justiça vinculados ao processo penal gerador de pedido de extradição a apresentação de todos os documentos, manifestações e demais elementos necessários para o processamento do pedido, inclusive suas traduções oficiais.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º O pedido deverá ser instruído com cópia autêntica ou com o original da sentença condenatória ou da decisão penal proferida, conterá indicações precisas sobre o local, a data, a natureza e as circunstâncias do fato criminoso e a identidade do extraditando e será acompanhado de cópia dos textos legais sobre o crime, a competência, a pena e a prescrição.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º O encaminhamento do pedido de extradição ao órgão competente do Poder Executivo confere autenticidade aos documentos.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 89. O pedido de extradição originado de Estado estrangeiro será recebido pelo órgão competente do Poder Executivo e, após exame da presença dos pressupostos formais de admissibilidade exigidos nesta Lei ou em tratado, encaminhado à autoridade judiciária competente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Não preenchidos os pressupostos referidos no caput , o pedido será arquivado mediante decisão fundamentada, sem prejuízo da possibilidade de renovação do pedido, devidamente instruído, uma vez superado o óbice apontado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 90. Nenhuma extradição será concedida sem prévio pronunciamento do Supremo Tribunal Federal sobre sua legalidade e procedência, não cabendo recurso da decisão.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 91. Ao receber o pedido, o relator designará dia e hora para o interrogatório do extraditando e, conforme o caso, nomear-lhe-á curador ou advogado, se não o tiver.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A defesa, a ser apresentada no prazo de 10 (dez) dias contado da data do interrogatório, versará sobre a identidade da pessoa reclamada, defeito de forma de documento apresentado ou ilegalidade da extradição.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Não estando o processo devidamente instruído, o Tribunal, a requerimento do órgão do Ministério Público Federal correspondente, poderá converter o julgamento em diligência para suprir a falta.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Para suprir a falta referida no § 2º, o Ministério Público Federal terá prazo improrrogável de 60 (sessenta) dias, após o qual o pedido será julgado independentemente da diligência.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º O prazo referido no § 3º será contado da data de notificação à missão diplomática do Estado requerente.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 92. Julgada procedente a extradição e autorizada a entrega pelo órgão competente do Poder Executivo, será o ato comunicado por via diplomática ao Estado requerente, que, no prazo de 60 (sessenta) dias da comunicação, deverá retirar o extraditando do território nacional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 93. Se o Estado requerente não retirar o extraditando do território nacional no prazo previsto no art. 92, será ele posto em liberdade, sem prejuízo de outras medidas aplicáveis.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 94. Negada a extradição em fase judicial, não se admitirá novo pedido baseado no mesmo fato.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 95. Quando o extraditando estiver sendo processado ou tiver sido condenado, no Brasil, por crime punível com pena privativa de liberdade, a extradição será executada somente depois da conclusão do processo ou do cumprimento da pena, ressalvadas as hipóteses de liberação antecipada pelo Poder Judiciário e de determinação da transferência da pessoa condenada.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º A entrega do extraditando será igualmente adiada se a efetivação da medida puser em risco sua vida em virtude de enfermidade grave comprovada por laudo médico oficial.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Quando o extraditando estiver sendo processado ou tiver sido condenado, no Brasil, por infração de menor potencial ofensivo, a entrega poderá ser imediatamente efetivada.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 96. Não será efetivada a entrega do extraditando sem que o Estado requerente assuma o compromisso de:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - não submeter o extraditando a prisão ou processo por fato anterior ao pedido de extradição;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - computar o tempo da prisão que, no Brasil, foi imposta por força da extradição;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - comutar a pena corporal, perpétua ou de morte em pena privativa de liberdade, respeitado o limite máximo de cumprimento de 30 (trinta) anos;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - não entregar o extraditando, sem consentimento do Brasil, a outro Estado que o reclame;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - não considerar qualquer motivo político para agravar a pena; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - não submeter o extraditando a tortura ou a outros tratamentos ou penas cruéis, desumanos ou degradantes.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 97. A entrega do extraditando, de acordo com as leis brasileiras e respeitado o direito de terceiro, será feita com os objetos e instrumentos do crime encontrados em seu poder.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Os objetos e instrumentos referidos neste artigo poderão ser entregues independentemente da entrega do extraditando.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 98. O extraditando que, depois de entregue ao Estado requerente, escapar à ação da Justiça e homiziar-se no Brasil, ou por ele transitar, será detido mediante pedido feito diretamente por via diplomática ou pela Interpol e novamente entregue, sem outras formalidades.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 99. Salvo motivo de ordem pública, poderá ser permitido, pelo órgão competente do Poder Executivo, o trânsito no território nacional de pessoa extraditada por Estado estrangeiro, bem como o da respectiva guarda, mediante apresentação de documento comprobatório de concessão da medida.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção II",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Transferência de Execução da Pena",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 100. Nas hipóteses em que couber solicitação de extradição executória, a autoridade competente poderá solicitar ou autorizar a transferência de execução da pena, desde que observado o princípio do non bis in idem .",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Sem prejuízo do disposto no Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal) , a transferência de execução da pena será possível quando preenchidos os seguintes requisitos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - o condenado em território estrangeiro for nacional ou tiver residência habitual ou vínculo pessoal no Brasil;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a sentença tiver transitado em julgado;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - a duração da condenação a cumprir ou que restar para cumprir for de, pelo menos, 1 (um) ano, na data de apresentação do pedido ao Estado da condenação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - o fato que originou a condenação constituir infração penal perante a lei de ambas as partes; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - houver tratado ou promessa de reciprocidade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 101. O pedido de transferência de execução da pena de Estado estrangeiro será requerido por via diplomática ou por via de autoridades centrais.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O pedido será recebido pelo órgão competente do Poder Executivo e, após exame da presença dos pressupostos formais de admissibilidade exigidos nesta Lei ou em tratado, encaminhado ao Superior Tribunal de Justiça para decisão quanto à homologação.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Não preenchidos os pressupostos referidos no § 1º, o pedido será arquivado mediante decisão fundamentada, sem prejuízo da possibilidade de renovação do pedido, devidamente instruído, uma vez superado o óbice apontado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 102. A forma do pedido de transferência de execução da pena e seu processamento serão definidos em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Nos casos previstos nesta Seção, a execução penal será de competência da Justiça Federal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Seção III",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Da Transferência de Pessoa Condenada",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 103. A transferência de pessoa condenada poderá ser concedida quando o pedido se fundamentar em tratado ou houver promessa de reciprocidade.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O condenado no território nacional poderá ser transferido para seu país de nacionalidade ou país em que tiver residência habitual ou vínculo pessoal, desde que expresse interesse nesse sentido, a fim de cumprir pena a ele imposta pelo Estado brasileiro por sentença transitada em julgado.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A transferência de pessoa condenada no Brasil pode ser concedida juntamente com a aplicação de medida de impedimento de reingresso em território nacional, na forma de regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 104. A transferência de pessoa condenada será possível quando preenchidos os seguintes requisitos:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - o condenado no território de uma das partes for nacional ou tiver residência habitual ou vínculo pessoal no território da outra parte que justifique a transferência;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a sentença tiver transitado em julgado;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - a duração da condenação a cumprir ou que restar para cumprir for de, pelo menos, 1 (um) ano, na data de apresentação do pedido ao Estado da condenação;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - o fato que originou a condenação constituir infração penal perante a lei de ambos os Estados;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - houver manifestação de vontade do condenado ou, quando for o caso, de seu representante; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - houver concordância de ambos os Estados.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 105. A forma do pedido de transferência de pessoa condenada e seu processamento serão definidos em regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Nos casos previstos nesta Seção, a execução penal será de competência da Justiça Federal.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Não se procederá à transferência quando inadmitida a extradição.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO IX",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DAS INFRAÇÕES E DAS PENALIDADES ADMINISTRATIVAS",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 106. Regulamento disporá sobre o procedimento de apuração das infrações administrativas e seu processamento e sobre a fixação e a atualização das multas, em observância ao disposto nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 107. As infrações administrativas previstas neste Capítulo serão apuradas em processo administrativo próprio, assegurados o contraditório e a ampla defesa e observadas as disposições desta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º O cometimento simultâneo de duas ou mais infrações importará cumulação das sanções cabíveis, respeitados os limites estabelecidos nos incisos V e VI do art. 108.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A multa atribuída por dia de atraso ou por excesso de permanência poderá ser convertida em redução equivalente do período de autorização de estada para o visto de visita, em caso de nova entrada no País.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 108. O valor das multas tratadas neste Capítulo considerará:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - as hipóteses individualizadas nesta Lei;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a condição econômica do infrator, a reincidência e a gravidade da infração;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - a atualização periódica conforme estabelecido em regulamento;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - o valor mínimo individualizável de R$ 100,00 (cem reais);",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - o valor mínimo de R$ 100,00 (cem reais) e o máximo de R$ 10.000,00 (dez mil reais) para infrações cometidas por pessoa física;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - o valor mínimo de R$ 1.000,00 (mil reais) e o máximo de R$ 1.000.000,00 (um milhão de reais) para infrações cometidas por pessoa jurídica, por ato infracional.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 109. Constitui infração, sujeitando o infrator às seguintes sanções:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - entrar em território nacional sem estar autorizado:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Sanção: deportação, caso não saia do País ou não regularize a situação migratória no prazo fixado;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - permanecer em território nacional depois de esgotado o prazo legal da documentação migratória:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Sanção: multa por dia de excesso e deportação, caso não saia do País ou não regularize a situação migratória no prazo fixado;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "III - deixar de se registrar, dentro do prazo de 90 (noventa) dias do ingresso no País, quando for obrigatória a identificação civil:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Sanção: multa;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "IV - deixar o imigrante de se registrar, para efeito de autorização de residência, dentro do prazo de 30 (trinta) dias, quando orientado a fazê-lo pelo órgão competente:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Sanção: multa por dia de atraso;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "V - transportar para o Brasil pessoa que esteja sem documentação migratória regular:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Sanção: multa por pessoa transportada;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VI - deixar a empresa transportadora de atender a compromisso de manutenção da estada ou de promoção da saída do território nacional de quem tenha sido autorizado a ingresso condicional no Brasil por não possuir a devida documentação migratória:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Sanção: multa;",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VII - furtar-se ao controle migratório, na entrada ou saída do território nacional:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Sanção: multa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 110. As penalidades aplicadas serão objeto de pedido de reconsideração e de recurso, nos termos de regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Parágrafo único. Serão respeitados o contraditório, a ampla defesa e a garantia de recurso, assim como a situação de hipossuficiência do migrante ou do visitante.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "CAPÍTULO X",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "DISPOSIÇÕES FINAIS E TRANSITÓRIAS",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 111. Esta Lei não prejudica direitos e obrigações estabelecidos por tratados vigentes no Brasil e que sejam mais benéficos ao migrante e ao visitante, em particular os tratados firmados no âmbito do Mercosul.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 112. As autoridades brasileiras serão tolerantes quanto ao uso do idioma do residente fronteiriço e do imigrante quando eles se dirigirem a órgãos ou repartições públicas para reclamar ou reivindicar os direitos decorrentes desta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 113. As taxas e emolumentos consulares são fixados em conformidade com a tabela anexa a esta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Os valores das taxas e emolumentos consulares poderão ser ajustados pelo órgão competente da administração pública federal, de forma a preservar o interesse nacional ou a assegurar a reciprocidade de tratamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Não serão cobrados emolumentos consulares pela concessão de:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - vistos diplomáticos, oficiais e de cortesia; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - vistos em passaportes diplomáticos, oficiais ou de serviço, ou equivalentes, mediante reciprocidade de tratamento a titulares de documento de viagem similar brasileiro.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Não serão cobrados taxas e emolumentos consulares pela concessão de vistos ou para a obtenção de documentos para regularização migratória aos integrantes de grupos vulneráveis e indivíduos em condição de hipossuficiência econômica.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 4º (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 114. Regulamento poderá estabelecer competência para órgãos do Poder Executivo disciplinarem aspectos específicos desta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 115. O Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal) , passa a vigorar acrescido do seguinte art. 232-A:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "“ Promoção de migração ilegal",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 232-A. Promover, por qualquer meio, com o fim de obter vantagem econômica, a entrada ilegal de estrangeiro em território nacional ou de brasileiro em país estrangeiro:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pena - reclusão, de 2 (dois) a 5 (cinco) anos, e multa.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Na mesma pena incorre quem promover, por qualquer meio, com o fim de obter vantagem econômica, a saída de estrangeiro do território nacional para ingressar ilegalmente em país estrangeiro.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º A pena é aumentada de 1/6 (um sexto) a 1/3 (um terço) se:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - o crime é cometido com violência; ou",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a vítima é submetida a condição desumana ou degradante.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º A pena prevista para o crime será aplicada sem prejuízo das correspondentes às infrações conexas.”",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 116. (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 117. O documento conhecido por Registro Nacional de Estrangeiro passa a ser denominado Registro Nacional Migratório.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 118. (VETADO).",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 119. O visto emitido até a data de entrada em vigor desta Lei poderá ser utilizado até a data prevista de expiração de sua validade, podendo ser transformado ou ter seu prazo de estada prorrogado, nos termos de regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 120. A Política Nacional de Migrações, Refúgio e Apatridia terá a finalidade de coordenar e articular ações setoriais implementadas pelo Poder Executivo federal em regime de cooperação com os Estados, o Distrito Federal e os Municípios, com participação de organizações da sociedade civil, organismos internacionais e entidades privadas, conforme regulamento.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 1º Ato normativo do Poder Executivo federal poderá definir os objetivos, a organização e a estratégia de coordenação da Política Nacional de Migrações, Refúgio e Apatridia.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 2º Ato normativo do Poder Executivo federal poderá estabelecer planos nacionais e outros instrumentos para a efetivação dos objetivos desta Lei e a coordenação entre órgãos e colegiados setoriais.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Com vistas à formulação de políticas públicas, deverá ser produzida informação quantitativa e qualitativa, de forma sistemática, sobre os migrantes, com a criação de banco de dados.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 121. Na aplicação desta Lei, devem ser observadas as disposições da Lei nº 9.474, de 22 de julho de 1997 , nas situações que envolvam refugiados e solicitantes de refúgio.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 122. A aplicação desta Lei não impede o tratamento mais favorável assegurado por tratado em que a República Federativa do Brasil seja parte.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 123. Ninguém será privado de sua liberdade por razões migratórias, exceto nos casos previstos nesta Lei.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 124. Revogam-se:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "I - a Lei nº 818, de 18 de setembro de 1949 ; e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "II - a Lei nº 6.815, de 19 de agosto de 1980 (Estatuto do Estrangeiro) .",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Art. 125. Esta Lei entra em vigor após decorridos 180 (cento e oitenta) dias de sua publicação oficial.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Brasília, 24 de maio de 2017; 196º da Independência e 129º da República.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "MICHEL TEMER",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Osmar Serraglio",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Aloysio Nunes Ferreira Filho",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Henrique Meirelles",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Eliseu Padilha",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Sergio Westphalen Etchegoyen26/05/2017",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Grace Maria Fernandes Mendonça",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Este texto não substitui o publicado no DOU de 25.5.2017",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "ANEXO",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Tabela de Taxas e Emolumentos Consulares (art. 113)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Grupo",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Subgrupo",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Número do Emolumento",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Natureza do Emolumento",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Valor",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "110 - Passaporte comum",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "110.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão de passaporte biométrico",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 80,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "110 - Passaporte comum",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "110.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão de passaporte biométrico sem apresentação do documento anterior",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 160,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "120 - Passaporte diplomático",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "120.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "130 - Passaporte oficial",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "130.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "140 - Passaporte de emergência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "140.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão em situação excepcional (art. 13 do Decreto nº 5.978/2006 - RDV)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "150 - Passaporte para estrangeiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "150.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão de passaporte biométrico",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 80,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "150 - Passaporte para estrangeiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "150.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão de passaporte biométrico sem apresentação do documento anterior",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 160,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "160 - Laissez-passer",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "160.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão de laissez-passer biométrico",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 80,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "160 - Laissez-passer",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "160.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão de laissez-passer biométrico sem apresentação do documento anterior",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 160,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "170 - Autorização de retorno ao Brasil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "170.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "100 - Documentos de viagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "180 - Carteira de matrícula consular",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "180.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220 - Visto de visita",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão ou renovação do prazo de entrada",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 80,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "(de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "211.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão ou renovação do prazo de entrada",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220 - Visto de visita (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão ou renovação do prazo de entrada (reciprocidade - Austrália)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 120,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220 - Visto de visita (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Concessão ou renovação do prazo de entrada (reciprocidade - Angola)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM I - Concessão ou renovação do prazo de entrada - Pesquisa, ensino ou extensão acadêmica",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM II - Concessão ou renovação do prazo de estada - Tratamento de saúde",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM III - Concessão ou renovação do prazo de estada - Acolhida humanitária",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM IV - Concessão ou renovação do prazo de estada - Estudo",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.5",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM V - Concessão ou renovação do prazo de estada - Trabalho",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.6",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM VI - Concessão ou renovação do prazo de estada –",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Férias-trabalho - Nova Zelândia",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 80,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.7",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM VII - Concessão ou prorrogação do prazo de estada - Atividades religiosas e serviço voluntário",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.8",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM VIII - Concessão ou prorrogação do prazo de estada - Investimentos ou atividade de relevância econômica, científica, tecnológica ou cultural",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.9",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM IX - Concessão ou prorrogação do prazo de estada - Reunião familiar",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.10",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM X - Concessão ou prorrogação do prazo de estada - Tratados",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.11",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM XI - Concessão ou prorrogação do prazo de estada - Casos definidos em regulamento",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.65",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VICAM - Visto temporário de capacitação médica",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 0,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.66",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VICAM - Visto temporário para dependente de titular de VICAM",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 0,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220 - Visto de visita (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIVIS - Concessão (reciprocidade - Argélia)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 85,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220 - Visto de visita (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220.5",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIVIS - Concessão (reciprocidade - Estados Unidos)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 160,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.12",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM IV - Concessão (reciprocidade - Estados Unidos)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 160,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.13",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM I e VII",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "(reciprocidade - Estados Unidos)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 250,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.14",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM II, V, VIII, IX e XI (reciprocidade - Estados Unidos)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 290,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.15",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VITEM IV - Concessão (reciprocidade - Reino Unido)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 465,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220 - Visto de visita (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "220.6",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VIVIS - Concessão (reciprocidade - China)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 115,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "200 - Visto em documento de viagem estrangeiro ou laissez-passer brasileiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230 - Visto temporário (de 0 a R$ ouro 1.000,00)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "230.16",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Visto temporário - Validade superior a 180 dias (reciprocidade - Reino Unido)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 215,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "300 - Atos de registro civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "310 - Registro de nascimento e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "300 - Atos de registro civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "320 - Celebração de casamento",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "320.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Registro de casamento realizado fora da repartição consular e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 20,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "300 - Atos de registro civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "320 - Celebração de casamento",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "320.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Celebração de casamento na repartição consular e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "300 - Atos de registro civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "330 - Registro de óbito e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "300 - Atos de registro civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "340 - Outros atos de registro civil e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "300 - Atos de registro civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "350 - Certidões adicionais de atos de registro civil",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 5,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "410 - Reconhecimento de assinatura ou legalização de documento não passado na repartição consular",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "410.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Quando destinado à cobrança de pensões do Estado, vencimentos de serviço público, para efeitos de saque do Fundo de Garantia do Tempo de Serviço (FGTS) mediante termo de compromisso com a Caixa Econômica Federal, por aposentadoria ou, ainda, por reforma",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "410 - Reconhecimento de assinatura ou de legalização de documento não passado na repartição consular",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "410.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Quando destinado a documentos escolares, para cada documento e até o máximo de 3 (três) documentos relativos à mesma pessoa",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 5,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "410 - Reconhecimento de assinatura ou de legalização de documento não passado na repartição consular",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "410.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Quando destinado a documentos escolares, havendo mais de 3 (três) documentos relativos à mesma pessoa, os documentos poderão ser reunidos em maço e feita uma única legalização",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 15,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "410 - Reconhecimento de assinatura ou de legalização de documento não passado na repartição consular",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "410.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Quando destinado a outros documentos não mencionados anteriormente, do nº 410.1 ao nº 410.3: para cada documento, na assinatura que não seja repetida, ou pela legalização do reconhecimento notarial",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 20,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "410 - Reconhecimento de assinatura ou de legalização de documento não passado na repartição consular",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "410.5",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Quando destinado a outros documentos não mencionados anteriormente, do nº 410.1 ao nº 410.4, e se houver mais de 3 (três) documentos, do interesse da mesma pessoa física ou jurídica, já reunidos em maço e com reconhecimento notarial, a legalização será feita mediante o reconhecimento da firma do notário",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 60,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "420 - Pública-forma",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "420.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pública-forma:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "pela primeira folha:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 10,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "documento escrito em idioma nacional",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "por folha adicional:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 5,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "420 - Pública-forma",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "420.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pública-forma:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "pela primeira folha:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 15,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "documento escrito em idioma estrangeiro",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "por folha adicional:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 10,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "430 - Autenticação de cópias de documentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "430.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Para cada documento copiado na repartição (se o documento for escrito em idioma nacional)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 10,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "430 - Autenticação de cópias de documentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "430.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Para cada documento copiado fora da repartição (se o documento for escrito em idioma nacional)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 5,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "430 - Autenticação de cópias de documentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "430.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Para cada documento copiado na repartição (se o documento for escrito em idioma estrangeiro)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 15,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "430 - Autenticação de cópias de documentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "430.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Para cada documento copiado fora da repartição (se o documento for escrito em idioma estrangeiro)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 10,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "440 - Procurações ou substabelecimentos, lavrados nos livros da repartição consular, incluído o primeiro traslado",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "440.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Para cobrança ou cessação do pagamento de pensões do Estado, vencimentos de serviço público, aposentadoria ou reforma",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 5,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "440 - Procurações ou substabelecimentos, lavrados nos livros da repartição consular, incluído o primeiro traslado",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "440.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Para os demais efeitos que não os mencionados no nº 440.1, por outorgante (cobrado apenas um emolumento quando os outorgantes forem: marido e mulher; irmãos e co-herdeiros para o inventário e herança comum; ou representantes de universidades, cabido, conselho, irmandade, confraria, sociedade comercial, científica, literária ou artística)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 20,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "440 - Procurações ou substabelecimentos, lavrados nos livros da repartição consular, incluído o primeiro traslado",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "440.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "No caso do nº 440.1 (por segundo traslado de procuração ou substabelecimento)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 5,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "440 - Procurações ou substabelecimentos, lavrados nos livros da repartição consular, incluído o primeiro traslado",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "440.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "No caso do nº 440.2 (por segundo traslado de procuração ou substabelecimento)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 10,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "450 - Sucessão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "450.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Lavratura de testamento público",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 30,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "450 - Sucessão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "450.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Termo de aprovação de testamento cerrado e respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 20,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "460 - Escrituras e registros de títulos e documentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "460.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Escritura tomada por termo no livro de escrituras e registros de títulos e documentos da repartição e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 15,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "até R$ ouro 2.000: 3%",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "460 - Escrituras e registros de títulos e documentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "460.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Escritura e registro de qualquer contrato e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "pelo que exceder de R$ ouro 2.000 até R$ ouro 400.000: 2%",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "pelo que exceder de R$ ouro 400.000: 1%",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "460 - Escrituras e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Registro de quaisquer outros documentos no livro de escrituras e registros de títulos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "pela primeira página:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 20,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "registros de títulos e documentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "460.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "e documentos da repartição e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "por página adicional:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 10,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "460 - Escrituras e",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "460.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Registro de quaisquer outros documentos, em idioma estrangeiro, no livro de",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "pela primeira página:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 25,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "registros de títulos e documentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "escrituras e registros de títulos e documentos da repartição e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "por página adicional:",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 15,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "400 - Atos notariais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "470 - Certidões adicionais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "470.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Por certidões adicionais dos documentos previstos nos grupos 450 e 460",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 10,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "500 - Atestados ou certificados consulares",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "510 - Certificado de vida",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 5,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "500 - Atestados ou certificados consulares",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "520 - Quaisquer outros atestados, certificados ou declarações consulares, inclusive o certificado de residência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 15,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "500 - Atestados ou certificados consulares",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "530 - Legalização de documento expedido por autoridade brasileira",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 5,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Registro de nomeação de capitão, por mudança de comando, e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 20,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.10",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Registro provisório de embarcação, nomeação de capitão, legalização da lista de tripulantes e expedição do respectivo passaporte extraordinário de autoridade consular brasileira",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.11",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Isenção quando se tratar de: (a) navio com menos de 5 (cinco) anos de construção; ou (b) navio mandado construir por empresa de navegação legalmente organizada e funcionando no Brasil; ou (c) embarcação montada ou desmontada que se destine à navegação de cabotagem",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.12",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Visto em diário de bordo",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 10,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.13",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Isenção quando se tratar de embarcação brasileira procedente da Argentina e destinada aos portos nacionais do Rio Uruguai, ou de abertura de diário de bordo quando do registro provisório da embarcação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Ratificação de movimentação havida na lista de tripulantes, para cada tripulante embarcado ou desembarcado",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 10,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Averbação na lista de tripulantes de alterações de função havidas na tripulação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 10,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Registro de contrato de afretamento no livro de escrituras e registros de títulos e documentos e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 50,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.5",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Registro de protesto marítimo no livro de escrituras e registros de títulos e documentos e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 30,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.6",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Interrogatório de testemunha e expedição do respectivo traslado, por testemunha",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 30,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.7",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Nomeação de perito e expedição do respectivo registro de nomeação, por perito nomeado",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 20,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.8",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Registro de vistoria da embarcação no livro de escrituras e registros de títulos e documentos e expedição da respectiva certidão",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 30,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610 - Atos de navegação - Diversos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "610.9",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Registro provisório de embarcação e expedição de certificado provisório de propriedade",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 20,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "620 - Inventário de embarcação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "620.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "De até 200 (duzentas) toneladas",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 30,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "620 - Inventário de embarcação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "620.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "De mais de 200 (duzentas) toneladas",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 60,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "630 - Assistência da autoridade consular a vistorias de mercadorias",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "630.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "A bordo",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 100,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "630 - Assistência da autoridade consular a vistorias de mercadorias",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "630.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Em terra (quando permitida essa assistência pela lei local)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "R$ - Ouro 60,00",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "630 - Assistência da autoridade consular a vistorias de mercadorias",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "630.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Assistência da autoridade consular em venda ou leilão de mercadoria com avaria pertencente à carga de embarcação (sobre o preço de venda)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "2.0%",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "630 - Assistência da autoridade consular a vistorias de mercadorias",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "630.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Assistência da autoridade consular na arrecadação ou venda de objetos pertencentes a navio ou casco naufragado (sobre a avaliação ou venda)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "3.0%",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "640 - Mudanças de bandeira",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "640.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Nacional para estrangeira, inclusive o registro e a recepção em depósito dos papéis da embarcação, em caso de venda da embarcação: sobre o preço de venda",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "0.2%",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "640 - Mudanças de bandeira",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "640.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "De bandeira estrangeira para nacional em caso de compra de embarcação (título de inscrição)",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "0.2%",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "640 - Mudanças de bandeira",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "640.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Mudança de bandeira nacional para estrangeira, inclusive o registro e a recepção em depósito dos papéis da embarcação, em caso de arrendamento: sobre o preço do arrendamento anual",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "0.2%",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "600 - Atos referentes à navegação",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "640 - Mudanças de bandeira",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "640.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Pela mesma operação do item 630.3, mas de bandeira estrangeira para nacional: sobre o preço de arrendamento anual",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "0.2%",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710 - São isentos de emolumentos, inclusive aqueles relativos à consulta, os vistos em documento de viagem estrangeiro ou de organização de que o Brasil faça parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710 - São isentos de emolumentos, inclusive aqueles relativos à consulta, os vistos em documento de viagem estrangeiro ou de organização de que o Brasil faça parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Diplomáticos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710 - São isentos de emolumentos, inclusive aqueles relativos à consulta, os vistos em documento de viagem estrangeiro ou de organização de que o Brasil faça parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710.13",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VICOR JO - Membros da família olímpica e paralímpica, atletas e voluntários credenciados para o Rio 2016",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710 - São isentos de emolumentos, inclusive aqueles relativos à consulta, os vistos em documento de viagem estrangeiro ou de organização de que o Brasil faça parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Oficiais",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710 - São isentos de emolumentos, inclusive aqueles relativos à consulta, os vistos em documento de viagem estrangeiro ou de organização de que o Brasil faça parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "De cortesia",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710 - São isentos de emolumentos, inclusive aqueles relativos à consulta, os vistos em documento de viagem estrangeiro ou de organização de que o Brasil faça parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "De visita ou temporário, se concedidos a titulares de passaporte diplomático ou de serviço",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710 - São isentos de emolumentos, inclusive aqueles relativos à consulta, os vistos em documento de viagem estrangeiro ou de organização de que o Brasil faça parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "710.5",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Regulados por tratado que conceda a gratuidade",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "720 - São isentas de emolumentos as legalizações de cartas de doação a entidades científicas, educacionais ou de assistência social que não tenham fins lucrativos ou quando a isenção for prevista em tratado",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730 - São isentos de pagamento de emolumentos nos documentos em que forem parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "A União, os Estados, o Distrito Federal e os Municípios, ou quando determinado por mandado judicial",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730 - São isentos de pagamento de emolumentos nos documentos em que forem parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730.2",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Os governos dos Estados estrangeiros",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730 - São isentos de pagamento de emolumentos nos documentos em que forem parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730.3",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "As missões diplomáticas e repartições consulares estrangeiras",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730 - São isentos de pagamento de emolumentos nos documentos em que forem parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730.4",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Os funcionários das missões diplomáticas e repartições consulares estrangeiras, nos documentos em que intervenham em caráter oficial",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730 - São isentos de pagamento de emolumentos nos documentos em que forem parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730.5",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "A Organização das Nações Unidas (ONU) e suas agências",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730 - São isentos de pagamento de emolumentos nos documentos em que forem parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730.6",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "A Organização dos Estados Americanos (OEA) e suas agências",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730 - São isentos de pagamento de emolumentos nos documentos em que forem parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730.7",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Os representantes das Organizações e agências mencionadas nos itens 730.5 e 730.6, nos documentos em que intervenham em caráter oficial",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730 - São isentos de pagamento de emolumentos nos documentos em que forem parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730.8",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O Fundo Monetário Internacional (FMI) e o Banco Internacional para Reconstrução e Desenvolvimento (Bird) e sua agência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730 - São isentos de pagamento de emolumentos nos documentos em que forem parte",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730.9",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "O Instituto de Assuntos Interamericanos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "730.1 - São isentos de pagamento de emolumentos nos documentos em que forem parte: A União, os Estados, o Distrito Federal e os Municípios, ou quando determinado por mandado judicial",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "740 - É isento de pagamento de emolumentos o alistamento militar",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "750 - É isento de pagamento o reconhecimento de firma em autorização de viagem para menor",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "760 - Atos notariais relativos ao processamento de documentação para solicitação do saque do FGTS no exterior",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "770 - Legalização feita gratuitamente, mediante consulta e autorização expressa da Sere",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "700 - Isenções de emolumentos",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "770 - Legalização feita gratuitamente, mediante consulta e autorização expressa da Sere",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "770",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "800 - Geração de CPF",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "800 - Geração de CPF",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "800",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Geração de CPF",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "800 - Geração de CPF",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "800 - Geração de CPF",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "800.1",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Correção de CPF",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "Gratuito",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VETADO",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VETADO",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "VETADO",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "*",
+          "deleted": false
+        }
+      ]
+    ],
+    "deletion_styles": []
+  },
+  "purpose": "Referência do monitoramento; não substitui a edição publicada no leitor."
+}

@@ -14,7 +14,7 @@ try:
   context=browser.new_context(service_workers='block');page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   base=f'http://127.0.0.1:{server.server_port}/'
   page.goto(base);search=page.locator('#library-search');search.fill('dignidade')
-  expect(page.locator('.text-result-group')).to_have_count(12)
+  expect(page.locator('.text-result-group')).to_have_count(34)
   assert page.locator('.text-result mark').count()>0
   cf227=page.locator('.text-result[href="#/cf/227?q=dignidade"]')
   assert cf227.locator('del').count()==0
@@ -27,7 +27,7 @@ try:
   page.locator('.text-result[href="#/cf/1?q=dignidade"]').click();expect(page.locator('#art-1 mark')).to_have_count(1)
   assert page.locator('#article-search').input_value()=='dignidade'
   page.locator('.reader-top .back').click();expect(search).to_have_value('dignidade')
-  page.get_by_role('button',name='Penal',exact=True).click();expect(page.locator('.text-result-group')).to_have_count(4)
+  page.get_by_role('button',name='Penal',exact=True).click();expect(page.locator('.text-result-group')).to_have_count(7)
   assert page.locator('#search-group-penal').count()==1
   search.fill('Art. 60 CF');expect(page.locator('#quick-reference a')).to_have_attribute('href','#/cf/60')
   assert page.locator('.text-result-group').count()==0
@@ -40,9 +40,9 @@ try:
    search.press('Enter')
    page.wait_for_url('**/#/'+route)
    expect(page.locator('#art-'+article)).to_be_visible()
-  page.locator('.reader-top .back').click();search.fill('educacao');expect(page.locator('.text-result-group')).to_have_count(12)
+  page.locator('.reader-top .back').click();search.fill('educacao');expect(page.locator('.text-result-group')).to_have_count(49)
   assert 'Educação' in page.locator('#text-results').inner_text() or 'educação' in page.locator('#text-results').inner_text()
-  search.fill('dignidade');expect(page.locator('.text-result-group')).to_have_count(12)
+  search.fill('dignidade');expect(page.locator('.text-result-group')).to_have_count(34)
   sv=page.locator('#search-group-sv').locator('..').locator('..')
   expect(sv.locator('.search-badge').first).to_contain_text('precedentes')
   sv.locator('.text-result').first.click();expect(page.locator('.sumula-notes[open]').first).to_be_visible()
@@ -53,7 +53,7 @@ try:
   historical=page.locator('.text-result[href^="#/cf/6?q="]')
   expect(historical.locator('.search-badge')).to_have_text('Ocorrência em trecho riscado na fonte')
   assert historical.locator('del mark').count()>0
-  search.fill('dignidade');expect(page.locator('.text-result-group')).to_have_count(12)
+  search.fill('dignidade');expect(page.locator('.text-result-group')).to_have_count(34)
   search.press('Enter');expect(page.locator('.text-search-heading h2')).to_be_focused()
   for width in [320,390,1280]:
    page.set_viewport_size({'width':width,'height':900})
