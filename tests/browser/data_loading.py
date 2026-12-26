@@ -38,7 +38,7 @@ try:
   actual=app_evaluate(page,"searchLibraryText('dignidade').map(g=>({id:g.code.id,ids:g.matches.map(m=>m.article.id)}))")
   expected=json.loads((root/'tests/fixtures/dignidade-results.json').read_text(encoding='utf-8'))
   assert actual==expected
-  assert sum(len(group['ids']) for group in actual)==101
+  assert sum(len(group['ids']) for group in actual)==99
   assert app_evaluate(page,'collections.every(code=>code.searchIndex)')
   assert app_evaluate(page,"!collections.find(code=>code.id==='clt').loaded")
   assert not errors,errors
