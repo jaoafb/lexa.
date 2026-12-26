@@ -280,7 +280,261 @@ def split_stj_revision(text):
     return text[:cut].rstrip(), text[cut:].lstrip()
 
 
-TST_ENTRY = re.compile(r'^(SUM|OJ-[A-Z0-9/\-]+|PN)-(\d+)\s+(.+)$')
+# The official RTF also contains headings such as SUM-228ADICIONAL and
+# SUM-311BENEFÍCIO, without a space or tab between number and title.
+TST_ENTRY = re.compile(r'^(SUM|OJ-[A-Z0-9/\-]+|PN)-(\d+)(?:\s+|(?=[A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ]))(.+)
+TST_INCLUDED = {'SUM', 'OJ-SDI1', 'OJ-SDI1T', 'OJ-SDI2', 'OJ-SDC'}
+TST_SECTION_BOUNDARY = re.compile(r'^(?:Orientação Jurisprudencial(?: da .+| do .+)?|Precedentes Normativos|Índice Remissivo)$', re.I)
+
+
+def group_tst_entries(lines):
+    """Close the current entry at every section/entry boundary, even excluded families."""
+    grouped = defaultdict(list)
+    current = None
+
+    def close_entry():
+        nonlocal current
+        if current:
+            grouped[current['prefix']].append(current)
+        current = None
+
+    for raw_line in lines:
+        s = raw_line.strip()
+        if not s or re.fullmatch(r'[A-Z]-\d+|\d+', s):
+            continue
+        if s.casefold() == 'índice remissivo':
+            close_entry()
+            break
+        if TST_SECTION_BOUNDARY.fullmatch(s):
+            close_entry()
+            continue
+        m = TST_ENTRY.fullmatch(s)
+        if m:
+            close_entry()
+            if m[1] in TST_INCLUDED:
+                current = {
+                    'prefix': m[1], 'num': int(m[2]), 'header': clean_ws(m[3]),
+                    'enun_lines': [], 'hist_lines': [], 'in_hist': False,
+                }
+        elif current:
+            if s.lower().startswith('histórico:'):
+                current['in_hist'] = True
+                rest = clean_ws(s[len('histórico:'):])
+                if rest:
+                    current['hist_lines'].append(rest)
+            elif current['in_hist']:
+                current['hist_lines'].append(clean_ws(s))
+            else:
+                current['enun_lines'].append(clean_ws(s))
+    close_entry()
+    return grouped
+
+
+def extract_tst_collections(tst_rtf, tst_txt, captured_at) -> list:
+    digest = sha256_file(tst_rtf)
+    grouped = group_tst_entries(tst_txt.read_text(encoding='utf-8').splitlines())
+
+    specs = [
+        ('SUM', 'tst', 'sumula', 'Súmulas'),
+        ('OJ-SDI1', 'oj-sdi1', 'oj', 'OJs SBDI-1'),
+        ('OJ-SDI1T', 'oj-sdi1t', 'oj', 'OJs Transitórias SBDI-1'),
+        ('OJ-SDI2', 'oj-sdi2', 'oj', 'OJs SBDI-2'),
+        ('OJ-SDC', 'oj-sdc', 'oj', 'OJs SDC'),
+    ]
+
+    results = []
+    for prefix, cid, kind, group_label in specs:
+        raw_items = sorted(grouped.get(prefix, []), key=lambda x: x['num'])
+        # Deduplicate by number (keep first occurrence in main text)
+        seen = set()
+        items = []
+        for it in raw_items:
+            if it['num'] in seen:
+                continue
+            seen.add(it['num'])
+            items.append(it)
+
+        articles = []
+        sections_map = {}
+        for it in items:
+            num = it['num']
+            header = it['header']
+            # Detect full cancellation (not partial item cancellation like "itens I, II cancelados")
+            low_h = header.lower()
+            is_cancelled = (
+                '(cancelada' in low_h
+                or '(cancelado' in low_h
+                or '(cancelamento mantido' in low_h
+                or 'cancelada em decorrência' in low_h
+                or 'cancelada pela' in low_h
+            ) and 'itens ' not in low_h and 'item ' not in low_h
+
+            # Clean display title (before first parenthesis if very long)
+            title = header[:140] + ('…' if len(header) > 140 else '')
+
+            paragraphs = [make_para(l) for l in it['enun_lines'] if l]
+            if not paragraphs:
+                # Some cancelled OJs/Súmulas have only the title/header + Histórico
+                paragraphs = [make_para(header)]
+
+            notes = []
+            if it['hist_lines']:
+                notes.append(make_note('Histórico oficial', heading=True))
+                for hl in it['hist_lines']:
+                    notes.append(make_note(hl))
+
+            bucket = (num - 1) // 50
+            sec_id = f'grupo-{bucket}'
+            if sec_id not in sections_map:
+                sections_map[sec_id] = (bucket, f'{group_label} {bucket * 50 + 1} a {(bucket + 1) * 50}')
+
+            articles.append({
+                'id': str(num),
+                'number': str(num),
+                'scope': 'main',
+                'kind': kind,
+                'sectionId': sec_id,
+                'title': title,
+                'status': 'cancelled' if is_cancelled else 'as_provided',
+                'paragraphs': paragraphs,
+                'notes': notes,
+            })
+
+        sections = [
+            {'id': sec_id, 'scope': 'main', 'title': label}
+            for sec_id, (_, label) in sorted(sections_map.items(), key=lambda kv: kv[1][0])
+        ]
+        # Tighten last section title to exact max number
+        if sections and articles:
+            max_num = max(int(a['number']) for a in articles)
+            last_bucket = (max_num - 1) // 50
+            sections[-1]['title'] = f'{group_label} {last_bucket * 50 + 1} a {max_num}'
+
+        cancelled_count = sum(1 for a in articles if a['status'] == 'cancelled')
+        results.append({
+            'id': cid,
+            'source': {
+                'kind': 'official_html',
+                'provider': 'tst',
+                'url': 'https://www.tst.jus.br/web/guest/livro-de-sumulas-ojs-e-pns',
+                'capturedAt': captured_at,
+                'sha256': digest,
+                'sourceFormat': 'rtf',
+                'sourceFiles': [{'name': tst_rtf.name, 'sha256': digest}, {'name': tst_txt.name, 'sha256': sha256_file(tst_txt)}],
+                'edition': 'TST · Livro Oficial de Súmulas, OJs e PNs (2025/2026)',
+                'coverage': f'{len(articles)} entradas de {group_label} ({cancelled_count} canceladas indicadas).',
+                'reviewStatus': 'Enunciados, títulos e históricos extraídos do Livro Oficial de Súmulas, OJs e PNs disponibilizado pelo TST.',
+            },
+            'sections': sections,
+            'introductions': [],
+            'articles': articles,
+        })
+
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ('stf-csv', 'stj-pdf', 'stj-cancelled-pdf', 'tst-rtf', 'tst-text'):
+        parser.add_argument('--' + key, type=pathlib.Path, required=True)
+    parser.add_argument('--captured-at', required=True, help='Instante UTC da captura documental original.')
+    args = parser.parse_args()
+    stf = extract_stf(args.stf_csv, args.captured_at)
+    print(f"STF: {len(stf['articles'])} súmulas, {len(stf['sections'])} ramos")
+    stj = extract_stj(args.stj_pdf, args.stj_cancelled_pdf, args.captured_at)
+    print(f"STJ: {len(stj['articles'])} súmulas, {len(stj['sections'])} ramos")
+    tst_cols = extract_tst_collections(args.tst_rtf, args.tst_text, args.captured_at)
+    for col in tst_cols:
+        print(f"{col['id'].upper()}: {len(col['articles'])} entradas, {len(col['sections'])} seções")
+
+    meta_map = {
+        'stj': {
+            'short': 'STJ',
+            'name': 'Súmulas do STJ',
+            'area': 'Súmulas · Superior Tribunal de Justiça',
+            'law': f"{len(stj['articles'])} súmulas · organizadas por ramo",
+            'description': 'Enunciados das Súmulas do Superior Tribunal de Justiça organizados por ramo do Direito, com indicação das canceladas.',
+            'icon': '§',
+            'kind': 'sumulas',
+            'url': 'https://scon.stj.jus.br/SCON/sumstj/',
+        },
+        'stf': {
+            'short': 'STF',
+            'name': 'Súmulas do STF',
+            'area': 'Súmulas · Supremo Tribunal Federal',
+            'law': f"{len(stf['articles'])} súmulas · organizadas por ramo",
+            'description': 'Súmulas não vinculantes do Supremo Tribunal Federal (1 a 736) organizadas por ramo do Direito, com situação e observações.',
+            'icon': '§',
+            'kind': 'sumulas',
+            'url': 'https://portal.stf.jus.br/jurisprudencia/sumnumerada/default.asp',
+        },
+        'tst': {
+            'short': 'TST',
+            'name': 'Súmulas do TST',
+            'area': 'Súmulas · Tribunal Superior do Trabalho',
+            'law': f"{len(tst_cols[0]['articles'])} súmulas · Livro Oficial",
+            'description': 'Enunciados e histórico oficial das Súmulas do Tribunal Superior do Trabalho.',
+            'icon': '⚖',
+            'kind': 'sumulas',
+            'url': 'https://www.tst.jus.br/web/guest/livro-de-sumulas-ojs-e-pns',
+        },
+        'oj-sdi1': {
+            'short': 'OJ-SDI1',
+            'name': 'OJs da SBDI-1 do TST',
+            'area': 'Súmulas · Tribunal Superior do Trabalho',
+            'law': f"{len(tst_cols[1]['articles'])} OJs · SBDI-1",
+            'description': 'Orientações Jurisprudenciais da Subseção I Especializada em Dissídios Individuais do TST.',
+            'icon': '⚖',
+            'kind': 'sumulas',
+            'url': 'https://www.tst.jus.br/web/guest/livro-de-sumulas-ojs-e-pns',
+        },
+        'oj-sdi1t': {
+            'short': 'OJ-SDI1T',
+            'name': 'OJs Transitórias da SBDI-1 do TST',
+            'area': 'Súmulas · Tribunal Superior do Trabalho',
+            'law': f"{len(tst_cols[2]['articles'])} OJs · SBDI-1 Transitória",
+            'description': 'Orientações Jurisprudenciais Transitórias da Subseção I Especializada em Dissídios Individuais do TST.',
+            'icon': '⚖',
+            'kind': 'sumulas',
+            'url': 'https://www.tst.jus.br/web/guest/livro-de-sumulas-ojs-e-pns',
+        },
+        'oj-sdi2': {
+            'short': 'OJ-SDI2',
+            'name': 'OJs da SBDI-2 do TST',
+            'area': 'Súmulas · Tribunal Superior do Trabalho',
+            'law': f"{len(tst_cols[3]['articles'])} OJs · SBDI-2",
+            'description': 'Orientações Jurisprudenciais da Subseção II Especializada em Dissídios Individuais do TST.',
+            'icon': '⚖',
+            'kind': 'sumulas',
+            'url': 'https://www.tst.jus.br/web/guest/livro-de-sumulas-ojs-e-pns',
+        },
+        'oj-sdc': {
+            'short': 'OJ-SDC',
+            'name': 'OJs da SDC do TST',
+            'area': 'Súmulas · Tribunal Superior do Trabalho',
+            'law': f"{len(tst_cols[4]['articles'])} OJs · SDC",
+            'description': 'Orientações Jurisprudenciais da Seção Especializada em Dissídios Coletivos do TST.',
+            'icon': '⚖',
+            'kind': 'sumulas',
+            'url': 'https://www.tst.jus.br/web/guest/livro-de-sumulas-ojs-e-pns',
+        },
+    }
+
+    all_new = [{**meta_map[c['id']], **c} for c in [stj, stf, *tst_cols]]
+    out_path = ROOT / 'data' / 'official' / 'tribunal-sumulas.js'
+    out_path.write_text(
+        '// Generated from official STJ, STF, and TST documents by scripts/import_tribunal_sumulas.py.\n'
+        'export const tribunalSumulas = '
+        + json.dumps(all_new, ensure_ascii=False, separators=(',', ':'))
+        + ';\n',
+        encoding='utf-8',
+    )
+    print(f'Wrote {out_path.relative_to(ROOT)} ({out_path.stat().st_size:,} bytes, {len(all_new)} collections)')
+
+
+if __name__ == '__main__':
+    main()
+)
 TST_INCLUDED = {'SUM', 'OJ-SDI1', 'OJ-SDI1T', 'OJ-SDI2', 'OJ-SDC'}
 TST_SECTION_BOUNDARY = re.compile(r'^(?:Orientação Jurisprudencial(?: da .+| do .+)?|Precedentes Normativos|Índice Remissivo)$', re.I)
 
