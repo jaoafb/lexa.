@@ -15,7 +15,7 @@ try:
   page.on('pageerror',lambda error:errors.append(str(error)))
   page.on('request',lambda req:requested.append(req.url))
   base=f'http://127.0.0.1:{server.server_port}/'
-  page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(118)
+  page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(125)
   assert not [url for url in requested if '/data/' in url]
   assert app_evaluate(page,'collections.every(code=>!code.loaded)')
   held=[]

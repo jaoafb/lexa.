@@ -51,12 +51,13 @@ try:
     expect(page.locator('.update-event')).to_have_count(len(history));expect(first_visible).to_have_attribute('open','');expect(first_visible).to_have_attribute('data-identity-test','preserved')
     expect(page.locator('.update-event>summary').nth(previous)).to_be_focused()
     # Direct contextual links preserve collection/article filters and comparison integrity.
-    page.goto(base+f'#/atualizacoes?codigo={event["codeId"]}&artigo={change["articleId"]}');expect(page.locator('#history-code')).to_have_value(event['codeId']);expect(page.locator('#history-article')).to_have_value(change['articleId']);expect(page.locator('.update-event')).to_have_count(1)
+    expected_matches=sum(1 for e in history if e['codeId']==event['codeId'] and any(c['articleId']==change['articleId'] for c in e['changes']))
+    page.goto(base+f'#/atualizacoes?codigo={event["codeId"]}&artigo={change["articleId"]}');expect(page.locator('#history-code')).to_have_value(event['codeId']);expect(page.locator('#history-article')).to_have_value(change['articleId']);expect(page.locator('.update-event')).to_have_count(expected_matches)
     first=page.locator(f'[data-history-event="{event["id"]}"]');comparison=first.locator('.article-change').first;comparison.locator(':scope>summary').focus();page.keyboard.press('Enter');expect(comparison).to_have_attribute('data-loaded','true')
     for side,version in [(0,change['before']),(1,change['after'])]:
      paragraphs=comparison.locator('.comparison-grid>section').nth(side).locator(':scope>p:not(.comparison-edition)');actual=' '.join(paragraphs.all_text_contents());assert normalize(actual)==normalize(expected_text(version))
      assert paragraphs.locator('del').count()>0
-    expect(comparison.locator('.comparison-footer a')).to_contain_text('versão atual do Lexa');expect(page.locator('.event-footer a[target="_blank"]')).to_have_attribute('rel','noopener noreferrer')
+    expect(comparison.locator('.comparison-footer a')).to_contain_text('versão atual do Lexa');expect(first.locator('.event-footer a[target="_blank"]')).to_have_attribute('rel','noopener noreferrer')
     grid=comparison.locator('.comparison-grid');boxes=[grid.locator(':scope>section').nth(i).bounding_box() for i in range(2)]
     if width>700:assert abs(boxes[0]['y']-boxes[1]['y'])<2
     else:assert boxes[1]['y']>=boxes[0]['y']+boxes[0]['height']-1

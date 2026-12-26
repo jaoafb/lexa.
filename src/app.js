@@ -1,24 +1,24 @@
 import {createHomePage} from './home-page.js';
-import {createFavoritesPage} from './favorites-page.js';
-import {updatesPage} from './updates-page.js';
 import {loadFailureText} from './interface-copy.js';
-import {reader} from './reader.js';
-import {initialCatalog} from './collections.js';
-import {copyContent} from './clipboard.js';
+import {initialCatalog,historyCodeIds} from './collections.js';
 import {escape} from './presentation.js';
 import {recordedUpdates} from './history-store.js';
 import {loadCollection,loadHistory,loadSearchIndexes,activateCollection} from './loading.js';
 import { setupPwa } from './pwa.js';
 import {collections,articleById} from './data.js';
-import {parseNotes,parseMarks} from './user-notes.js';
 
 const app = document.querySelector('#app');
 let saved = [];
 try { const value=JSON.parse(localStorage.getItem('lexa-saved') || '[]'); if(Array.isArray(value))saved=value.filter(x=>typeof x==='string'); } catch {}
-let notes = {};
-try { notes = parseNotes(JSON.parse(localStorage.getItem('lexa-notes') || '{}')); } catch {}
-let marks = {};
-try { marks = parseMarks(JSON.parse(localStorage.getItem('lexa-marks') || '{}')); } catch {}
+let notes = {}, marks = {}, entryTags = {}, userStateLoaded = false;
+async function ensureUserState(){
+ if(userStateLoaded)return;
+ const {parseNotes,parseMarks,parseEntryTags}=await import('./user-notes.js');
+ try { notes = parseNotes(JSON.parse(localStorage.getItem('lexa-notes') || '{}')); } catch {}
+ try { marks = parseMarks(JSON.parse(localStorage.getItem('lexa-marks') || '{}')); } catch {}
+ try { entryTags = parseEntryTags(JSON.parse(localStorage.getItem('lexa-tags') || '{}')); } catch {}
+ userStateLoaded=true;
+}
 // Preferences and reading position belong only to this browser.
 const storageRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const storageWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
@@ -45,19 +45,34 @@ document.addEventListener('click',event=>{
 document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();const target=document.querySelector('#settings-page').hidden?app:document.querySelector('#settings-title');target.focus();target.scrollIntoView({block:'start'});});
 const historyArticleIds=new Set([...recordedUpdates.flatMap(event=>event.changes.map(change=>event.codeId+'/'+change.articleId)),...collections.flatMap(code=>(code.changedArticleIds||[]).map(id=>code.id+'/'+id))]);
 
+let cachedCopyContent=null;
+async function ensureReaderDeps(){
+ const [readerMod,clipboardMod]=await Promise.all([import('./reader.js'),import('./clipboard.js'),ensureUserState()]);
+ cachedCopyContent=clipboardMod.copyContent;
+ return readerMod.reader;
+}
+
 function readerServices(){
  return {app,readingPreferences,storageWrite,historyArticleIds,toast,loadIndexes:loadSearchIndexes,
-  copyContent:(text,button,message)=>copyContent(text,button,message,toast),
+  copyContent:(text,button,message)=>cachedCopyContent(text,button,message,toast),
   state:{get saved(){return saved;},set saved(value){saved=value;},
    get notes(){return notes;},set notes(value){notes=value;},
    get marks(){return marks;},set marks(value){marks=value;},
+   get entryTags(){return entryTags;},set entryTags(value){entryTags=value;},
    get cleanupReader(){return cleanupReader;},set cleanupReader(value){cleanupReader=value;}}
  };
 }
 
 const setCleanup=cleanup=>{cleanupReader=cleanup;};
 const home=createHomePage({app,lastReading,setCleanup});
-const favoritesPage=createFavoritesPage({app,getSaved:()=>saved,setSaved:value=>{saved=value;},getNotes:()=>notes,setNotes:value=>{notes=value;},getMarks:()=>marks,setMarks:value=>{marks=value;},loadIndexes:loadSearchIndexes,storageWrite,toast,setCleanup});
+let favoritesPage=null;
+async function getFavoritesPage(){
+ if(!favoritesPage){
+  const [{createFavoritesPage}]=await Promise.all([import('./favorites-page.js'),ensureUserState()]);
+  favoritesPage=createFavoritesPage({app,getSaved:()=>saved,setSaved:value=>{saved=value;},getNotes:()=>notes,setNotes:value=>{notes=value;},getMarks:()=>marks,setMarks:value=>{marks=value;},getEntryTags:()=>entryTags,setEntryTags:value=>{entryTags=value;},loadIndexes:loadSearchIndexes,storageWrite,toast,setCleanup});
+ }
+ return favoritesPage;
+}
 let routeGeneration=0;
 async function route(){
  const generation=++routeGeneration;
@@ -84,23 +99,31 @@ async function route(){
    app.innerHTML='<p class="loading-panel" role="status">Carregando Emendas Constitucionais…</p>';
    const amendments=await import('./amendments.js');
    if(!article){await amendments.amendmentLibrary(app,new URLSearchParams(query),()=>generation===routeGeneration);return;}
-   const {document,entry}=await amendments.loadAmendment(article),links=await amendments.loadAmendmentLinks();if(generation!==routeGeneration)return;
+   const [{document,entry},links,reader]=await Promise.all([amendments.loadAmendment(article),amendments.loadAmendmentLinks(),ensureReaderDeps()]);if(generation!==routeGeneration)return;
    const collection=amendments.amendmentCollection(document,entry),services=readerServices();services.renderParagraphs=amendments.amendmentParagraphs;services.storageWrite=(key,value)=>key==='lexa-last-reading'?true:storageWrite(key,value);
    reader(collection,path.split('/')[3],new URLSearchParams(query),services);amendments.enhanceAmendmentReader(app,document,links,new URLSearchParams(query));return;
   }
   if(settings){document.title=id==='privacidade'?'Privacidade — Lexa':'Sobre e ajustes — Lexa';app.innerHTML='';const heading=document.querySelector(id==='privacidade'?'#privacy-title':'#settings-title');heading.focus({preventScroll:true});if(id==='privacidade')heading.scrollIntoView({block:'start'});else window.scrollTo(0,0);return;}
   if(id==='favoritos'){
+   const renderFavorites=await getFavoritesPage();
    const trackedKeys=[...saved,...Object.keys(notes)];
    await loadSearchIndexes(collections.filter(code=>trackedKeys.some(key=>key.startsWith(code.id+'/'))));
    if(generation!==routeGeneration)return;
-   favoritesPage(new URLSearchParams(query));return;
+   renderFavorites(new URLSearchParams(query));return;
   }
   if(id==='atualizacoes'){
-   const history=await loadHistory();if(generation!==routeGeneration)return;
+   const [history,{updatesPage}]=await Promise.all([loadHistory(),import('./updates-page.js')]);if(generation!==routeGeneration)return;
    recordedUpdates.splice(0,recordedUpdates.length,...history);
    updatesPage(app,new URLSearchParams(query));window.scrollTo(0,0);return;
   }
-  if(code){await loadCollection(code);const services=readerServices();let amendments,links;
+  if(code){
+   const needsHistory=code.kind!=='sumulas'&&(historyCodeIds===null||historyCodeIds.has(code.id));
+   const [,reader]=await Promise.all([
+    loadCollection(code),
+    ensureReaderDeps(),
+    needsHistory?import('./legislative-history.js').then(m=>m.loadLegislativeHistoryData()):Promise.resolve()
+   ]);
+   const services=readerServices();let amendments,links;
    if(code.id==='cf'&&initialCatalog.amendments){amendments=await import('./amendments.js');links=await amendments.loadAmendmentLinks();services.amendmentNotes={records:links.records,decorate:amendments.decorateAmendmentNotes};}
    if(generation!==routeGeneration)return;reader(code,article,new URLSearchParams(query),services);
    const ec=new URLSearchParams(query).get('emenda');if(ec&&links?.records.some(x=>String(x.ec)===ec&&x.articleId===article)){const back=document.createElement('a');back.className='back';back.href='#/emendas/'+ec;back.textContent='← Voltar à EC '+ec;app.querySelector('.reader-top').prepend(back);}

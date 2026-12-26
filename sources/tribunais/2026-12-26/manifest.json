@@ -1,0 +1,113 @@
+{
+  "captureDate": "2026-12-26",
+  "description": "Official raw documentary sources. Lossless ZIP and multipart storage handles connector upload limits; SHA-256 verifies reconstruction of actual documents. TXT is a derivative of the original RTF, not an official source.",
+  "files": [
+    {
+      "name": "export_sumulas_2026-12-26_10-07-24.csv",
+      "bytes": 328363,
+      "sha256": "65fd66d7cdb2f64fd753c6ca586bbd100d1260fb1ca73c98906c1d27c228e08f",
+      "provider": "stf",
+      "sourcePage": "https://jurisprudencia.stf.jus.br/pages/search?base=sumulas&pesquisa_inteiro_teor=false&sinonimo=true&plural=true&radicais=false&buscaExata=true&page=1&pageSize=10&queryString=s%C3%BAmula&sort=_score&sortBy=desc&isAdvanced=true",
+      "role": "raw",
+      "storage": {
+        "format": "identity",
+        "parts": [
+          {
+            "name": "export_sumulas_2026-12-26_10-07-24.csv",
+            "bytes": 328363,
+            "sha256": "65fd66d7cdb2f64fd753c6ca586bbd100d1260fb1ca73c98906c1d27c228e08f"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SumulasSTJ.pdf",
+      "bytes": 40255386,
+      "sha256": "bf92bdb1ae0d257379cdd8c5009e30152e6a91ca8a2dc631b15122962ec6e2a0",
+      "provider": "stj",
+      "sourcePage": "https://scon.stj.jus.br/SCON/sumstj/",
+      "role": "raw",
+      "storage": {
+        "format": "zip",
+        "parts": [
+          {
+            "name": "SumulasSTJ.pdf.zip.part01",
+            "bytes": 9000000,
+            "sha256": "40ad84b6636c482fd492a5ad7c636a147e481ee5ad3855e9dff2261bc495819c"
+          },
+          {
+            "name": "SumulasSTJ.pdf.zip.part02",
+            "bytes": 9000000,
+            "sha256": "190c1af9b8a4f76213f991be7e5894918fbe358c9d26fabd897dff6dcbca003e"
+          },
+          {
+            "name": "SumulasSTJ.pdf.zip.part03",
+            "bytes": 9000000,
+            "sha256": "ce2c6fcf306cb1e44376c90d90d47c42add438f04a137b6195591f87479aba30"
+          },
+          {
+            "name": "SumulasSTJ.pdf.zip.part04",
+            "bytes": 5589226,
+            "sha256": "65db94566663722cbb7e2c9d0c1c5fd175df81f3653f4c6fe5917fd2835bc0bf"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VerbetesCanceladasSTJ_asc.pdf",
+      "bytes": 1684935,
+      "sha256": "53659d6b89530448ceafef2e5dc1c822c9598ad14bb34dc6329b48882493dfe3",
+      "provider": "stj",
+      "sourcePage": "https://scon.stj.jus.br/docs_internet/jurisprudencia/tematica/download/SU/Canceladas/VerbetesCanceladasSTJ_asc.pdf",
+      "role": "raw",
+      "storage": {
+        "format": "identity",
+        "parts": [
+          {
+            "name": "VerbetesCanceladasSTJ_asc.pdf",
+            "bytes": 1684935,
+            "sha256": "53659d6b89530448ceafef2e5dc1c822c9598ad14bb34dc6329b48882493dfe3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "livrointernet12rtf.rtf",
+      "bytes": 23151902,
+      "sha256": "be8fb02abac17660e00b21190d6a56e0a1e6dfcbccb7aee2fc2b204861ad754e",
+      "provider": "tst",
+      "sourcePage": "https://www.tst.jus.br/web/guest/livro-de-sumulas-ojs-e-pns",
+      "role": "raw",
+      "storage": {
+        "format": "zip",
+        "parts": [
+          {
+            "name": "livrointernet12rtf.rtf.zip",
+            "bytes": 3326186,
+            "sha256": "938b346341f606915be7fb7c32aedc7696c187ed4bd7642829df954298f39ae9"
+          }
+        ]
+      }
+    },
+    {
+      "name": "livrointernet12rtf.txt",
+      "bytes": 1160126,
+      "sha256": "0e447a6c9c2c7ab51d7d8147b85add4baec7ffdb6a3364ef5a3740b708bb15c5",
+      "provider": "tst",
+      "sourcePage": "https://www.tst.jus.br/web/guest/livro-de-sumulas-ojs-e-pns",
+      "role": "derived",
+      "storage": {
+        "format": "identity",
+        "parts": [
+          {
+            "name": "livrointernet12rtf.txt",
+            "bytes": 1160126,
+            "sha256": "0e447a6c9c2c7ab51d7d8147b85add4baec7ffdb6a3364ef5a3740b708bb15c5"
+          }
+        ]
+      },
+      "derivedFrom": "livrointernet12rtf.rtf",
+      "conversion": "Windows System.Windows.Forms.RichTextBox.LoadFile, UTF-8 text"
+    }
+  ]
+}

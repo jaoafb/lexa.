@@ -1,6 +1,14 @@
 import {escape} from './presentation.js';
 import {previousRecords,previousRecordLookup,historicalParts,sourceLink,readingArticle} from './legislative-history-model.js';
-import {legislativeHistoryData} from './legislative-history-data.js';
+
+let cachedHistoryData=null;
+export async function loadLegislativeHistoryData(){
+ if(!cachedHistoryData){
+  const mod=await import('./legislative-history-data.js');
+  cachedHistoryData=mod.legislativeHistoryData;
+ }
+ return cachedHistoryData;
+}
 
 export function historyContent(data,codeId,articleId,currentArticle){
  const records=previousRecords(data,codeId,articleId);
@@ -19,7 +27,7 @@ export function historyContent(data,codeId,articleId,currentArticle){
   }).join('')+'</details>');
 }
 
-export function setupLegislativeHistory({reading,code,beforeOpen,afterRender,data=legislativeHistoryData}){
+export function setupLegislativeHistory({reading,code,beforeOpen,afterRender,data=cachedHistoryData||{demo:false,records:[]}}){
  const recordsFor=previousRecordLookup(data,code.id);
  const dialog=document.createElement('dialog');
  dialog.className='legislative-panel';dialog.id='legislative-history-panel';

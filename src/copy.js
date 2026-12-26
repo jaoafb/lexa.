@@ -1,10 +1,10 @@
 import {articleLabel} from './data.js';
-import {articleEditionSource} from './presentation.js';
+import {articleStatusLabel,articleEditionSource} from './presentation.js';
 
 export function articleCopyText(code,article,permalink){
  const hasDeleted=article.paragraphs.some(p=>p.runs.some(run=>run.deleted));
  const paragraphs=article.paragraphs.map(p=>p.runs.map(run=>run.deleted?`[Trecho riscado na fonte: ${run.text}]`:run.text).join(''));
- const status={cancelled:'Cancelada',pending:'Pendente de publicação',suspended:'Suspensa'}[article.status];
+ const status=articleStatusLabel(article);
  const source=articleEditionSource(code.source,article);
  const lines=[`${code.name} — ${articleLabel(article)}`,code.law,''];
  if(status)lines.push(`Situação indicada na edição: ${status}.`,'');
@@ -13,7 +13,8 @@ export function articleCopyText(code,article,permalink){
   lines.push(text,source.url,'');
  }
  if(article.title)lines.push(article.title,'');
- lines.push(paragraphs.join('\n\n'),'');
+ if(paragraphs.length)lines.push(paragraphs.join('\n\n'),'');
+ else lines.push('Nota editorial: o livro oficial não apresenta enunciado separado para esta entrada.','');
  if(hasDeleted)lines.push('Os trechos identificados como riscados estão preservados conforme a fonte consultada.','');
  lines.push(`Edição consultada no Lexa: ${source.edition}`);
  if(source.reviewNote)lines.push(source.reviewNote);

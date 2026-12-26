@@ -7,6 +7,7 @@ const CACHE=PREFIX+VERSION;
 const asset=path=>new URL(path,self.registration.scope).href;
 const SHELL=asset('index.html'),MARKER=asset('__lexa_offline_state__');
 const specs=new Map(INTEGRITY.map(spec=>[asset(spec.file),spec]));
+const specsByPath=new Map(INTEGRITY.map(spec=>[new URL(asset(spec.file)).pathname,spec]));
 const pending=new Map();let preparing=null;
 async function verified(response,spec){
  if(!response?.ok||response.type==='opaque')throw new Error('Arquivo indisponível');
@@ -124,14 +125,14 @@ self.addEventListener('fetch',event=>{
  const url=new URL(event.request.url),base=new URL(self.registration.scope);
  if(url.origin!==base.origin)return;
  const navigation=event.request.mode==='navigate'&&(url.pathname===base.pathname||url.pathname===base.pathname+'index.html');
- const key=navigation?SHELL:[...specs.keys()].find(file=>new URL(file).pathname===url.pathname);
- const legacy=!key&&(url.pathname.startsWith(base.pathname+'data/')||url.pathname.startsWith(base.pathname+'app/'));
- if(!key&&!legacy)return;
+ const spec=navigation?specs.get(SHELL):specsByPath.get(url.pathname);
+ const legacy=!spec&&(url.pathname.startsWith(base.pathname+'data/')||url.pathname.startsWith(base.pathname+'app/'));
+ if(!spec&&!legacy)return;
  const task=(async()=>{
-  if(!key)return await oldImmutable(url.href)||fetch(event.request);
-  const response=await ensureFile(specs.get(key),await previousCaches());
+  if(!spec)return await oldImmutable(url.href)||fetch(event.request);
+  const response=await ensureFile(spec,await previousCaches());
   return response;
  })();
  event.respondWith(task);
- if(key&&specs.get(key).file.startsWith('data/'))event.waitUntil(task.then(()=>announce({type:'OFFLINE_CHANGED'})).catch(()=>{}));
+ if(spec&&spec.file.startsWith('data/'))event.waitUntil(task.then(()=>announce({type:'OFFLINE_CHANGED'})).catch(()=>{}));
 });

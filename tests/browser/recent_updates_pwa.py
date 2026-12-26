@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory() as directory:
    browser=p.chromium.launch(executable_path=chromium_executable(),args=['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server']);context=browser.new_context();page=context.new_page();page.set_default_timeout(30000);errors=[]
    page.on('pageerror',lambda error:errors.append(str(error)))
    base=f'http://127.0.0.1:{server.server_port}/'
-   page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(118)
+   page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(125)
    expect(page.locator('.legislative-indicator')).to_have_count(0)
    expect(page.locator('.legislative-indicator')).to_have_count(0)
    expect(page.locator('.hero-note')).not_to_contain_text('Alterações registradas')

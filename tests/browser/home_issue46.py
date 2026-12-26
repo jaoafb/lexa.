@@ -58,7 +58,7 @@ try:
                 page.locator('[data-theme="light"]').click();expect(page.locator('[data-theme="light"]')).to_have_attribute('aria-pressed','true')
                 page.locator('[data-theme="dark"]').click();expect(page.locator('[data-theme="dark"]')).to_have_attribute('aria-pressed','true')
                 page.reload();expect(page.locator('[data-theme="dark"]')).to_have_attribute('aria-pressed','true')
-                page.locator('.settings-back').click();expect(page.locator('.code-card')).to_have_count(118)
+                page.locator('.settings-back').click();expect(page.locator('.code-card')).to_have_count(125)
                 expect(page.locator('#app')).to_be_focused()
                 page.locator('.code-card[href="#/penal"]').click();expect(page.locator('#articles')).to_be_visible()
                 page.goto(base+'#/penal/215');expect(page.locator('#art-215')).to_be_visible()
@@ -71,7 +71,7 @@ try:
         # Deleted/blocked browser storage must not prevent catalogue or settings use.
         context=browser.new_context(service_workers='block')
         context.add_init_script("Storage.prototype.getItem=()=>{throw Error('blocked')};Storage.prototype.setItem=()=>{throw Error('blocked')}")
-        page=context.new_page();page.goto(base);expect(page.locator('.code-card')).to_have_count(118)
+        page=context.new_page();page.goto(base);expect(page.locator('.code-card')).to_have_count(125)
         page.goto(base+'#/sobre-e-ajustes');page.locator('[data-theme="dark"]').click()
         expect(page.locator('[data-theme="dark"]')).to_have_attribute('aria-pressed','true')
         context.close();browser.close()

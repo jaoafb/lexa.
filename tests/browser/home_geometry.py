@@ -24,7 +24,7 @@ try:
             for dark in (False, True):
                 context = browser.new_context(viewport={'width':width,'height':1000}, service_workers='block', reduced_motion='reduce')
                 page = context.new_page();page.goto(base)
-                expect(page.locator('.code-card')).to_have_count(118)
+                expect(page.locator('.code-card')).to_have_count(125)
                 if dark: page.locator('#theme').click()
                 page.evaluate('document.fonts.ready')
                 expect(page.locator('.hero-geometry,.hero-ornament')).to_have_count(0)

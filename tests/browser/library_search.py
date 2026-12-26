@@ -40,7 +40,7 @@ try:
    search.press('Enter')
    page.wait_for_url('**/#/'+route)
    expect(page.locator('#art-'+article)).to_be_visible()
-  page.locator('.reader-top .back').click();search.fill('educacao');expect(page.locator('.text-result-group')).to_have_count(49)
+  page.locator('.reader-top .back').click();search.fill('educacao');expect(page.locator('.text-result-group')).to_have_count(51)
   assert 'Educação' in page.locator('#text-results').inner_text() or 'educação' in page.locator('#text-results').inner_text()
   search.fill('dignidade');expect(page.locator('.text-result-group')).to_have_count(34)
   sv=page.locator('#search-group-sv').locator('..').locator('..')

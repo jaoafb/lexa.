@@ -14,6 +14,7 @@ O Lexa é um site estático: o navegador recebe a interface e a base de leitura,
 | `src/user-notes.js` | Modelo puro de múltiplas anotações, marcações (negrito/marca-texto) e backup/mesclagem JSON | Módulo sem DOM, validado por testes unitários e de navegador |
 | `src/text-marks.js` | Seleção de texto, ancoragem por parágrafo e destaque visual de marcações e trechos anotados | Camada visual sobre o DOM sem alterar o texto legal ou a cópia oficial |
 | `src/note-references.js` | Detecção natural de remissões em anotações e balão flutuante de prévia sob demanda | Usa `parseReference` e índices compactos do acervo sem alterar o texto salvo |
+| `src/split-reader.js` | Painel de leitura comparada ("Abrir ao lado" / botão Comparar) com salto rápido entre normas | Carrega índices sob demanda sem alterar a leitura principal |
 | `src/updates-page.js` | Apresentação do Histórico de versões | Reutiliza o comparador e os dados existentes |
 | `src/reader-preferences.js` | Tipografia e preservação da âncora nos ajustes | Recebe os elementos e o estado do painel do leitor |
 | `src/reader.js` e `src/reader-model.js` | Leitor, seleção e modelos reutilizados | Preservar paginação, IDs e hierarquia |
@@ -29,7 +30,7 @@ O Lexa é um site estático: o navegador recebe a interface e a base de leitura,
 | `public/` | Ícones e manifesto da PWA | Atualizar os recursos de instalação aqui |
 | `src/pwa.js` e `src/sw.js` | Instalação, leitura offline e atualização da PWA | Editar o worker de origem; sua versão é gerada no build |
 | `data/archive/` | Dados derivados dos PDFs de referência | Preservar para comparação e testes; não são cópias redundantes da edição oficial |
-| `data/official/` | Dados derivados oficiais usados pelo leitor | Gerados pelos conversores e incorporados após revisão |
+| `data/official/` | Dados derivados oficiais usados pelo leitor (legislações + `tribunal-sumulas.js` com STJ, STF e TST) | Gerados pelos conversores e incorporados após revisão |
 | `data/history/` | Versões e diferenças registradas | Geradas junto com as propostas de atualização |
 | `sources/` | PDFs e manifestos de procedência | Preservar os originais e seus hashes |
 | `monitor/official/` | Capturas estruturadas primárias do monitor | Texto, blocos e hashes usados na conversão; não equivalem aos HTMLs locais |

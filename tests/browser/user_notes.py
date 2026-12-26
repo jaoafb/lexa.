@@ -66,14 +66,16 @@ def main():
             balloons.nth(0).click()
             assert page.locator('#art-5 .article-note-box').count() == 0
 
-            # Add second note on the SAME article with custom title
+            # Add second note on the SAME article with custom title + tags
             page.locator('#art-5 .article-note-add-chip').click()
             page.locator('[data-note-title="5"]').fill('Jurisprudência STF')
+            page.locator('[data-note-tags="5"]').fill('#OAB, Constitucional')
             page.locator('[data-note-input="5"]').fill('Segunda anotação sobre direitos fundamentais.')
             page.locator('[data-note-save="5"]').click()
 
             assert balloons.count() == 2
             assert balloons.nth(1).locator('.balloon-title').inner_text() == 'Jurisprudência STF'
+            assert '#OAB' in page.locator('#art-5 .article-note-box').inner_text()
             second_date = balloons.nth(1).locator('.balloon-date').inner_text()
             assert second_date.startswith('- ') and '/' in second_date and ':' in second_date, second_date
             assert page.locator('#art-5 .article-note-count').inner_text() == '2'
@@ -115,6 +117,22 @@ def main():
             assert page.locator('.favorite-entry').count() == 1
             page.locator('#favorites-search').fill('')
             page.locator('[data-fav-filter="all"]').click()
+
+            # Tag filter bar & inline tag editor on favorited Art. 1
+            page.wait_for_selector('#favorites-tag-filters:not([hidden])')
+            page.locator('#favorites-tag-filters [data-tag-filter="oab"]').click()
+            assert page.locator('.favorite-entry').count() == 1
+            page.locator('#favorites-tag-filters [data-tag-filter=""]').click()
+            assert page.locator('.favorite-entry').count() == 2
+
+            page.locator('[data-edit-tags="cf/1"]').click()
+            page.locator('[data-tags-input="cf/1"]').fill('OAB, Revisão')
+            page.locator('[data-save-tags="cf/1"]').click()
+            page.locator('#favorites-tag-filters [data-tag-filter="oab"]').click()
+            assert page.locator('.favorite-entry').count() == 2
+            page.locator('#favorites-tag-filters [data-tag-filter="revisao"]').click()
+            assert page.locator('.favorite-entry').count() == 1
+            page.locator('#favorites-tag-filters [data-tag-filter=""]').click()
 
             # 4. Export backup JSON and verify schema v2
             with page.expect_download() as dl_info:
@@ -238,12 +256,28 @@ def main():
             assert cc15_link.count() == 1
             assert page.locator('#art-2 .article-note-text a.note-ref-link[href="#/sv/13"]').count() == 1
 
-            # Hover over CC Art. 15 -> preview popover opens with Art. 15 text
+            # Hover over CC Art. 15 -> preview popover opens with Art. 15 text + "Abrir ao lado"
             cc15_link.hover()
             page.wait_for_selector('#ref-preview-popover:not([hidden]) .ref-preview-body')
             preview_text = page.locator('#ref-preview-popover').inner_text()
             assert 'Art. 15' in preview_text and 'Código Civil' in preview_text, preview_text
             assert 'tratamento médico' in preview_text.lower() or 'intervenção cirúrgica' in preview_text.lower(), preview_text
+
+            # Click "Abrir ao lado" -> opens split reader pinned on the right with CC Art. 15
+            page.locator('#ref-preview-popover [data-ref-split-code="civil"]').click()
+            page.wait_for_selector('#split-reader-pane:not([hidden]) [data-split-art="15"].is-target')
+            assert 'Código Civil' in page.locator('#split-law-title').inner_text()
+            assert page.evaluate("document.body.classList.contains('split-reading-active')")
+
+            # Jump inside split reader to SV 13
+            page.locator('#split-jump-input').fill('SV 13')
+            page.locator('#split-jump-form button[type="submit"]').click()
+            page.wait_for_selector('#split-reader-pane [data-split-art="13"].is-target')
+            assert 'Súmulas Vinculantes' in page.locator('#split-law-title').inner_text()
+
+            # Close split reader
+            page.locator('#split-close').click()
+            assert page.locator('#split-reader-pane').is_hidden()
 
             # Click the mention -> navigates directly to #/civil/15
             cc15_link.click()

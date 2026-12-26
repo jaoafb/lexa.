@@ -4,6 +4,7 @@ import {
  findNoteReferences,
  renderNoteTextWithRefs,
 } from '../../src/note-references.js';
+import { formatLegalOrdinals } from '../../src/presentation.js';
 import {
  parseNotes,
  addNote,
@@ -14,6 +15,10 @@ import {
  parseMarks,
  toggleMark,
  clearMarksInRange,
+ parseTagsList,
+ setEntryTags,
+ allEntryTags,
+ collectAllTags,
  buildBackup,
  parseBackup,
  mergeBackup,
@@ -165,4 +170,31 @@ test('findNoteReferences e renderNoteTextWithRefs detectam menções naturais e 
  assert.match(html, /&lt;script&gt;/);
  // Texto comum sem referência não vira link
  assert.deepEqual(findNoteReferences('Revisar prova dia 15/12 às 10h.'), []);
+});
+
+test('tags personalizadas em anotações, favoritos e backup funcionam sem duplicação', () => {
+ assert.deepEqual(parseTagsList('#OAB, oab, Prova Civil; #prazos'), ['OAB', 'Prova Civil', 'prazos']);
+ const now = '2026-12-23T12:00:00.000Z';
+ const notes = addNote({}, 'cf/5', { title: 'Direitos', text: 'Resumo', tags: ['#OAB', 'Constitucional'] }, now, 't1');
+ assert.deepEqual(notes['cf/5'][0].tags, ['OAB', 'Constitucional']);
+
+ const entryTags = setEntryTags({}, 'cf/1', ['OAB', 'Princípios']);
+ assert.deepEqual(allEntryTags(entryTags, notes, 'cf/5'), ['OAB', 'Constitucional']);
+ const summary = collectAllTags(entryTags, notes, ['cf/1']);
+ assert.equal(summary[0].tag, 'OAB');
+ assert.equal(summary[0].count, 2);
+
+ const backup = buildBackup({ saved: ['cf/1'], notes, marks: {}, entryTags }, now);
+ const parsed = parseBackup(JSON.stringify(backup));
+ assert.deepEqual(parsed.entryTags['cf/1'], ['OAB', 'Princípios']);
+ const merged = mergeBackup({ saved: [], notes: {}, marks: {}, entryTags: { 'cf/1': ['Revisão'] } }, parsed);
+ assert.deepEqual(merged.entryTags['cf/1'], ['Revisão', 'OAB', 'Princípios']);
+});
+
+test('formatLegalOrdinals corrige ordinais 1º–9º sem alterar artigos cardinais ou texto comum', () => {
+ assert.equal(formatLegalOrdinals('Art. 1 o Toda pessoa é capaz.'), 'Art. 1º Toda pessoa é capaz.');
+ assert.equal(formatLegalOrdinals('Art. 1o O processo penal reger-se-á'), 'Art. 1º O processo penal reger-se-á');
+ assert.equal(formatLegalOrdinals('Art. 3o-A. O processo penal terá estrutura acusatória.'), 'Art. 3º-A. O processo penal terá estrutura acusatória.');
+ assert.equal(formatLegalOrdinals('§ 3 o Nos casos previstos no art. 2 o , aplica-se:'), '§ 3º Nos casos previstos no art. 2º , aplica-se:');
+ assert.equal(formatLegalOrdinals('Art. 10. A validade.'), 'Art. 10. A validade.');
 });

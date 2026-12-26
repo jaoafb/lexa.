@@ -15,7 +15,7 @@ try:
   for width,height in [(1366,768),(375,812),(320,700)]:
    context=browser.new_context(viewport={'width':width,'height':height},service_workers='block');page=context.new_page();requested=[]
    page.on('pageerror',lambda error:errors.append(str(error)));page.on('request',lambda request:requested.append(request.url))
-   page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(118)
+   page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(125)
    assert not [url for url in requested if '/data/' in url]
    expect(page.locator('.legislative-indicator')).to_have_count(1 if recent else 0)
    for query,code,article in [('Art. 5 CF','cf','5'),('Art. 186 CC','civil','186'),('SV 13','sv','13')]:
@@ -37,7 +37,7 @@ try:
    page.locator('#library-search').fill('dignidade');expect(page.locator('.text-result-group')).to_have_count(34)
    expect(page.locator('#library-results')).to_contain_text('99 entradas')
    assert page.locator('#quick-reference').is_hidden()
-   page.locator('#library-search').fill('');expect(page.locator('#cards .code-card')).to_have_count(118)
+   page.locator('#library-search').fill('');expect(page.locator('#cards .code-card')).to_have_count(125)
    page.locator('#library-search').fill('Art. 186 CC');expect(page.locator('#quick-reference a')).to_have_count(1)
    page.screenshot(path=artifact_path(f'lexa-ux2-reference-{width}.png'))
    if recent:
