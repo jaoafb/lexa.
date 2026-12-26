@@ -51,7 +51,7 @@ Em **Settings → Actions → General**, permita os actions utilizados e a cria�
 
 ### Conferência diária com a Câmara
 
-A conferência diária consulta na Câmara uma fonte oficial para cada uma das legislações mapeadas para a Câmara (14 atualmente). Cada resultado é comparado diretamente à edição publicada. Uma falha não apaga as demais evidências, mas a execução só fica verde quando conclui **todas as comparações configuradas**. O GitHub Actions programa a consulta para 06:40 em Brasília, tem somente permissão de leitura e guarda por 30 dias o relatório, as tentativas e os HTMLs efetivamente recebidos, identificados por SHA-256.
+A conferência diária consulta na Câmara uma fonte oficial para cada uma das legislações mapeadas para a Câmara (17 atualmente). Cada resultado é comparado diretamente à edição publicada. Uma falha não apaga as demais evidências, mas a execução só fica verde quando conclui **todas as comparações configuradas**. O GitHub Actions programa a consulta para 06:40 em Brasília, tem somente permissão de leitura e guarda por 30 dias o relatório, as tentativas e os HTMLs efetivamente recebidos, identificados por SHA-256.
 
 O resultado diário é documental: não altera `data/`, `sources/`, `monitor/official/`, histórico ou estados de revisão; não cria PR e não publica. Uma diferença pode já existir entre as fontes e não significa necessariamente mudança ocorrida naquele dia. Execuções parciais falham visivelmente, mas preservam toda evidência já obtida no artefato.
 
