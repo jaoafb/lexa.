@@ -1,4 +1,4 @@
-name: Conferir diariamente as 13 legislações
+name: Conferir diariamente a legislação
 
 on:
   pull_request:

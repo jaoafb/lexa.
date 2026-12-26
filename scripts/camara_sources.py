@@ -30,7 +30,7 @@ CAMARA_IDS = ('cf', *CAMARA_PATHS)
 CONSTITUTION_FILES = urlsplit(CONSTITUTION_INDEX).path + '/arquivos/'
 CONSTITUTION_NAMES = {
     'cf': re.compile(r'ConstituicaoTextoAtualizado[_ -]EC[_ -]+[0-9]+\.html?', re.I),
-    'adct': re.compile(r'constituicao-adct-de-1988[_ -]ec[_ -]+[0-9]+\.html?', re.I),
+    'adct': re.compile(r'(?:constituicao-adct-de-1988|constituicao\.adct de 1988)[_ -]+ec[_ -]+[0-9]+\.html?', re.I),
 }
 LAW_15371_URL = (
     f'https://{CAMARA_HOST}/legin/fed/lei/2026/'

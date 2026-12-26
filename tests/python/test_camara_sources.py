@@ -24,6 +24,25 @@ class CamaraSourcesTests(unittest.TestCase):
             f'https://{CAMARA_HOST}{CONSTITUTION_FILES}constituicao-adct-de-1988_ec-140.html',
         ])
 
+    def test_constitution_index_accepts_current_adct_filename(self):
+        cf = CONSTITUTION_FILES + 'ConstituicaoTextoAtualizado_EC%20143.html'
+        adct = CONSTITUTION_FILES + 'Constituicao.ADCT%20de%201988_%20EC%20143.html'
+        page = html(f'''
+            <a href="{cf}">formato html</a>
+            <a href="{adct}">formato html</a>
+        ''')
+
+        self.assertEqual(constitution_links(page, None), [
+            f'https://{CAMARA_HOST}{cf}', f'https://{CAMARA_HOST}{adct}',
+        ])
+        for wrong in (adct.replace('143', '142'), adct.replace('.html', '.pdf')):
+            extra = html(f'<a href="{cf}">formato html</a><a href="{adct}">formato html</a><a href="{wrong}">formato html</a>')
+            if wrong.endswith('.pdf'):
+                self.assertEqual(constitution_links(extra, None), [f'https://{CAMARA_HOST}{cf}', f'https://{CAMARA_HOST}{adct}'])
+            else:
+                with self.assertRaises(ValueError):
+                    constitution_links(extra, None)
+
     def test_constitution_index_rejects_incomplete_ambiguous_or_untrusted_links(self):
         cf = f'<a href="{CONSTITUTION_FILES}ConstituicaoTextoAtualizado_EC%20142.html">formato html</a>'
         adct = f'<a href="{CONSTITUTION_FILES}constituicao-adct-de-1988_ec-140.html">formato html</a>'
