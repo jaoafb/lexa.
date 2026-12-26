@@ -1,6 +1,6 @@
 import {collections,articleById,articleLabel,parseReference,normalize} from './data.js';
 import {searchArticle} from './search-index.js';
-import {escape,codeHref,formatLegalOrdinals} from './presentation.js';
+import {articleStatusLabel,escape,codeHref,formatLegalOrdinals} from './presentation.js';
 
 const WINDOW_SIZE = 25;
 
@@ -13,8 +13,8 @@ function poolFor(code) {
 
 function renderArticleCard(code, article, isTarget) {
  const label = articleLabel(article);
- const statusMap = { cancelled: 'Cancelada', pending: 'Pendente de publicação', suspended: 'Suspensa' };
- const statusHtml = statusMap[article.status] ? `<small class="split-status">${statusMap[article.status]}</small>` : '';
+ const statusLabel = articleStatusLabel(article);
+ const statusHtml = statusLabel ? `<small class="split-status">${escape(statusLabel)}</small>` : '';
  const titleHtml = article.title ? `<h4 class="split-article-title">${escape(article.title)}</h4>` : '';
  const paragraphs = Array.isArray(article.paragraphs) && article.paragraphs.length
   ? article.paragraphs.map(p => `<p>${(p.runs || []).map(r => r.deleted ? `<del>${escape(formatLegalOrdinals(r.text))}</del>` : escape(formatLegalOrdinals(r.text))).join('')}</p>`).join('')

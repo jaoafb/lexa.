@@ -18,7 +18,7 @@ export function createSearchIndex(code){
  const sections=new Map(code.sections.map((section,index)=>[section.id,index]));
  return {id:code.id,sections:code.sections.map(section=>section.title),articles:code.articles.map(article=>({
   id:article.id,number:article.number,scope:article.scope,kind:article.kind,
-  rangeEnd:article.rangeEnd,status:article.status,section:sections.get(article.sectionId),
+  rangeEnd:article.rangeEnd,status:article.status,statusLabel:article.statusLabel,section:sections.get(article.sectionId),
   fields:[...article.paragraphs.map(p=>compactField('text',p.runs)),
    ...(article.title?[compactField('title',[{text:article.title}])]:[]),
    ...(article.notes||[]).map(p=>compactField('notes',p.runs))]

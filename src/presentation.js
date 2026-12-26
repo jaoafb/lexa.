@@ -16,7 +16,11 @@ export function feedbackHref(code,article) {
  return form.href;
 }
 
-export const collectionDate = source => new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short'}).format(new Date(source.capturedAt));
+export const collectionDate = source => new Intl.DateTimeFormat('pt-BR',{timeZone:/^\d{4}-\d{2}-\d{2}$/.test(source.capturedAt)?'UTC':'America/Sao_Paulo',dateStyle:'short'}).format(new Date(source.capturedAt));
+export function articleStatusLabel(article){
+ if(article.status==='cancelled'&&['Cancelada','Revogada','Superada'].includes(article.statusLabel))return article.statusLabel;
+ return {cancelled:'Cancelada',pending:'Pendente de publicação',suspended:'Suspensa'}[article.status];
+}
 
 export function editionSource(source,scope){
  return source.documents?.[scope]?{...source,...source.documents[scope]}:source;

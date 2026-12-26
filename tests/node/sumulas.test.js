@@ -5,6 +5,9 @@ import {createHash} from 'node:crypto';
 import {collections,codes,normalize,articleLabel,searchArticles,articleById} from '../../src/data.js';
 import {sumulas} from '../../data/archive/sumulas.js';
 import {tribunalSumulas} from '../../data/official/tribunal-sumulas.js';
+import {collectionDate,articleStatusLabel} from '../../src/presentation.js';
+import {createSearchIndex,searchArticle} from '../../src/search-index.js';
+import {articleCopyText} from '../../src/copy.js';
 const sv={...sumulas[0],articles:sumulas[0].articles.map(a=>({...a,text:a.paragraphs.map(p=>p.runs.map(r=>r.text).join('')).join('\n'),searchText:normalize([...a.paragraphs,...a.notes].map(p=>p.runs.map(r=>r.text).join('')).join('\n'))}))};
 
 test('PDF novo preservado, 63 identidades próprias, sem misturar com as legislações',()=>{
@@ -96,5 +99,19 @@ test('fontes recapturadas: status próprios, lacunas e proveniência documental'
    assert.equal(article.status,'cancelled');
    assert.ok(article.notes.some(n=>n.runs.some(r=>r.text.includes('não apresenta enunciado separado'))));
   }
+ }
+});
+
+
+test('data local, status documental e cópia são consistentes em todas as representações',()=>{
+ const stj=tribunalSumulas.find(c=>c.id==='stj');
+ const stf=tribunalSumulas.find(c=>c.id==='stf');
+ assert.equal(collectionDate(stj.source),'26/12/2026');
+ for(const [code,num,label] of [[stj,'357','Revogada'],[stf,'3','Superada']]){
+  const article=code.articles.find(a=>a.number===num);
+  assert.equal(articleStatusLabel(article),label);
+  const index=createSearchIndex(code);
+  assert.equal(articleStatusLabel(searchArticle(index.articles.find(a=>a.number===num),index)),label);
+  assert.match(articleCopyText(code,article,'https://example.invalid'),new RegExp('Situação indicada na edição: '+label));
  }
 });

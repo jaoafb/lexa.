@@ -1,5 +1,5 @@
 import {collections,articleById,articleLabel,parseReference} from './data.js';
-import {escape,codeHref,formatLegalOrdinals} from './presentation.js';
+import {articleStatusLabel,escape,codeHref,formatLegalOrdinals} from './presentation.js';
 
 function escapeRegex(value) {
  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -181,8 +181,8 @@ export function setupReferencePreview({ root, loadIndexes, onOpenSide = null }) 
 
   const label = articleLabel(article);
   const paragraphs = previewParagraphs(article);
-  const statusMap = { cancelled: 'Cancelada', pending: 'Pendente de publicação', suspended: 'Suspensa' };
-  const statusTag = statusMap[article.status] ? `<small class="ref-preview-status">${statusMap[article.status]}</small>` : '';
+  const statusLabel = articleStatusLabel(article);
+  const statusTag = statusLabel ? `<small class="ref-preview-status">${escape(statusLabel)}</small>` : '';
  const bodyHtml = paragraphs.length
   ? paragraphs.slice(0, 6).map(p => `<p>${escape(formatLegalOrdinals(p))}</p>`).join('') + (paragraphs.length > 6 ? `<p class="ref-preview-more">+ ${paragraphs.length - 6} parágrafo(s)/inciso(s)…</p>` : '')
   : '<p class="ref-preview-empty">Sem texto disponível para prévia.</p>';
