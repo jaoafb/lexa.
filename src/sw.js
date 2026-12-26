@@ -23,16 +23,14 @@ async function ensureFile(spec,previous=[]){
  const url=asset(spec.file);
  if(!pending.has(url))pending.set(url,(async()=>{
   const cache=await caches.open(CACHE);
-  const current=await cache.match(url);
-  if(current?.ok&&current.type!=='opaque')return current;
-  for(const key of previous){
+  for(const key of [CACHE,...previous]){
    const stored=await (await caches.open(key)).match(url);
-   if(!stored||!stored.ok||stored.type==='opaque')continue;
+   if(!stored)continue;
    try{
-    const response=immutable(spec.file)?stored:await verified(stored,spec);
-    await cache.put(url,response.clone());
+    const response=await verified(stored,spec);
+    if(key!==CACHE)await cache.put(url,response.clone());
     return response;
-   }catch{}
+   }catch{if(key===CACHE)await cache.delete(url);}
   }
   let response=await fetch(new Request(url,{cache:immutable(spec.file)?'default':'reload'}));
   try{response=await verified(response,spec);}catch(error){
