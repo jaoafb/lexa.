@@ -49,17 +49,31 @@ export function loadSearchIndex(code){
  }).finally(()=>{pendingSearch.delete(code.id);}));
  return pendingSearch.get(code.id);
 }
-export async function loadSearchIndexes(selected=collections,onProgress){
+export async function loadSearchIndexes(selected=collections,options){
+ const {onProgress,isActive,allowPartial=false}=typeof options==='function'?{onProgress:options}:(options||{});
  const total=selected.length;
- let done=selected.filter(code=>code.searchIndex).length;
- if(done<total)onProgress?.(done,total);
+ const loaded=selected.filter(code=>code.searchIndex);
+ const failed=[];
+ let firstError=null,done=loaded.length;
+ if(done<total&&(!isActive||isActive()))onProgress?.(done,total);
  let next=0;
  await Promise.all(Array.from({length:Math.min(3,selected.length)},async()=>{
   while(next<selected.length){
+   if(isActive&&!isActive())return;
    const code=selected[next++];
-   const had=Boolean(code.searchIndex);
-   await loadSearchIndex(code);
-   if(!had){done++;onProgress?.(done,total);}
+   if(code.searchIndex)continue;
+   try{
+    await loadSearchIndex(code);
+    loaded.push(code);
+    done++;
+    if(!isActive||isActive())onProgress?.(done,total);
+   }catch(error){
+    if(!allowPartial)throw error;
+    failed.push(code);
+    if(!firstError)firstError=error;
+   }
   }
  }));
+ const aborted=Boolean(isActive&&!isActive());
+ if(allowPartial)return {loaded,failed,error:firstError,aborted};
 }

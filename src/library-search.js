@@ -17,10 +17,10 @@ function deletedRangesFor(field){
  }
  return normalizedRanges.get(field);
 }
-export function searchLibraryTextWithMode(query,area='Todas as áreas'){
+export function searchLibraryTextWithMode(query,area='Todas as áreas',pool=collections){
  const q=normalize(query.trim());
  if(q.length<2||searchLibraryReferences(q)!==null)return {groups:[],allWords:false,terms:[]};
- const scoped=collections.filter(code=>area==='Todas as áreas'||code.area.includes(area));
+ const scoped=pool.filter(code=>area==='Todas as áreas'||code.area.includes(area));
  const exact=scoped.map(code=>{
   const matches=[];
   const index=searchIndex(code),normalized=normalizedIndex(index);
@@ -50,7 +50,8 @@ export function searchLibraryText(query,area='Todas as áreas'){
 }
 
 const matchRank=match=>{
- if(match.deleted)return 2;
+ if(match.deleted||match.hasDeletedOnlyTerm)return 2;
+ if(match.kind==='notes'||match.hasNotesOnlyTerm)return 2;
  if(match.kind==='title')return 0;
  if(match.kind==='text')return 1;
  return 2;
@@ -63,35 +64,60 @@ export function sortLibraryGroups(groups){
   .map(item=>item.group);
 }
 
+const originRank={title:0,text:1,notes:2,deleted:3};
+
 // Fallback when an exact phrase has no hit: requires every normalized term to appear
-// somewhere in the entry, then selects the highest-priority non-struck field match.
+// somewhere in the entry, records each term's strongest source origin, and selects
+// the best excerpt without presenting struck-only or notes-only terms as body hits.
 export function selectLibraryAllWordsMatch(fields,terms,texts=fields.map(field=>normalize(field[1])),normalizedTerms=false){
  const list=(normalizedTerms?terms:terms.map(t=>normalize(t.trim()))).filter(Boolean);
  if(!list.length)return null;
  if(!list.every(term=>texts.some(text=>text.includes(term))))return null;
- const ordered=fields.map((field,n)=>({field,text:texts[n],order:n,prio:field[0]==='title'?0:field[0]==='text'?1:2})).sort((a,b)=>a.prio-b.prio||a.order-b.order);
- let best=null,bestRank=Infinity;
- for(const {field,text} of ordered){
-  const hasRanges=Boolean(field[2]?.length);
-  const ranges=hasRanges?deletedRangesFor(field):null;
+ const findTermPosition=(field,text,term)=>{
+  const hit=text.indexOf(term);
+  if(hit<0)return null;
+  if(!field[2]?.length)return {index:hit,deleted:false};
+  const ranges=deletedRangesFor(field);
+  for(let pos=hit;pos>=0;pos=text.indexOf(term,pos+1)){
+   if(!ranges.some(([start,end])=>pos<end&&pos+term.length>start))return {index:pos,deleted:false};
+  }
+  return {index:hit,deleted:true};
+ };
+ const termOrigins=list.map(term=>{
+  let bestOrigin='deleted';
+  for(let n=0;n<fields.length;n++){
+   const found=findTermPosition(fields[n],texts[n],term);
+   if(!found)continue;
+   const origin=found.deleted?'deleted':fields[n][0]==='title'?'title':fields[n][0]==='text'?'text':'notes';
+   if(originRank[origin]<originRank[bestOrigin])bestOrigin=origin;
+   if(bestOrigin==='title')break;
+  }
+  return {term,origin:bestOrigin};
+ });
+ const hasDeletedOnlyTerm=termOrigins.some(item=>item.origin==='deleted');
+ const hasNotesOnlyTerm=termOrigins.some(item=>item.origin==='notes');
+ let best=null,bestScore=null;
+ for(let n=0;n<fields.length;n++){
+  const field=fields[n],text=texts[n];
+  let hitCount=0,nonDeletedCount=0,firstNonDeleted=null,firstAny=null;
   for(const term of list){
-   let hit=text.indexOf(term);
-   if(hit<0)continue;
-   if(!hasRanges){
-    const candidate={kind:field[0],runs:fieldRuns(field),text:field[1],index:hit,query:term,deleted:false,terms:list};
-    const rank=matchRank(candidate);
-    if(rank<bestRank){best=candidate;bestRank=rank;}
-    if(bestRank===0)return best;
-    continue;
+   const found=findTermPosition(field,text,term);
+   if(!found)continue;
+   hitCount++;
+   if(!firstAny)firstAny={term,...found};
+   if(!found.deleted){
+    nonDeletedCount++;
+    if(!firstNonDeleted)firstNonDeleted={term,...found};
    }
-   let nonDeleted=-1;
-   for(let pos=hit;pos>=0;pos=text.indexOf(term,pos+1)){
-    if(!ranges.some(([start,end])=>pos<end&&pos+term.length>start)){nonDeleted=pos;break;}
-   }
-   const candidate={kind:field[0],runs:fieldRuns(field),text:field[1],index:nonDeleted>=0?nonDeleted:hit,query:term,deleted:nonDeleted<0,terms:list};
-   const rank=matchRank(candidate);
-   if(rank<bestRank){best=candidate;bestRank=rank;}
-   if(bestRank===0)return best;
+  }
+  if(!hitCount)continue;
+  const chosen=firstNonDeleted||firstAny;
+  const fieldOrigin=chosen.deleted?'deleted':field[0]==='title'?'title':field[0]==='text'?'text':'notes';
+  const score=[originRank[fieldOrigin],-nonDeletedCount,-hitCount,n];
+  const better=!bestScore||score.some((value,i)=>value!==bestScore[i]&&score.slice(0,i).every((v,j)=>v===bestScore[j])&&value<bestScore[i]);
+  if(better){
+   bestScore=score;
+   best={kind:field[0],runs:fieldRuns(field),text:field[1],index:chosen.index,query:chosen.term,deleted:chosen.deleted,terms:list,termOrigins,hasDeletedOnlyTerm,hasNotesOnlyTerm};
   }
  }
  return best;

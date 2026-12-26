@@ -33,7 +33,9 @@ export function setupReaderSearch({reading,field,input,trigger,mobile,code,getSe
   }
   if(!match)return '';
   const preview=libraryExcerpt(match,180);
-  return `<p>${preview.leading?'…':''}${preview.runs.map(run=>run.deleted?`<del>${highlight(run.text,value,match.terms)}</del>`:highlight(run.text,value,match.terms)).join('')}${preview.trailing?'…':''}</p>${match.kind==='notes'?'<small>Precedentes, jurisprudência ou observações</small>':''}${match.deleted?'<small>Ocorrência em trecho riscado na fonte</small>':''}`;
+  const notesWarning=match.kind==='notes'?'<small>Precedentes, jurisprudência ou observações</small>':match.hasNotesOnlyTerm?'<small>Parte das palavras ocorre apenas em precedentes, jurisprudência ou observações</small>':'';
+  const deletedWarning=match.deleted?'<small>Ocorrência em trecho riscado na fonte</small>':match.hasDeletedOnlyTerm?'<small>Parte das palavras ocorre apenas em trecho riscado na fonte</small>':'';
+  return `<p>${preview.leading?'…':''}${preview.runs.map(run=>run.deleted?`<del>${highlight(run.text,value,match.terms)}</del>`:highlight(run.text,value,match.terms)).join('')}${preview.trailing?'…':''}</p>${notesWarning}${deletedWarning}`;
  }
  function choose(article){
   if(!session)return;

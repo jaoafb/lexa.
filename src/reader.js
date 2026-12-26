@@ -9,7 +9,7 @@ import {captureSelectionAnchor,decorateArticleMarks,highlightLinkedNotes} from '
 import {renderNoteTextWithRefs,setupReferencePreview} from './note-references.js';
 import {setupSplitReader} from './split-reader.js';
 import {sectionPath,unitKind} from './structure.js';
-import {normalize,searchArticles,articleById,articleLabel,parseReference,searchLibraryReferences} from './data.js';
+import {normalize,searchArticlesWithMode,articleById,articleLabel,parseReference,searchLibraryReferences} from './data.js';
 import {articleStatusLabel,escape,number,codeHref,feedbackHref,collectionDate,editionSource,articleEditionSource,editionProviderName,sourcePanel,highlight,sectionHeadings} from './presentation.js';
 
 export function reader(code, requested, params, context) {
@@ -358,7 +358,7 @@ export function reader(code, requested, params, context) {
  }
  function articlesFor({query,scope,sectionId,onlySaved}){
   const ids=sectionId?.startsWith('branch:')?trees.get(scope).nodes.get(sectionId.slice(7))?.sectionIds:null;
-  return searchArticles(code,query,scope).filter(a=>(!sectionId||(ids?ids.includes(a.sectionId):a.sectionId===sectionId))&&(!onlySaved||state.saved.includes(code.id+'/'+a.id)));
+  return searchArticlesWithMode(code,query,scope).articles.filter(a=>(!sectionId||(ids?ids.includes(a.sectionId):a.sectionId===sectionId))&&(!onlySaved||state.saved.includes(code.id+'/'+a.id)));
  }
  let lastLocationSectionId=null;
  function updateLocation(id){
@@ -623,10 +623,8 @@ export function reader(code, requested, params, context) {
   const list=selectedArticles();
   const otherReference=!list.length?searchLibraryReferences(query)?.find(result=>result.code.id!==code.id):null;
   const searchNotes=query.trim()&&!/^(?:(?:sv|sumula(?: vinculante)?)\s*(?:n[º°o.]?\s*)?)?\d+\.?$/i.test(normalize(query));
-  const qNorm=normalize(query.trim());
-  const ref=parseReference(qNorm);
-  const terms=!ref&&qNorm?[...new Set(qNorm.split(/\s+/).filter(Boolean))]:[];
-  const searchTerms=terms.length>=2&&list.length>0&&!list.some(a=>a.searchText.includes(qNorm))?terms:null;
+  const searchMode=query.trim()?searchArticlesWithMode(code,query,scope):{allWords:false,terms:[]};
+  const searchTerms=searchMode.allWords&&list.length>0?searchMode.terms:null;
   lastSearchNotes=searchNotes;
   lastSearchTerms=searchTerms;
   const pages=Math.max(1,Math.ceil(list.length/pageSize));page=Math.min(page,pages-1);

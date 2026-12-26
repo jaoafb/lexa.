@@ -37,13 +37,28 @@ test('sumula sem tribunal busca em SV, STF, STJ e TST; leitor mantém só a cole
  assert.ok(r331.some(r=>r.code.id==='tst'&&r.article.id==='331'));
  assert.ok(r331.some(r=>r.code.id==='stj'&&r.article.id==='331'));
  assert.ok(r331.some(r=>r.code.id==='stf'&&r.article.id==='331'));
- const r13=searchLibraryReferences('sumula 13');
+ const r13=searchLibraryReferences('Súmula 13');
  assert.deepEqual(r13.map(r=>r.code.id).sort(),['stf','stj','sv','tst']);
  // No leitor, continua valendo apenas a coleção aberta
  const cf=collections.find(c=>c.id==='cf');
  const tst=collections.find(c=>c.id==='tst');
  assert.deepEqual(searchArticles(cf,'sumula 331'),[]);
  assert.deepEqual(searchArticles(tst,'sumula 331').map(a=>a.id),['331']);
+});
+test('distinção estrita entre súmula comum, súmula vinculante e OJ',()=>{
+ const sv13=searchLibraryReferences('Súmula Vinculante 13');
+ assert.deepEqual(sv13.map(r=>[r.code.id,r.article.id]),[['sv','13']]);
+ assert.equal(parseReference('Súmula Vinculante 13 STJ'),null);
+ assert.equal(searchLibraryReferences('Súmula Vinculante 13 STJ'),null);
+ assert.equal(parseReference('Súmula 13 SBDI-1'),null);
+ assert.equal(searchLibraryReferences('Súmula 13 SBDI-1'),null);
+ const oj13=searchLibraryReferences('OJ 13 SBDI-1');
+ assert.deepEqual(oj13.map(r=>[r.code.id,r.article.id]),[['oj-sdi1','13']]);
+});
+test('searchLibraryReferences respeita pool parcial quando informado',()=>{
+ const tstOnly=collections.filter(c=>c.id==='tst');
+ const partial=searchLibraryReferences('sumula 331',tstOnly);
+ assert.deepEqual(partial.map(r=>[r.code.id,r.article.id]),[['tst','331']]);
 });
 test('busca de coleções reconhece número da lei com ou sem ponto e ano',()=>{
  for(const query of ['lei 11.340','lei 11340']){

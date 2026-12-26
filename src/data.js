@@ -39,9 +39,21 @@ const referenceAliases = [
 ].map(item=>({...item,alias:normalize(item.alias)})).sort((a,b)=>b.alias.length-a.alias.length);
 
 const SUMULA_ONLY_IDS = new Set(['sv','stj','stf','tst']);
-const SUMULA_IDS = new Set(['sv','stj','stf','tst','oj-sdi1','oj-sdi1t','oj-sdi2','oj-sdc']);
 const ROMAN_NUMERAL = /^(?:m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3}))$/;
 const lawKey = value => normalize(value).replace(/\b(?:n[º°o.]*|numero)\s*/g,'').replace(/(\d)\.(\d{3})(?!\d)/g,'$1$2').replace(/\s+/g,' ').trim();
+const articleFieldTextsCache = new WeakMap();
+
+export function articleFieldTexts(article) {
+ if (!articleFieldTextsCache.has(article)) {
+  const fields = [
+   ...(article.paragraphs || []).map(p => normalize((p.runs || []).map(r => r.text).join(''))),
+   ...(article.title ? [normalize(article.title)] : []),
+   ...(article.notes || []).map(p => normalize((p.runs || []).map(r => r.text).join('')))
+  ];
+  articleFieldTextsCache.set(article, fields);
+ }
+ return articleFieldTextsCache.get(article);
+}
 
 export function searchLibraryCollections(query, pool = collections) {
  const q = normalize(query.trim());
@@ -66,10 +78,7 @@ export function parseReference(query) {
    if(rest.startsWith(item.alias+' '))next=rest.slice(item.alias.length).trim();
    else if(rest.endsWith(' '+item.alias))next=rest.slice(0,-item.alias.length).trim().replace(/\s+(?:da|do|de)$/,'');
    else continue;
-   if(codeId&&codeId!==item.codeId){
-    if(codeId==='sv'&&SUMULA_IDS.has(item.codeId)){codeId=item.codeId;rest=next;matched=true;break;}
-    return null;
-   }
+   if(codeId&&codeId!==item.codeId)return null;
    codeId=item.codeId;scope=item.scope||scope;rest=next;matched=true;break;
   }
   if(!matched)break;
@@ -77,22 +86,23 @@ export function parseReference(query) {
  const isArticle=/^(?:arts?\.?|artigos?)\s*/.test(rest);
  const isSumula=/^sumulas?\b/.test(rest);
  const isOj=/^ojs?\b/.test(rest);
+ const isSumulaFamily=SUMULA_ONLY_IDS.has(codeId)||Boolean(codeId?.startsWith('oj-'));
  rest=rest.replace(/^(?:artigos?|arts?\.?|sumulas?|ojs?)\s*/,'').replace(/^n[.º°o]*\s*/,'');
  const match=rest.match(/^(\d+(?:\.\d{3})*)(?:[º°])?((?:\s*-\s*[a-z]+)*)(?:\s+(?:(inciso|inc\.?)\s+)?([a-z]+))?\.?$/);
  if(!match)return null;
  const inciso=match[4]||'';
- if(inciso&&(!ROMAN_NUMERAL.test(inciso)||!(isArticle||codeId)||isSumula||isOj||SUMULA_IDS.has(codeId)))return null;
- if(isArticle&&SUMULA_IDS.has(codeId))return null;
- if(isSumula&&codeId&&!SUMULA_IDS.has(codeId))return null;
+ if(inciso&&(!ROMAN_NUMERAL.test(inciso)||!(isArticle||codeId)||isSumula||isOj||isSumulaFamily))return null;
+ if(isArticle&&isSumulaFamily)return null;
+ if(isSumula&&codeId&&!SUMULA_ONLY_IDS.has(codeId))return null;
  if(isOj&&codeId&&!codeId.startsWith('oj-'))return null;
- const kind=SUMULA_IDS.has(codeId)?'vinculante':isSumula?'sumula':isOj?'oj':isArticle?'article':null;
+ const kind=codeId==='sv'?'vinculante':(SUMULA_ONLY_IDS.has(codeId)||isSumula)?'sumula':(codeId?.startsWith('oj-')||isOj)?'oj':isArticle?'article':null;
  return {codeId,scope:scope||(codeId?'main':null),number:match[1].replace(/\./g,'')+match[2].replace(/\s/g,'').toUpperCase(),kind};
 }
 
-export function searchLibraryReferences(query) {
+export function searchLibraryReferences(query, pool = collections) {
  const ref=parseReference(query);
  if(!ref)return null;
- return collections.filter(code=>{
+ return pool.filter(code=>{
   if(ref.codeId)return code.id===ref.codeId;
   if(ref.kind==='article')return code.kind!=='sumulas';
   if(ref.kind==='sumula')return SUMULA_ONLY_IDS.has(code.id);
@@ -104,23 +114,32 @@ export function searchLibraryReferences(query) {
  });
 }
 
-export function searchArticles(code, query, scope = 'main') {
+export function searchArticlesWithMode(code, query, scope = 'main') {
  const q=normalize(query.trim());
  const ref=parseReference(q);
  const lookup=articleLookup(code.articles);
  let pool=scope==='all'?code.articles:(lookup.scopes.get(scope)||[]);
- if(!q)return pool;
+ if(!q)return {articles:pool,allWords:false,terms:[]};
  if(ref){
-  if(ref.codeId&&ref.codeId!==code.id)return [];
-  if(ref.kind==='article'&&code.kind==='sumulas')return [];
-  if(ref.kind==='sumula'&&!SUMULA_ONLY_IDS.has(code.id))return [];
-  if(ref.kind==='oj'&&!code.id.startsWith('oj-'))return [];
+  if(ref.codeId&&ref.codeId!==code.id)return {articles:[],allWords:false,terms:[]};
+  if(ref.kind==='article'&&code.kind==='sumulas')return {articles:[],allWords:false,terms:[]};
+  if(ref.kind==='sumula'&&!SUMULA_ONLY_IDS.has(code.id))return {articles:[],allWords:false,terms:[]};
+  if(ref.kind==='oj'&&!code.id.startsWith('oj-'))return {articles:[],allWords:false,terms:[]};
   if(ref.scope)pool=lookup.scopes.get(ref.scope)||[];
-  return pool.filter(article=>article.number===ref.number||(!ref.number.includes('-')&&article.rangeEnd&&Number(ref.number)>=Number(article.number)&&Number(ref.number)<=article.rangeEnd));
+  const matched=pool.filter(article=>article.number===ref.number||(!ref.number.includes('-')&&article.rangeEnd&&Number(ref.number)>=Number(article.number)&&Number(ref.number)<=article.rangeEnd));
+  return {articles:matched,allWords:false,terms:[]};
  }
- const exact=pool.filter(article=>article.searchText.includes(q));
- if(exact.length)return exact;
- const terms=q.split(/\s+/).filter(Boolean);
- if(terms.length<2)return exact;
- return pool.filter(article=>terms.every(term=>article.searchText.includes(term)));
+ const exact=pool.filter(article=>articleFieldTexts(article).some(text=>text.includes(q)));
+ if(exact.length)return {articles:exact,allWords:false,terms:[]};
+ const terms=[...new Set(q.split(/\s+/).filter(Boolean))];
+ if(terms.length<2)return {articles:[],allWords:false,terms:[]};
+ const fallback=pool.filter(article=>{
+  const texts=articleFieldTexts(article);
+  return terms.every(term=>texts.some(text=>text.includes(term)));
+ });
+ return {articles:fallback,allWords:fallback.length>0,terms:fallback.length?terms:[]};
+}
+
+export function searchArticles(code, query, scope = 'main') {
+ return searchArticlesWithMode(code, query, scope).articles;
 }
