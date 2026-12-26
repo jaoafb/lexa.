@@ -14,7 +14,7 @@ try:
   errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
   requests=[];page.on('request',lambda request:requests.append(request.url))
   base=f'http://127.0.0.1:{server.server_port}/'
-  page.goto(base);library_ready(page,118)
+  page.goto(base);library_ready(page,125)
   page.wait_for_function("navigator.serviceWorker.controller && document.querySelector('#pwa-status').dataset.offlineMode==='partial'")
   assert not any('/data/' in url for url in requests),requests
   page.goto(base+'#/civil/186');reader_ready(page)
@@ -26,7 +26,7 @@ try:
   page.locator('#pwa-cache-all').click()
   page.wait_for_function("document.querySelector('#pwa-status').dataset.offlineMode==='full'")
   context.set_offline(True);page.goto(base+'#/cpc/1');reader_ready(page)
-  page.goto(base);library_ready(page,118)
+  page.goto(base);library_ready(page,125)
   page.locator('#library-search').fill('dignidade')
   page.wait_for_function("document.querySelectorAll('.text-result-group').length===34")
   assert not errors,errors

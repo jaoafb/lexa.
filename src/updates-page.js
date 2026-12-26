@@ -7,7 +7,7 @@ export function updatesPage(app,params) {
  let renderedCount=0;
  let codeId=params.get('codigo')||'',articleId=params.get('artigo')||'',limit=12;
  if(!collections.some(c=>c.id===codeId))codeId='';
- const order=recordedUpdates.map((event,index)=>({event,index})).sort((a,b)=>Date.parse(b.event.capturedAt)-Date.parse(a.event.capturedAt)||b.index-a.index).map(item=>item.event);
+ const order=recordedUpdates.map((event,index)=>({event,index})).sort((a,b)=>(a.event.kind==='text'?0:1)-(b.event.kind==='text'?0:1)||Date.parse(b.event.capturedAt)-Date.parse(a.event.capturedAt)||b.index-a.index).map(item=>item.event);
  const summary=historySummary(recordedUpdates);
  const kindLabels={baseline:'Referência inicial',text:'Mudanças no texto',source:'Atualização da fonte',processing:'Reprocessamento'};
  const changeLabels={added:'Adicionado ao texto',changed:'Texto alterado',removed:'Ausente nesta versão'};

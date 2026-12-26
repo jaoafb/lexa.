@@ -64,7 +64,7 @@ test('notas de aplicação das súmulas são identificadas separadamente do enun
 test('art. 227 da CF usa a ocorrência não riscada sem mudar a ordem dos resultados',()=>{
  const groups=searchLibraryText('dignidade');
  const cf=groups.find(group=>group.code.id==='cf');
- assert.deepEqual(cf.matches.map(hit=>hit.article.id),['1','226','227','230']);
+ assert.deepEqual(cf.matches.map(hit=>hit.article.id),['1','5','226','227','230']);
  const {match}=cf.matches.find(hit=>hit.article.id==='227');
  assert.equal(match.deleted,false);
  assert.ok(match.runs.some(run=>!run.deleted&&run.text.includes('ao jovem')));

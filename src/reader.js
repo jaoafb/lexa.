@@ -4,9 +4,10 @@ import {sourceLink} from './legislative-history-model.js';
 import {setupReaderSearch} from './reader-search.js';
 import {readerModel} from './reader-model.js';
 import {articleCopyText} from './copy.js';
-import {getArticleNotes,addNote,updateNote,deleteNote,defaultNoteTitle,formatNoteDateTime,generateNoteId,getArticleMarks,toggleMark,clearMarksInRange} from './user-notes.js';
+import {getArticleNotes,addNote,updateNote,deleteNote,defaultNoteTitle,formatNoteDateTime,generateNoteId,getArticleMarks,toggleMark,clearMarksInRange,parseTagsList,collectAllTags,tagKey} from './user-notes.js';
 import {captureSelectionAnchor,decorateArticleMarks,highlightLinkedNotes} from './text-marks.js';
 import {renderNoteTextWithRefs,setupReferencePreview} from './note-references.js';
+import {setupSplitReader} from './split-reader.js';
 import {sectionPath,unitKind} from './structure.js';
 import {normalize,searchArticles,articleById,articleLabel,parseReference,searchLibraryReferences} from './data.js';
 import {escape,number,codeHref,feedbackHref,collectionDate,editionSource,articleEditionSource,editionProviderName,sourcePanel,highlight,sectionHeadings} from './presentation.js';
@@ -269,7 +270,11 @@ export function reader(code, requested, params, context) {
   positionSelectionToolbar(captured.rect);
  }
  let selectionTimer=null;
- const scheduleSelectionCheck=()=>{clearTimeout(selectionTimer);selectionTimer=setTimeout(refreshSelectionToolbar,40);};
+ const scheduleSelectionCheck=()=>{
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed){clearTimeout(selectionTimer);if(selectionToolbar&&!selectionToolbar.hidden)hideSelectionToolbar();return;}
+  clearTimeout(selectionTimer);selectionTimer=setTimeout(refreshSelectionToolbar,40);
+ };
  const onSelectionMouseDown=event=>{if(selectionToolbar&&!selectionToolbar.hidden&&!selectionToolbar.contains(event.target))hideSelectionToolbar();};
  const onSelectionKey=event=>{if(event.key==='Escape'&&selectionToolbar&&!selectionToolbar.hidden)hideSelectionToolbar();else scheduleSelectionCheck();};
  if(selectionToolbar){
@@ -283,20 +288,20 @@ export function reader(code, requested, params, context) {
     const ok=storageWrite('lexa-marks',state.marks);
     window.getSelection()?.removeAllRanges();hideSelectionToolbar();
     toast(ok?(res.active?(action==='bold'?'Negrito aplicado':'Marca-texto aplicado'):'Marcação removida'):'Marcação temporária: armazenamento indisponível');
-    draw();return;
+    redrawArticle(sel.articleId);return;
    }
    if(action==='clear'){
     state.marks=clearMarksInRange(state.marks||{},key,{pIndex:sel.pIndex,start:sel.start,end:sel.end});
     const ok=storageWrite('lexa-marks',state.marks);
     window.getSelection()?.removeAllRanges();hideSelectionToolbar();
     toast(ok?'Formatação removida':'Remoção temporária: armazenamento indisponível');
-    draw();return;
+    redrawArticle(sel.articleId);return;
    }
    if(action==='note'){
     pendingAnchors.set(sel.articleId,{pIndex:sel.pIndex,start:sel.start,end:sel.end,quote:sel.quote});
     editingNotes.set(sel.articleId,'new');
     window.getSelection()?.removeAllRanges();hideSelectionToolbar();
-    draw();
+    redrawArticle(sel.articleId);
     document.querySelector(`[data-note-input="${sel.articleId}"]`)?.focus();
    }
   });
@@ -316,7 +321,19 @@ export function reader(code, requested, params, context) {
    cleanupSelection();
   };
  }
- const cleanupRefPreview=code.kind==='amendment'?()=>{}:setupReferencePreview({root:reading,loadIndexes:context.loadIndexes});
+ const splitReader=code.kind==='amendment'?null:setupSplitReader({root:reading,currentCode:code,loadIndexes:context.loadIndexes,toast});
+ if(splitReader){
+  const splitButton=document.createElement('button');
+  splitButton.type='button';splitButton.id='split-toggle';splitButton.className='split-toggle-btn';
+  splitButton.setAttribute('aria-pressed','false');splitButton.setAttribute('aria-controls','split-reader-pane');
+  splitButton.textContent='Comparar';
+  splitButton.onclick=()=>splitReader.toggleEmpty();
+  splitReader.onChange(open=>{splitButton.setAttribute('aria-pressed',String(open));splitButton.classList.toggle('active',open);});
+  controls.append(splitButton);
+  const cleanupSplit=state.cleanupReader;
+  state.cleanupReader=()=>{splitReader.cleanup();cleanupSplit();};
+ }
+ const cleanupRefPreview=code.kind==='amendment'?()=>{}:setupReferencePreview({root:reading,loadIndexes:context.loadIndexes,onOpenSide:splitReader?((cId,aId)=>splitReader.openRef(cId,aId)):null});
  const cleanupBeforeRefPreview=state.cleanupReader;
  state.cleanupReader=()=>{cleanupRefPreview();cleanupBeforeRefPreview();};
  function syncArticleHighlights(articleId){
@@ -343,8 +360,11 @@ export function reader(code, requested, params, context) {
   const ids=sectionId?.startsWith('branch:')?trees.get(scope).nodes.get(sectionId.slice(7))?.sectionIds:null;
   return searchArticles(code,query,scope).filter(a=>(!sectionId||(ids?ids.includes(a.sectionId):a.sectionId===sectionId))&&(!onlySaved||state.saved.includes(code.id+'/'+a.id)));
  }
+ let lastLocationSectionId=null;
  function updateLocation(id){
+  if(!id||id===lastLocationSectionId)return;
   const section=sectionMap.get(id);if(!section)return;
+  lastLocationSectionId=id;
   const locationLabel=document.querySelector('#reading-location');
   locationLabel.textContent=sectionPath(section).slice(-2).join(' › ');locationLabel.title=section.title;
   document.querySelectorAll('#index-list [data-section]').forEach(button=>{
@@ -354,10 +374,11 @@ export function reader(code, requested, params, context) {
  function drawIndex(currentSection){
   const key=JSON.stringify([scope,sectionId,query]);
   if(indexInitialized&&!query&&!sectionId&&indexMarkupKey===key){
-   if(currentSection)updateLocation(currentSection);else document.querySelectorAll('#index-list [aria-current]').forEach(button=>button.removeAttribute('aria-current'));
+   if(currentSection)updateLocation(currentSection);else{lastLocationSectionId=null;document.querySelectorAll('#index-list [aria-current]').forEach(button=>button.removeAttribute('aria-current'));}
    return;
   }
   indexMarkupKey=key;
+  lastLocationSectionId=null;
   const tree=trees.get(scope);
   if(!indexInitialized||query||sectionId){for(const node of tree.nodes.values())if(node.sectionIds.includes(currentSection))expanded.add(node.id);indexInitialized=true;}
   const range=entries=>{const first=entries[0],last=entries.at(-1);return first?`${articleLabel(first)}${entries.length>1?' – '+articleLabel(last):''}`:'';};
@@ -399,12 +420,213 @@ export function reader(code, requested, params, context) {
    window.scrollTo({top:Math.max(0,top),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   });
  }
+ const articlesRoot=document.querySelector('#articles');
+ let visibleById=new Map(),lastSearchNotes=false;
+ function renderArticleCard(a,searchNotes){
+  const displayed=isSumula||code.kind==='amendment'?a:legislativeHistory.readingArticle(a);
+  const hasDeleted=displayed.paragraphs.some(p=>p.runs.some(r=>r.deleted));
+  const noteKey=code.id+'/'+a.id;
+  const articleNotes=code.kind==='amendment'?[]:getArticleNotes(state.notes,noteKey);
+  const editMode=code.kind==='amendment'?null:(editingNotes.get(a.id)||null);
+  const editingItem=editMode&&editMode!=='new'?articleNotes.find(n=>n.id===editMode)||null:null;
+  const noteButton=code.kind==='amendment'?'':`<button type="button" class="article-note-toggle${articleNotes.length?' has-note':''}" data-note-new="${a.id}" aria-expanded="${editMode==='new'}" aria-label="Adicionar anotação pessoal: ${articleLabel(a)}${articleNotes.length?` (${articleNotes.length} salva${articleNotes.length>1?'s':''})`:''}"><span aria-hidden="true">✎</span>${articleNotes.length?`<span class="article-note-count">${articleNotes.length}</span>`:''}</button>`;
+  const balloonsMarkup=articleNotes.length?`<div class="article-note-balloons" role="group" aria-label="Anotações pessoais de ${articleLabel(a)}">${articleNotes.map(n=>{
+   const isExpanded=expandedNotes.has(`${a.id}:${n.id}`)&&editMode!==n.id;
+   const stamp=formatNoteDateTime(n.updatedAt||n.createdAt);
+   const displayTitle=n.title.startsWith('Anotação Pessoal - ')?'Anotação Pessoal':n.title;
+   return `<button type="button" class="article-note-balloon${isExpanded?' active':''}" data-note-balloon="${a.id}" data-note-id="${escape(n.id)}" aria-expanded="${isExpanded}"><span class="balloon-title">${escape(displayTitle)}</span>${stamp?`<span class="balloon-date">- ${escape(stamp)}</span>`:''}<span class="balloon-caret" aria-hidden="true">${isExpanded?'▴':'▾'}</span></button>`;
+  }).join('')}<button type="button" class="article-note-add-chip" data-note-new="${a.id}">+ Nova anotação</button></div>`:'';
+  const expandedMarkup=articleNotes.filter(n=>expandedNotes.has(`${a.id}:${n.id}`)&&editMode!==n.id).map(n=>{
+   const stamp=formatNoteDateTime(n.updatedAt||n.createdAt);
+   const displayTitle=n.title.startsWith('Anotação Pessoal - ')?'Anotação Pessoal':n.title;
+   const quoteMarkup=n.anchor?.quote?`<blockquote class="article-note-quote">“${escape(n.anchor.quote.slice(0,220))}${n.anchor.quote.length>220?'…':''}”</blockquote>`:'';
+   const tagsMarkup=n.tags?.length?`<div class="note-tags-row">${n.tags.map(t=>`<span class="note-tag-pill">#${escape(t)}</span>`).join('')}</div>`:'';
+   return `<section class="article-note-box" data-note-box="${a.id}" data-note-id="${escape(n.id)}" aria-label="${escape(displayTitle)}"><div class="article-note-head"><div><strong class="article-note-title">${escape(displayTitle)}</strong>${stamp?`<span class="article-note-date"> - ${escape(stamp)}</span>`:''}</div><div class="article-note-inline-actions"><button type="button" data-note-edit="${a.id}" data-note-id="${escape(n.id)}">Editar</button><button type="button" data-note-delete="${a.id}" data-note-id="${escape(n.id)}">Excluir</button><button type="button" data-note-collapse="${a.id}" data-note-id="${escape(n.id)}">Recolher</button></div></div>${tagsMarkup}${quoteMarkup}<p class="article-note-text">${renderNoteTextWithRefs(n.text)}</p></section>`;
+  }).join('');
+  const editorAnchor=editMode==='new'?pendingAnchors.get(a.id):editingItem?.anchor;
+  const editorQuoteMarkup=editorAnchor?.quote?`<div class="article-note-anchor-preview"><span>Trecho selecionado: “${escape(editorAnchor.quote.slice(0,180))}${editorAnchor.quote.length>180?'…':''}”</span>${editMode==='new'?`<button type="button" data-note-clear-anchor="${a.id}">Remover vínculo</button>`:''}</div>`:'';
+  const existingAllTags=editMode?collectAllTags(state.entryTags,state.notes,state.saved).slice(0,10):[];
+  const tagSuggestionsMarkup=existingAllTags.length?`<div class="note-tag-suggestions" aria-label="Tags já usadas">${existingAllTags.map(item=>`<button type="button" class="note-tag-suggest" data-suggest-tag="${escape(item.tag)}" data-suggest-target="${a.id}">#${escape(item.tag)}</button>`).join('')}</div>`:'';
+  const editorMarkup=editMode?`<section class="article-note-box editing" data-note-editor="${a.id}" aria-label="${editingItem?'Editar anotação pessoal':'Nova anotação pessoal'} de ${articleLabel(a)}"><div class="article-note-head"><span class="article-note-label">${editingItem?'Editar anotação pessoal':'Nova anotação pessoal'}</span><span class="article-note-privacy">Salva apenas neste navegador</span></div>${editorQuoteMarkup}<label class="article-note-field-label" for="note-title-${a.id}">Título (opcional)</label><input id="note-title-${a.id}" type="text" class="article-note-title-input" data-note-title="${a.id}" maxlength="120" placeholder="${escape(defaultNoteTitle())}" value="${escape(editingItem?.title||'')}"><label class="article-note-field-label" for="note-tags-${a.id}">Tags (opcional)</label><input id="note-tags-${a.id}" type="text" class="article-note-title-input" data-note-tags="${a.id}" maxlength="200" placeholder="Ex.: OAB, Prazos, Prova Civil (separe por vírgula)" value="${escape((editingItem?.tags||[]).join(', '))}">${tagSuggestionsMarkup}<label class="article-note-field-label" for="note-input-${a.id}">Anotação</label><textarea id="note-input-${a.id}" class="article-note-input" data-note-input="${a.id}" rows="3" maxlength="20000" placeholder="Escreva sua anotação de estudo, resumo ou observação…">${escape(editingItem?.text||'')}</textarea><div class="article-note-actions"><button type="button" class="note-save-btn" data-note-save="${a.id}">Salvar anotação</button><button type="button" class="note-cancel-btn" data-note-cancel="${a.id}">Cancelar</button>${editingItem?`<button type="button" class="note-delete-btn" data-note-delete="${a.id}" data-note-id="${escape(editingItem.id)}">Excluir</button>`:''}</div></section>`:'';
+  const noteBox=code.kind==='amendment'||(!articleNotes.length&&!editMode)?'':`<div class="article-notes-area" data-notes-area="${a.id}">${balloonsMarkup}${expandedMarkup}${editorMarkup}</div>`;
+  const firstText=(displayed.paragraphs[0]?.runs||[]).filter(r=>!r.deleted).map(r=>r.text).join('').trim();
+  const redundantHeading=!isSumula&&code.kind!=='amendment'&&!a.rangeEnd&&a.scope!=='adct'&&/^Art\.?\s+\d/i.test(firstText);
+  const headingLink=redundantHeading
+   ?`<a class="article-permalink" href="${codeHref(code,a.id)}" aria-label="${articleLabel(a)}"></a>`
+   :`<a href="${codeHref(code,a.id)}">${articleLabel(a)}</a>`;
+  const isSaved=state.saved.includes(noteKey);
+  return `<article id="art-${a.id}" data-section-id="${a.sectionId}" class="article ${target?.id===a.id?'focused-article':''}"><div class="article-heading">${headingLink}<div><button data-save="${a.id}" aria-label="${isSaved?'Remover dos favoritos:':'Adicionar aos favoritos:'} ${articleLabel(a)}" aria-pressed="${isSaved}">${isSaved?'★':'☆'}</button>${noteButton}<details class="article-copy"><summary aria-label="Opções de cópia de ${articleLabel(a)}">Copiar <span aria-hidden="true">⌄</span></summary><div class="copy-menu"><button data-copy-text="${a.id}">${isSumula?'Enunciado e referência':'Texto e referência'}</button><button data-copy="${a.id}">Copiar link</button></div></details></div></div>${a.status==='cancelled'?`<p class="sumula-status">${escape(a.statusLabel||'Cancelada')} — conforme indicado ${(source.kind==='official_stf'||['csv','rtf'].includes(source.sourceFormat))?'na fonte consultada':'no PDF'}</p>`:a.status==='pending'?`<p class="sumula-status">Pendente de publicação — conforme indicado ${source.kind==='official_stf'?'na fonte consultada':'no PDF'}</p>`:a.status==='suspended'?'<p class="sumula-status">Suspensa — conforme indicado na fonte consultada</p>':''}${a.title?`<h3 class="article-title">${highlight(a.title,query)}</h3>`:''}${articleReview(a)}${hasDeleted&&code.kind!=='amendment'?'<p class="deleted-note">Trechos riscados da fonte ainda não associados com segurança a Redações anteriores permanecem visíveis para conferência.</p>':''}${context.renderParagraphs?context.renderParagraphs(displayed.paragraphs,query):displayed.paragraphs.map((p,index)=>`<p data-p-index="${index}" ${p.sourceBlock!=null?'data-source-block="'+p.sourceBlock+'"':''} class="legal-unit ${p.documentaryKind?.includes('citado')?'ec-citation ':''}unit-${unitKind(p,index)}${p.runs.every(r=>r.deleted||!r.text.trim())?' deleted-paragraph':''}">${p.runs.map(r=>r.deleted?`<del>${highlight(r.text,query)}</del>`:highlight(r.text,query)).join('')}</p>`).join('')}${a.notes?.length?`<details class="sumula-notes" ${searchNotes&&a.notes.some(p=>normalize(p.runs.map(r=>r.text).join('')).includes(normalize(query)))?'open':''}><summary>Precedentes, jurisprudência e observações</summary><div>${a.notes.map(p=>`<${p.heading?'h4':'p'}>${p.runs.map(r=>highlight(r.text,query)).join('')}</${p.heading?'h4':'p'}>`).join('')}</div></details>`:''}${isSumula||!legislativeHistory.hasRecords(a.id)?'':`<button type="button" class="article-legislative-history" data-legislative-history="${escape(a.id)}" aria-haspopup="dialog" aria-controls="legislative-history-panel" aria-expanded="false">Redações anteriores</button>`}${noteBox}<div class="article-source">${articleSource(a)}${a.url?` · <a href="${escape(a.url)}" target="_blank" rel="noopener noreferrer">Página desta súmula no STF ↗</a>`:''}${a.rangeEnd?' · revogação agrupada no documento':''}${historyArticleIds.has(noteKey)?` · <a href="#/atualizacoes?codigo=${escape(code.id)}&artigo=${a.id}">${isSumula?'Ver alterações desta súmula':'Ver alterações deste artigo'} →</a>`:''} · <a class="article-feedback" href="${escape(feedbackHref(code,a.id))}" target="_blank" rel="noopener noreferrer" aria-label="${isSumula?'Informar problema nesta súmula':'Informar problema neste artigo'} (abre formulário em nova aba)">${isSumula?'Informar problema nesta súmula':'Informar problema neste artigo'}</a></div></article>`;
+ }
+ function decorateArticleElement(a,articleEl){
+  if(!articleEl)return;
+  if(code.id==='cf'&&context.amendmentNotes){
+   for(const p of articleEl.querySelectorAll('[data-source-block]'))context.amendmentNotes.decorate(p,a.id,context.amendmentNotes.records.filter(x=>x.block===Number(p.dataset.sourceBlock)));
+  }
+  if(code.kind!=='amendment'){
+   const key=code.id+'/'+a.id;
+   decorateArticleMarks(articleEl,getArticleMarks(state.marks,key),getArticleNotes(state.notes,key));
+   syncArticleHighlights(a.id);
+  }
+ }
+ function redrawArticle(articleId){
+  const a=visibleById.get(articleId),oldEl=document.getElementById('art-'+articleId);
+  if(!a||!oldEl){draw();return;}
+  const tpl=document.createElement('template');
+  tpl.innerHTML=renderArticleCard(a,lastSearchNotes);
+  const nextEl=tpl.content.firstElementChild;
+  oldEl.replaceWith(nextEl);
+  decorateArticleElement(a,nextEl);
+ }
+ const saveNoteById=id=>{
+  const field=document.querySelector(`[data-note-input="${id}"]`),titleField=document.querySelector(`[data-note-title="${id}"]`),tagsField=document.querySelector(`[data-note-tags="${id}"]`);
+  if(!field)return;
+  const key=code.id+'/'+id,mode=editingNotes.get(id),text=field.value,title=titleField?.value||'',tags=parseTagsList(tagsField?.value||'');
+  if(mode==='new'){
+   if(!text.trim()){editingNotes.delete(id);pendingAnchors.delete(id);toast('Anotação vazia descartada');redrawArticle(id);return;}
+   const newId=generateNoteId();
+   const anchor=pendingAnchors.get(id)||null;
+   state.notes=addNote(state.notes||{},key,{title,text,anchor,tags},new Date().toISOString(),newId);
+   pendingAnchors.delete(id);
+   expandedNotes.add(`${id}:${newId}`);
+  }else if(mode){
+   state.notes=updateNote(state.notes||{},key,mode,{title,text,tags});
+   if(!getArticleNotes(state.notes,key).some(n=>n.id===mode))expandedNotes.delete(`${id}:${mode}`);
+  }
+  editingNotes.delete(id);
+  const ok=storageWrite('lexa-notes',state.notes);
+  toast(ok?'Anotação salva neste dispositivo':'Anotação temporária: armazenamento indisponível');
+  redrawArticle(id);
+  document.querySelector(`[data-note-new="${id}"]`)?.focus({preventScroll:true});
+ };
+ articlesRoot.addEventListener('click',async event=>{
+  const resetBtn=event.target.closest('#reset-search');
+  if(resetBtn){query='';sectionId=null;onlySaved=false;input.value='';page=0;draw();return;}
+  const markSpan=event.target.closest('.user-mark-note');
+  if(markSpan){
+   const sel=window.getSelection();
+   if(sel&&!sel.isCollapsed)return;
+   const articleEl=markSpan.closest('.article'),aId=articleEl?.id?.slice(4);
+   const linked=(markSpan.dataset.linkedNotes||'').split(' ').filter(Boolean);
+   if(!aId||!linked.length)return;
+   const token=`${aId}:${linked[0]}`;
+   if(expandedNotes.has(token))expandedNotes.delete(token);else expandedNotes.add(token);
+   redrawArticle(aId);return;
+  }
+  const saveBtn=event.target.closest('[data-save]');
+  if(saveBtn){
+   const id=saveBtn.dataset.save,key=code.id+'/'+id;
+   state.saved=state.saved.includes(key)?state.saved.filter(x=>x!==key):[...state.saved,key];
+   try{localStorage.setItem('lexa-saved',JSON.stringify(state.saved));toast(state.saved.includes(key)?(isSumula?'Súmula salva neste dispositivo':'Artigo salvo neste dispositivo'):'Marcação removida');}catch{toast('Marcação temporária: armazenamento indisponível');}
+   if(onlySaved)draw();else redrawArticle(id);
+   return;
+  }
+  const noteNewBtn=event.target.closest('[data-note-new]');
+  if(noteNewBtn){
+   const id=noteNewBtn.dataset.noteNew;
+   if(editingNotes.get(id)==='new'){editingNotes.delete(id);pendingAnchors.delete(id);}
+   else{pendingAnchors.delete(id);editingNotes.set(id,'new');}
+   redrawArticle(id);
+   if(editingNotes.get(id)==='new')document.querySelector(`[data-note-input="${id}"]`)?.focus();
+   return;
+  }
+  const clearAnchorBtn=event.target.closest('[data-note-clear-anchor]');
+  if(clearAnchorBtn){pendingAnchors.delete(clearAnchorBtn.dataset.noteClearAnchor);redrawArticle(clearAnchorBtn.dataset.noteClearAnchor);return;}
+  const balloonBtn=event.target.closest('[data-note-balloon],[data-note-collapse]');
+  if(balloonBtn){
+   const id=balloonBtn.dataset.noteBalloon||balloonBtn.dataset.noteCollapse,noteId=balloonBtn.dataset.noteId,token=`${id}:${noteId}`;
+   if(expandedNotes.has(token)){expandedNotes.delete(token);if(hoveredNote?.articleId===id&&hoveredNote?.noteId===noteId)hoveredNote=null;}
+   else expandedNotes.add(token);
+   redrawArticle(id);
+   document.querySelector(`[data-note-balloon="${id}"][data-note-id="${CSS.escape(noteId)}"]`)?.focus({preventScroll:true});
+   return;
+  }
+  const editBtn=event.target.closest('[data-note-edit]');
+  if(editBtn){
+   const id=editBtn.dataset.noteEdit,noteId=editBtn.dataset.noteId;
+   editingNotes.set(id,noteId);expandedNotes.add(`${id}:${noteId}`);
+   redrawArticle(id);document.querySelector(`[data-note-input="${id}"]`)?.focus();return;
+  }
+  const cancelBtn=event.target.closest('[data-note-cancel]');
+  if(cancelBtn){
+   const id=cancelBtn.dataset.noteCancel;
+   editingNotes.delete(id);pendingAnchors.delete(id);
+   redrawArticle(id);document.querySelector(`[data-note-new="${id}"]`)?.focus({preventScroll:true});return;
+  }
+  const suggestBtn=event.target.closest('[data-suggest-tag]');
+  if(suggestBtn){
+   const targetId=suggestBtn.dataset.suggestTarget,tag=suggestBtn.dataset.suggestTag;
+   const inputEl=document.querySelector(`[data-note-tags="${targetId}"]`);
+   if(!inputEl)return;
+   const current=parseTagsList(inputEl.value),k=tagKey(tag);
+   const next=current.some(t=>tagKey(t)===k)?current.filter(t=>tagKey(t)!==k):[...current,tag];
+   inputEl.value=next.join(', ');inputEl.focus();return;
+  }
+  const noteSaveBtn=event.target.closest('[data-note-save]');
+  if(noteSaveBtn){saveNoteById(noteSaveBtn.dataset.noteSave);return;}
+  const deleteBtn=event.target.closest('[data-note-delete]');
+  if(deleteBtn){
+   const id=deleteBtn.dataset.noteDelete,noteId=deleteBtn.dataset.noteId,key=code.id+'/'+id;
+   state.notes=deleteNote(state.notes||{},key,noteId);
+   expandedNotes.delete(`${id}:${noteId}`);
+   if(editingNotes.get(id)===noteId)editingNotes.delete(id);
+   const ok=storageWrite('lexa-notes',state.notes);
+   toast(ok?'Anotação removida':'Remoção temporária: armazenamento indisponível');
+   redrawArticle(id);document.querySelector(`[data-note-new="${id}"]`)?.focus({preventScroll:true});return;
+  }
+  const copyBtn=event.target.closest('[data-copy],[data-copy-text]');
+  if(copyBtn){
+   const id=copyBtn.dataset.copyText||copyBtn.dataset.copy;
+   const article=articleById(code,id),link=location.href.split('#')[0]+codeHref(code,id);
+   const text=copyBtn.dataset.copyText?articleCopyText(code,isSumula||code.kind==='amendment'?article:legislativeHistory.readingArticle(article),link):link;
+   await copyContent(text,copyBtn,copyBtn.dataset.copyText?'Texto e referência copiados':isSumula?'Link da súmula copiado':'Link do artigo copiado');
+  }
+ });
+ articlesRoot.addEventListener('mouseover',event=>{
+  const el=event.target.closest('[data-note-balloon],[data-note-box]');
+  if(!el)return;
+  const id=el.dataset.noteBalloon||el.dataset.noteBox,noteId=el.dataset.noteId;
+  if(!id||!noteId||(hoveredNote?.articleId===id&&hoveredNote?.noteId===noteId))return;
+  hoveredNote={articleId:id,noteId};syncArticleHighlights(id);
+ });
+ articlesRoot.addEventListener('mouseout',event=>{
+  const el=event.target.closest('[data-note-balloon],[data-note-box]');
+  if(!el||el.contains(event.relatedTarget))return;
+  const id=el.dataset.noteBalloon||el.dataset.noteBox,noteId=el.dataset.noteId;
+  if(hoveredNote?.articleId===id&&hoveredNote?.noteId===noteId){hoveredNote=null;syncArticleHighlights(id);}
+ });
+ articlesRoot.addEventListener('focusin',event=>{
+  const el=event.target.closest('[data-note-balloon],[data-note-box]');
+  if(!el||!el.matches(':focus-visible'))return;
+  const id=el.dataset.noteBalloon||el.dataset.noteBox,noteId=el.dataset.noteId;
+  if(!id||!noteId)return;
+  hoveredNote={articleId:id,noteId};syncArticleHighlights(id);
+ });
+ articlesRoot.addEventListener('focusout',event=>{
+  const el=event.target.closest('[data-note-balloon],[data-note-box]');
+  if(!el||el.contains(event.relatedTarget))return;
+  const id=el.dataset.noteBalloon||el.dataset.noteBox,noteId=el.dataset.noteId;
+  if(hoveredNote?.articleId===id&&hoveredNote?.noteId===noteId){hoveredNote=null;syncArticleHighlights(id);}
+ });
+ articlesRoot.addEventListener('keydown',event=>{
+  if(!(event.ctrlKey||event.metaKey)||event.key!=='Enter')return;
+  const field=event.target.closest('[data-note-input],[data-note-title],[data-note-tags]');
+  if(!field)return;
+  event.preventDefault();saveNoteById(field.dataset.noteInput||field.dataset.noteTitle||field.dataset.noteTags);
+ });
+ articlesRoot.addEventListener('toggle',event=>{
+  const menu=event.target;
+  if(menu?.classList?.contains('article-copy')&&menu.open){
+   articlesRoot.querySelectorAll('.article-copy[open]').forEach(other=>{if(other!==menu)other.open=false;});
+  }
+ },true);
  function draw(){
   const list=selectedArticles();
   const otherReference=!list.length?searchLibraryReferences(query)?.find(result=>result.code.id!==code.id):null;
   const searchNotes=query.trim()&&!/^(?:(?:sv|sumula(?: vinculante)?)\s*(?:n[º°o.]?\s*)?)?\d+\.?$/i.test(normalize(query));
+  lastSearchNotes=searchNotes;
   const pages=Math.max(1,Math.ceil(list.length/pageSize));page=Math.min(page,pages-1);
   const visible=list.slice(page*pageSize,(page+1)*pageSize);
+  visibleById=new Map(visible.map(a=>[a.id,a]));
   document.querySelector('#results-label').textContent=`${number(list.length)} ${list.length===1?'entrada':'entradas'}${query?(list.length===1?' encontrada':' encontradas'):''}`;
   document.querySelector('#saved-filter').setAttribute('aria-pressed',String(onlySaved));
   document.querySelector('#saved-filter').textContent=onlySaved?'Mostrar todos':'Somente favoritos';
@@ -419,109 +641,15 @@ export function reader(code, requested, params, context) {
   document.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===scope)));
   document.querySelector('#introduction').innerHTML=code.kind==='amendment'&&!query&&page===0?'<p class="amendment-preamble">'+escape(code.preamble.trim())+'</p>':code.id==='cf'&&scope==='main'&&!query&&!onlySaved&&!sectionId&&page===0?code.introductions.map(intro=>`<details class="preamble"><summary>${escape(intro.title)}</summary><p>${escape(intro.text)}</p></details>`).join(''):'';
   let last=null;
-  document.querySelector('#articles').innerHTML=visible.map(a=>{
+  articlesRoot.innerHTML=visible.map(a=>{
    const heading=last!==a.sectionId?sectionHeadings(sectionMap.get(a.sectionId),sectionMap.get(last)):'';
    last=a.sectionId;
-   const displayed=isSumula||code.kind==='amendment'?a:legislativeHistory.readingArticle(a);
-   const hasDeleted=displayed.paragraphs.some(p=>p.runs.some(r=>r.deleted));
-   const noteKey=code.id+'/'+a.id;
-   const articleNotes=code.kind==='amendment'?[]:getArticleNotes(state.notes,noteKey);
-   const editMode=code.kind==='amendment'?null:(editingNotes.get(a.id)||null);
-   const editingItem=editMode&&editMode!=='new'?articleNotes.find(n=>n.id===editMode)||null:null;
-   const noteButton=code.kind==='amendment'?'':`<button type="button" class="article-note-toggle${articleNotes.length?' has-note':''}" data-note-new="${a.id}" aria-expanded="${editMode==='new'}" aria-label="Adicionar anotação pessoal: ${articleLabel(a)}${articleNotes.length?` (${articleNotes.length} salva${articleNotes.length>1?'s':''})`:''}"><span aria-hidden="true">✎</span>${articleNotes.length?`<span class="article-note-count">${articleNotes.length}</span>`:''}</button>`;
-   const balloonsMarkup=articleNotes.length?`<div class="article-note-balloons" role="group" aria-label="Anotações pessoais de ${articleLabel(a)}">${articleNotes.map(n=>{
-    const isExpanded=expandedNotes.has(`${a.id}:${n.id}`)&&editMode!==n.id;
-    const stamp=formatNoteDateTime(n.updatedAt||n.createdAt);
-    const displayTitle=n.title.startsWith('Anotação Pessoal - ')?'Anotação Pessoal':n.title;
-    return `<button type="button" class="article-note-balloon${isExpanded?' active':''}" data-note-balloon="${a.id}" data-note-id="${escape(n.id)}" aria-expanded="${isExpanded}"><span class="balloon-title">${escape(displayTitle)}</span>${stamp?`<span class="balloon-date">- ${escape(stamp)}</span>`:''}<span class="balloon-caret" aria-hidden="true">${isExpanded?'▴':'▾'}</span></button>`;
-   }).join('')}<button type="button" class="article-note-add-chip" data-note-new="${a.id}">+ Nova anotação</button></div>`:'';
-   const expandedMarkup=articleNotes.filter(n=>expandedNotes.has(`${a.id}:${n.id}`)&&editMode!==n.id).map(n=>{
-    const stamp=formatNoteDateTime(n.updatedAt||n.createdAt);
-    const displayTitle=n.title.startsWith('Anotação Pessoal - ')?'Anotação Pessoal':n.title;
-    const quoteMarkup=n.anchor?.quote?`<blockquote class="article-note-quote">“${escape(n.anchor.quote.slice(0,220))}${n.anchor.quote.length>220?'…':''}”</blockquote>`:'';
-    return `<section class="article-note-box" data-note-box="${a.id}" data-note-id="${escape(n.id)}" aria-label="${escape(displayTitle)}"><div class="article-note-head"><div><strong class="article-note-title">${escape(displayTitle)}</strong>${stamp?`<span class="article-note-date"> - ${escape(stamp)}</span>`:''}</div><div class="article-note-inline-actions"><button type="button" data-note-edit="${a.id}" data-note-id="${escape(n.id)}">Editar</button><button type="button" data-note-delete="${a.id}" data-note-id="${escape(n.id)}">Excluir</button><button type="button" data-note-collapse="${a.id}" data-note-id="${escape(n.id)}">Recolher</button></div></div>${quoteMarkup}<p class="article-note-text">${renderNoteTextWithRefs(n.text)}</p></section>`;
-   }).join('');
-   const editorAnchor=editMode==='new'?pendingAnchors.get(a.id):editingItem?.anchor;
-   const editorQuoteMarkup=editorAnchor?.quote?`<div class="article-note-anchor-preview"><span>Trecho selecionado: “${escape(editorAnchor.quote.slice(0,180))}${editorAnchor.quote.length>180?'…':''}”</span>${editMode==='new'?`<button type="button" data-note-clear-anchor="${a.id}">Remover vínculo</button>`:''}</div>`:'';
-   const editorMarkup=editMode?`<section class="article-note-box editing" data-note-editor="${a.id}" aria-label="${editingItem?'Editar anotação pessoal':'Nova anotação pessoal'} de ${articleLabel(a)}"><div class="article-note-head"><span class="article-note-label">${editingItem?'Editar anotação pessoal':'Nova anotação pessoal'}</span><span class="article-note-privacy">Salva apenas neste navegador</span></div>${editorQuoteMarkup}<label class="article-note-field-label" for="note-title-${a.id}">Título (opcional)</label><input id="note-title-${a.id}" type="text" class="article-note-title-input" data-note-title="${a.id}" maxlength="120" placeholder="${escape(defaultNoteTitle())}" value="${escape(editingItem?.title||'')}"><label class="article-note-field-label" for="note-input-${a.id}">Anotação</label><textarea id="note-input-${a.id}" class="article-note-input" data-note-input="${a.id}" rows="3" maxlength="20000" placeholder="Escreva sua anotação de estudo, resumo ou observação…">${escape(editingItem?.text||'')}</textarea><div class="article-note-actions"><button type="button" class="note-save-btn" data-note-save="${a.id}">Salvar anotação</button><button type="button" class="note-cancel-btn" data-note-cancel="${a.id}">Cancelar</button>${editingItem?`<button type="button" class="note-delete-btn" data-note-delete="${a.id}" data-note-id="${escape(editingItem.id)}">Excluir</button>`:''}</div></section>`:'';
-   const noteBox=code.kind==='amendment'||(!articleNotes.length&&!editMode)?'':`<div class="article-notes-area" data-notes-area="${a.id}">${balloonsMarkup}${expandedMarkup}${editorMarkup}</div>`;
-   return `${heading}<article id="art-${a.id}" data-section-id="${a.sectionId}" class="article ${target?.id===a.id?'focused-article':''}"><div class="article-heading"><a href="${codeHref(code,a.id)}">${articleLabel(a)}</a><div><button data-save="${a.id}" aria-label="${state.saved.includes(code.id+'/'+a.id)?'Remover dos favoritos:':'Adicionar aos favoritos:'} ${articleLabel(a)}" aria-pressed="${state.saved.includes(code.id+'/'+a.id)}">${state.saved.includes(code.id+'/'+a.id)?'★':'☆'}</button>${noteButton}<details class="article-copy"><summary aria-label="Opções de cópia de ${articleLabel(a)}">Copiar <span aria-hidden="true">⌄</span></summary><div class="copy-menu"><button data-copy-text="${a.id}">${isSumula?'Enunciado e referência':'Texto e referência'}</button><button data-copy="${a.id}">Copiar link</button></div></details></div></div>${a.status==='cancelled'?`<p class="sumula-status">Cancelada — conforme indicado ${source.kind==='official_stf'?'na fonte consultada':'no PDF'}</p>`:a.status==='pending'?`<p class="sumula-status">Pendente de publicação — conforme indicado ${source.kind==='official_stf'?'na fonte consultada':'no PDF'}</p>`:a.status==='suspended'?'<p class="sumula-status">Suspensa — conforme indicado na fonte consultada</p>':''}${a.title?`<h3 class="article-title">${highlight(a.title,query)}</h3>`:''}${articleReview(a)}${hasDeleted&&code.kind!=='amendment'?'<p class="deleted-note">Trechos riscados da fonte ainda não associados com segurança a Redações anteriores permanecem visíveis para conferência.</p>':''}${context.renderParagraphs?context.renderParagraphs(displayed.paragraphs,query):displayed.paragraphs.map((p,index)=>`<p data-p-index="${index}" ${p.sourceBlock!=null?'data-source-block="'+p.sourceBlock+'"':''} class="legal-unit ${p.documentaryKind?.includes('citado')?'ec-citation ':''}unit-${unitKind(p,index)}${p.runs.every(r=>r.deleted||!r.text.trim())?' deleted-paragraph':''}">${p.runs.map(r=>r.deleted?`<del>${highlight(r.text,query)}</del>`:highlight(r.text,query)).join('')}</p>`).join('')}${a.notes?.length?`<details class="sumula-notes" ${searchNotes&&a.notes.some(p=>normalize(p.runs.map(r=>r.text).join('')).includes(normalize(query)))?'open':''}><summary>Precedentes, jurisprudência e observações</summary><div>${a.notes.map(p=>`<${p.heading?'h4':'p'}>${p.runs.map(r=>highlight(r.text,query)).join('')}</${p.heading?'h4':'p'}>`).join('')}</div></details>`:''}${isSumula||!legislativeHistory.hasRecords(a.id)?'':`<button type="button" class="article-legislative-history" data-legislative-history="${escape(a.id)}" aria-haspopup="dialog" aria-controls="legislative-history-panel" aria-expanded="false">Redações anteriores</button>`}${noteBox}<div class="article-source">${articleSource(a)}${a.url?` · <a href="${escape(a.url)}" target="_blank" rel="noopener noreferrer">Página desta súmula no STF ↗</a>`:''}${a.rangeEnd?' · revogação agrupada no documento':''}${historyArticleIds.has(code.id+'/'+a.id)?` · <a href="#/atualizacoes?codigo=${escape(code.id)}&artigo=${a.id}">${isSumula?'Ver alterações desta súmula':'Ver alterações deste artigo'} →</a>`:''} · <a class="article-feedback" href="${escape(feedbackHref(code,a.id))}" target="_blank" rel="noopener noreferrer" aria-label="${isSumula?'Informar problema nesta súmula':'Informar problema neste artigo'} (abre formulário em nova aba)">${isSumula?'Informar problema nesta súmula':'Informar problema neste artigo'}</a></div></article>`;
+   return heading+renderArticleCard(a,searchNotes);
   }).join('')||`<div class="empty"><h3>${onlySaved?'Nenhum favorito nesta seleção':isSumula?'Nenhuma súmula encontrada':'Nenhum artigo encontrado'}</h3><p>${onlySaved?'Use a estrela ao lado de uma entrada para guardá-la neste navegador.':'Não encontramos entradas para esta busca nesta legislação. Tente outra expressão, limpe os filtros ou confira a parte selecionada.'}</p>${otherReference?`<p><a href="${codeHref(otherReference.code,otherReference.article.id)}">Abrir ${articleLabel(otherReference.article)} · ${escape(otherReference.code.name)} →</a></p>`:''}<button id="reset-search">Limpar filtros</button></div>`;
-  document.querySelector('#reset-search')?.addEventListener('click',()=>{query='';sectionId=null;onlySaved=false;input.value='';page=0;draw();});
   document.querySelector('#page-label').textContent=list.length?`${page*pageSize+1}–${Math.min((page+1)*pageSize,list.length)} de ${number(list.length)}`:'Sem resultados';
   document.querySelector('#previous-page').disabled=page===0;
   document.querySelector('#next-page').disabled=page>=pages-1;
-  if(code.id==='cf'&&context.amendmentNotes){for(const element of document.querySelectorAll('#articles .article'))for(const p of element.querySelectorAll('[data-source-block]'))context.amendmentNotes.decorate(p,element.id.slice(4),context.amendmentNotes.records.filter(x=>x.block===Number(p.dataset.sourceBlock)));}
-  if(code.kind!=='amendment'){
-   for(const a of visible){
-    const articleEl=document.getElementById('art-'+a.id);
-    if(!articleEl)continue;
-    const key=code.id+'/'+a.id;
-    decorateArticleMarks(articleEl,getArticleMarks(state.marks,key),getArticleNotes(state.notes,key));
-    syncArticleHighlights(a.id);
-    articleEl.querySelectorAll('.user-mark-note').forEach(span=>{
-     span.addEventListener('click',()=>{
-      const sel=window.getSelection();
-      if(sel&&!sel.isCollapsed)return;
-      const linked=(span.dataset.linkedNotes||'').split(' ').filter(Boolean);
-      if(!linked.length)return;
-      const targetId=linked[0],token=`${a.id}:${targetId}`;
-      if(expandedNotes.has(token))expandedNotes.delete(token);else expandedNotes.add(token);
-      draw();
-     });
-    });
-   }
-  }
-  document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const key=code.id+'/'+b.dataset.save;state.saved=state.saved.includes(key)?state.saved.filter(x=>x!==key):[...state.saved,key];try{localStorage.setItem('lexa-saved',JSON.stringify(state.saved));toast(state.saved.includes(key)?(isSumula?'Súmula salva neste dispositivo':'Artigo salvo neste dispositivo'):'Marcação removida');}catch{toast('Marcação temporária: armazenamento indisponível');}draw();});
-  document.querySelectorAll('[data-note-new]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteNew;if(editingNotes.get(id)==='new'){editingNotes.delete(id);pendingAnchors.delete(id);}else{pendingAnchors.delete(id);editingNotes.set(id,'new');}draw();if(editingNotes.get(id)==='new')document.querySelector(`[data-note-input="${id}"]`)?.focus();});
-  document.querySelectorAll('[data-note-clear-anchor]').forEach(b=>b.onclick=()=>{pendingAnchors.delete(b.dataset.noteClearAnchor);draw();});
-  document.querySelectorAll('[data-note-balloon],[data-note-collapse]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteBalloon||b.dataset.noteCollapse,noteId=b.dataset.noteId,token=`${id}:${noteId}`;if(expandedNotes.has(token)){expandedNotes.delete(token);if(hoveredNote?.articleId===id&&hoveredNote?.noteId===noteId)hoveredNote=null;}else expandedNotes.add(token);draw();document.querySelector(`[data-note-balloon="${id}"][data-note-id="${CSS.escape(noteId)}"]`)?.focus({preventScroll:true});});
-  document.querySelectorAll('[data-note-balloon],[data-note-box]').forEach(el=>{
-   const id=el.dataset.noteBalloon||el.dataset.noteBox,noteId=el.dataset.noteId;
-   if(!id||!noteId)return;
-   const onEnter=()=>{hoveredNote={articleId:id,noteId};syncArticleHighlights(id);};
-   const onFocus=()=>{if(el.matches(':focus-visible'))onEnter();};
-   const onLeave=()=>{if(hoveredNote?.articleId===id&&hoveredNote?.noteId===noteId){hoveredNote=null;syncArticleHighlights(id);}};
-   el.addEventListener('mouseenter',onEnter);
-   el.addEventListener('mouseleave',onLeave);
-   el.addEventListener('focusin',onFocus);
-   el.addEventListener('focusout',onLeave);
-  });
-  document.querySelectorAll('[data-note-edit]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteEdit,noteId=b.dataset.noteId;editingNotes.set(id,noteId);expandedNotes.add(`${id}:${noteId}`);draw();document.querySelector(`[data-note-input="${id}"]`)?.focus();});
-  document.querySelectorAll('[data-note-cancel]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteCancel;editingNotes.delete(id);pendingAnchors.delete(id);draw();document.querySelector(`[data-note-new="${id}"]`)?.focus({preventScroll:true});});
-  const saveNoteById=id=>{
-   const field=document.querySelector(`[data-note-input="${id}"]`),titleField=document.querySelector(`[data-note-title="${id}"]`);
-   if(!field)return;
-   const key=code.id+'/'+id,mode=editingNotes.get(id),text=field.value,title=titleField?.value||'';
-   if(mode==='new'){
-    if(!text.trim()){editingNotes.delete(id);pendingAnchors.delete(id);toast('Anotação vazia descartada');draw();return;}
-    const newId=generateNoteId();
-    const anchor=pendingAnchors.get(id)||null;
-    state.notes=addNote(state.notes||{},key,{title,text,anchor},new Date().toISOString(),newId);
-    pendingAnchors.delete(id);
-    expandedNotes.add(`${id}:${newId}`);
-   }else if(mode){
-    state.notes=updateNote(state.notes||{},key,mode,{title,text});
-    if(!getArticleNotes(state.notes,key).some(n=>n.id===mode))expandedNotes.delete(`${id}:${mode}`);
-   }
-   editingNotes.delete(id);
-   const ok=storageWrite('lexa-notes',state.notes);
-   toast(ok?'Anotação salva neste dispositivo':'Anotação temporária: armazenamento indisponível');
-   draw();
-   document.querySelector(`[data-note-new="${id}"]`)?.focus({preventScroll:true});
-  };
-  document.querySelectorAll('[data-note-save]').forEach(b=>b.onclick=()=>saveNoteById(b.dataset.noteSave));
-  document.querySelectorAll('[data-note-input],[data-note-title]').forEach(field=>field.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();saveNoteById(field.dataset.noteInput||field.dataset.noteTitle);}}));
-  document.querySelectorAll('[data-note-delete]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteDelete,noteId=b.dataset.noteId,key=code.id+'/'+id;state.notes=deleteNote(state.notes||{},key,noteId);expandedNotes.delete(`${id}:${noteId}`);if(editingNotes.get(id)===noteId)editingNotes.delete(id);const ok=storageWrite('lexa-notes',state.notes);toast(ok?'Anotação removida':'Remoção temporária: armazenamento indisponível');draw();document.querySelector(`[data-note-new="${id}"]`)?.focus({preventScroll:true});});
-  document.querySelectorAll('.article-copy').forEach(menu=>menu.addEventListener('toggle',()=>{
-   if(menu.open)document.querySelectorAll('.article-copy').forEach(other=>{if(other!==menu)other.open=false;});
-  }));
-  document.querySelectorAll('[data-copy],[data-copy-text]').forEach(button=>button.onclick=async()=>{
-   const id=button.dataset.copyText||button.dataset.copy;
-   const article=articleById(code,id),link=location.href.split('#')[0]+codeHref(code,id);
-   const text=button.dataset.copyText?articleCopyText(code,isSumula||code.kind==='amendment'?article:legislativeHistory.readingArticle(article),link):link;
-   await copyContent(text,button,button.dataset.copyText?'Texto e referência copiados':isSumula?'Link da súmula copiado':'Link do artigo copiado');
-  });
+  for(const a of visible)decorateArticleElement(a,document.getElementById('art-'+a.id));
   drawIndex(visible[0]?.sectionId);
   requestAnimationFrame(()=>{if(active)rememberPosition();});
  }

@@ -3,6 +3,8 @@ import {sectionPath,headingKind} from './structure.js';
 
 export const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+export const formatLegalOrdinals = s => String(s).replace(/([Aa]rts?\.?|§§?)\s+([1-9])\s*o(?=\s|[.,;:\-–—)]|$)/g, '$1 $2º');
+
 export const number = n => n.toLocaleString('pt-BR');
 
 export const codeHref = (code,article='') => code.kind==='amendment'?`#/emendas/${code.number}${article?'/'+article:''}`:`#/${encodeURIComponent(code.id)}${article?'/'+article:''}`;
@@ -26,6 +28,8 @@ export function articleEditionSource(source,article){
 
 export function editionProviderName(source,code){
  if(source.provider==='camara'||code.kind==='amendment')return 'Câmara dos Deputados';
+ if(source.provider==='stj')return 'STJ';
+ if(source.provider==='tst')return 'TST';
  return code.kind==='sumulas'?'STF':'Planalto';
 }
 
@@ -35,6 +39,7 @@ export function sourcePanel(source) {
 }
 
 export function highlight(text, query) {
+ text = formatLegalOrdinals(text);
  const q=normalize(query.trim());
  if(!q || !/[a-z]/.test(q) || /^(?:adct\s*)?art\.?\s*\d/.test(q))return escape(text);
  const chars=Array.from(text), positions=[];

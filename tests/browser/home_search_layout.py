@@ -31,7 +31,7 @@ try:
                 if dark: page.locator('#theme').click()
                 expect(page.get_by_role('heading', level=1)).to_have_text('O que você deseja consultar?')
                 expect(page.get_by_role('heading', name='Explore a biblioteca', exact=True)).to_be_visible()
-                expect(page.locator('.code-card')).to_have_count(118)
+                expect(page.locator('.code-card')).to_have_count(125)
                 navigation_state(page, '#')
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
                 boxes = page.locator('header nav>a,header nav>button,.search-examples button,.filters button').evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())')

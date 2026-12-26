@@ -1,8 +1,47 @@
 const MAX_NOTE_LENGTH = 20000;
 const MAX_TITLE_LENGTH = 120;
 const MAX_QUOTE_LENGTH = 500;
+const MAX_TAG_LENGTH = 32;
+const MAX_TAGS_PER_ITEM = 12;
 const KEY_PATTERN = /^[a-z0-9-]+\/(?:adct-)?\d+(?:-[A-Z0-9]+)*$/;
 const MARK_STYLES = new Set(['bold', 'highlight']);
+
+export function normalizeTag(raw) {
+ if (typeof raw !== 'string') return '';
+ return raw.replace(/^#+/, '').replace(/\s+/g, ' ').trim().slice(0, MAX_TAG_LENGTH);
+}
+
+export function tagKey(tag) {
+ return normalizeTag(tag).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+export function parseTagsList(raw) {
+ const tokens = Array.isArray(raw)
+  ? raw
+  : typeof raw === 'string'
+   ? raw.split(/[,;\n]+/).flatMap(part => {
+    const trimmed = part.trim();
+    if (!trimmed) return [];
+    if (trimmed.includes('#') && !trimmed.startsWith('#') === false) {
+     const hashParts = trimmed.split(/\s+(?=#)/);
+     if (hashParts.length > 1) return hashParts;
+    }
+    return [trimmed];
+   })
+   : [];
+ const seen = new Set();
+ const result = [];
+ for (const token of tokens) {
+  const clean = normalizeTag(token);
+  if (!clean) continue;
+  const k = tagKey(clean);
+  if (!k || seen.has(k)) continue;
+  seen.add(k);
+  result.push(clean);
+  if (result.length >= MAX_TAGS_PER_ITEM) break;
+ }
+ return result;
+}
 
 export function validEntryKey(key) {
  return typeof key === 'string' && KEY_PATTERN.test(key);
@@ -58,7 +97,16 @@ function normalizeNoteItem(item, fallbackId) {
  const rawId = typeof item.id === 'string' ? item.id.trim().slice(0, 64) : '';
  const id = rawId || fallbackId;
  const anchor = normalizeAnchor(item.anchor);
- return anchor ? { id, title, text, createdAt, updatedAt, anchor } : { id, title, text, createdAt, updatedAt };
+ const tags = parseTagsList(item.tags);
+ return {
+  id,
+  title,
+  text,
+  createdAt,
+  updatedAt,
+  ...(anchor ? { anchor } : {}),
+  ...(tags.length ? { tags } : {}),
+ };
 }
 
 export function parseNotes(raw) {
@@ -91,11 +139,12 @@ export function countNotes(notes) {
  return Object.values(notes || {}).reduce((total, list) => total + (Array.isArray(list) ? list.length : 0), 0);
 }
 
-export function addNote(notes, key, { title = '', text = '', anchor = null } = {}, now = new Date().toISOString(), id = generateNoteId()) {
+export function addNote(notes, key, { title = '', text = '', anchor = null, tags = [] } = {}, now = new Date().toISOString(), id = generateNoteId()) {
  const cleanText = typeof text === 'string' ? text.trim().slice(0, MAX_NOTE_LENGTH) : '';
  if (!validEntryKey(key) || !cleanText) return { ...(notes || {}) };
  const cleanTitle = typeof title === 'string' ? title.trim().slice(0, MAX_TITLE_LENGTH) : '';
  const validAnchor = normalizeAnchor(anchor);
+ const cleanTags = parseTagsList(tags);
  const item = {
   id,
   title: cleanTitle || defaultNoteTitle(now),
@@ -103,12 +152,13 @@ export function addNote(notes, key, { title = '', text = '', anchor = null } = {
   createdAt: now,
   updatedAt: now,
   ...(validAnchor ? { anchor: validAnchor } : {}),
+  ...(cleanTags.length ? { tags: cleanTags } : {}),
  };
  const existing = getArticleNotes(notes, key);
  return { ...(notes || {}), [key]: [...existing, item] };
 }
 
-export function updateNote(notes, key, id, { title = '', text = '' } = {}, now = new Date().toISOString()) {
+export function updateNote(notes, key, id, { title = '', text = '', tags } = {}, now = new Date().toISOString()) {
  const existing = getArticleNotes(notes, key);
  const index = existing.findIndex(item => item.id === id);
  if (index === -1) return { ...(notes || {}) };
@@ -116,12 +166,15 @@ export function updateNote(notes, key, id, { title = '', text = '' } = {}, now =
  if (!cleanText) return deleteNote(notes, key, id);
  const cleanTitle = typeof title === 'string' ? title.trim().slice(0, MAX_TITLE_LENGTH) : '';
  const current = existing[index];
+ const nextTags = tags === undefined ? parseTagsList(current.tags) : parseTagsList(tags);
  const updated = {
   ...current,
   title: cleanTitle || defaultNoteTitle(current.createdAt || now),
   text: cleanText,
   updatedAt: now,
  };
+ if (nextTags.length) updated.tags = nextTags;
+ else delete updated.tags;
  const nextList = existing.slice();
  nextList[index] = updated;
  return { ...(notes || {}), [key]: nextList };
@@ -201,7 +254,54 @@ export function clearMarksInRange(marks, key, { pIndex, start, end }) {
  return next;
 }
 
-export function buildBackup({ saved = [], notes = {}, marks = {} }, exportedAt = new Date().toISOString()) {
+export function parseEntryTags(raw) {
+ if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+ const result = {};
+ for (const [key, list] of Object.entries(raw)) {
+  if (!validEntryKey(key)) continue;
+  const tags = parseTagsList(list);
+  if (tags.length) result[key] = tags;
+ }
+ return result;
+}
+
+export function getEntryTags(entryTags, key) {
+ const list = entryTags?.[key];
+ return Array.isArray(list) ? list : [];
+}
+
+export function setEntryTags(entryTags, key, rawTags) {
+ const next = { ...(entryTags || {}) };
+ if (!validEntryKey(key)) return next;
+ const tags = parseTagsList(rawTags);
+ if (tags.length) next[key] = tags;
+ else delete next[key];
+ return next;
+}
+
+export function allEntryTags(entryTags, notes, key) {
+ const combined = [
+  ...getEntryTags(entryTags, key),
+  ...getArticleNotes(notes, key).flatMap(n => n.tags || []),
+ ];
+ return parseTagsList(combined);
+}
+
+export function collectAllTags(entryTags, notes, saved = []) {
+ const keys = new Set([...(saved || []), ...Object.keys(notes || {}), ...Object.keys(entryTags || {})]);
+ const counts = new Map();
+ for (const key of keys) {
+  for (const tag of allEntryTags(entryTags, notes, key)) {
+   const k = tagKey(tag);
+   const current = counts.get(k);
+   if (current) current.count += 1;
+   else counts.set(k, { key: k, tag, count: 1 });
+  }
+ }
+ return [...counts.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'pt-BR'));
+}
+
+export function buildBackup({ saved = [], notes = {}, marks = {}, entryTags = {} }, exportedAt = new Date().toISOString()) {
  return {
   schemaVersion: 2,
   app: 'lexa',
@@ -209,6 +309,7 @@ export function buildBackup({ saved = [], notes = {}, marks = {} }, exportedAt =
   saved: [...new Set(saved.filter(validEntryKey))],
   notes: parseNotes(notes),
   marks: parseMarks(marks),
+  entryTags: parseEntryTags(entryTags),
  };
 }
 
@@ -231,7 +332,8 @@ export function parseBackup(rawText) {
  const saved = Array.isArray(data.saved) ? [...new Set(data.saved.filter(validEntryKey))] : [];
  const notes = parseNotes(data.notes || {});
  const marks = parseMarks(data.marks || {});
- return { saved, notes, marks };
+ const entryTags = parseEntryTags(data.entryTags || {});
+ return { saved, notes, marks, entryTags };
 }
 
 export function mergeBackup(current, incoming) {
@@ -252,7 +354,8 @@ export function mergeBackup(current, incoming) {
    const byId = existingList.findIndex(item => item.id === entry.id);
    if (byId !== -1) {
     const existing = existingList[byId];
-    if ((existing.text !== entry.text || existing.title !== entry.title) && Date.parse(entry.updatedAt) > Date.parse(existing.updatedAt)) {
+    const tagsChanged = JSON.stringify(existing.tags || []) !== JSON.stringify(entry.tags || []);
+    if ((existing.text !== entry.text || existing.title !== entry.title || tagsChanged) && Date.parse(entry.updatedAt) > Date.parse(existing.updatedAt)) {
      existingList[byId] = entry;
      updatedNotes++;
     }
@@ -279,5 +382,9 @@ export function mergeBackup(current, incoming) {
   }
   if (existingList.length) marks[key] = existingList;
  }
- return { saved, notes, marks, addedSaved, addedNotes, updatedNotes, addedMarks };
+ const entryTags = parseEntryTags(current.entryTags || {});
+ for (const [key, incomingTags] of Object.entries(parseEntryTags(incoming.entryTags || {}))) {
+  entryTags[key] = parseTagsList([...(entryTags[key] || []), ...incomingTags]);
+ }
+ return { saved, notes, marks, entryTags, addedSaved, addedNotes, updatedNotes, addedMarks };
 }

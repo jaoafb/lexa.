@@ -33,7 +33,8 @@ test('shell e módulos nativos inicializam cartões sem carregar textos jurídic
  assert.equal((nodes.get('#cards').innerHTML.match(/class="code-card(?:\s|")/g)||[]).length,collections.length);
  assert.match(nodes.get('#cards').innerHTML,/href="#\/emendas"/);
  assert.match(nodes.get('#cards').innerHTML,/href="#\/sv"/);
- assert.match(nodes.get('#app').innerHTML,new RegExp(collections.find(c=>c.id==='sv').articles.length+'</strong> súmulas'));
+ const totalSumulas=collections.filter(c=>c.kind==='sumulas').reduce((n,c)=>n+c.articles.length,0).toLocaleString('pt-BR');
+ assert.match(nodes.get('#app').innerHTML,new RegExp(totalSumulas.replace(/\./g,'\\.')+'</strong> súmulas'));
 });
 test('campos do catálogo continuam sendo texto escapado em módulos nativos',async()=>{
  const payload='<img src=x onerror="globalThis.pwned=true">';
