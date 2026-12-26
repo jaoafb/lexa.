@@ -39,7 +39,7 @@ jobs:
   compare:
     name: Consultar fonte oficial
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       PROBE_PROVIDER: ${{ inputs.provider || 'daily' }}
     steps:
