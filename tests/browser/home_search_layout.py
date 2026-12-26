@@ -34,7 +34,7 @@ try:
                 expect(page.locator('.home-entry')).to_have_count(8)
                 navigation_state(page, '#')
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
-                boxes = page.locator('header nav>a,header nav>button,.home-examples button,.home-mode-control button').evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())')
+                boxes = page.locator('header nav>a,header nav>button,.home-examples button,.home-tabs button').evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())')
                 for box in boxes:
                     assert box['height'] >= 44 and box['width'] >= 44, (width, box)
                 assert page.locator('header nav>a,header nav>button').evaluate_all('(els)=>els.every(el=>el.scrollWidth<=el.clientWidth+1)'), width

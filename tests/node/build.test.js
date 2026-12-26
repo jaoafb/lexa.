@@ -18,10 +18,10 @@ async function renderHome(payload,interact){
   assert.notEqual(original,injected);await writeFile(path,injected);
  }
  const nodes=new Map();
- const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',value:'',hidden:selector==='#settings-page',dataset:{},classList:{toggle(){},remove(){}},addEventListener(){},setAttribute(){},focus(){},querySelector:node});return nodes.get(selector);};
- const modes=['shortcuts','areas','index'].map(id=>Object.assign(node(id),{dataset:{direction:id}}));
+ const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',value:'',hidden:selector==='#settings-page',dataset:{},classList:{toggle(){},remove(){}},addEventListener(){},setAttribute(){},removeAttribute(){},focus(){},querySelector:node});return nodes.get(selector);};
+ const tabs=['shortcuts','areas','index','sumulas'].map(id=>Object.assign(node(id),{dataset:{homeTab:id}}));
  const previous={document:globalThis.document,window:globalThis.window,location:globalThis.location};
- globalThis.document={body:{classList:{toggle(){},remove(){}}},querySelector:node,querySelectorAll:selector=>selector==='[data-direction]'?modes:[],documentElement:{classList:{toggle(){},remove(){}}},addEventListener(){}};
+ globalThis.document={body:{classList:{toggle(){},remove(){}}},querySelector:node,querySelectorAll:selector=>selector==='[data-home-tab]'?tabs:[],documentElement:{classList:{toggle(){},remove(){}}},addEventListener(){}};
  globalThis.window={addEventListener(){},scrollTo(){}};globalThis.location={hash:''};
  try{await import(pathToFileURL(join(folder,'app/app.js')).href);interact?.(nodes);return {html,nodes};}
  finally{Object.assign(globalThis,previous);await rm(folder,{recursive:true,force:true});}
@@ -50,12 +50,13 @@ test('áreas e índice percorrem o catálogo inteiro sem duplicatas ou listas ex
    }
   };
   const all=collections.map(c=>'#/'+encodeURIComponent(c.id)).sort();
-  click({path:'sumulas'});
+  nodes.get('sumulas').onclick();
   assert.deepEqual(homeLinks(cards.innerHTML),collections.filter(c=>c.kind==='sumulas').map(c=>'#/'+c.id));
+  nodes.get('areas').onclick();
   const areas=[...cards.innerHTML.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
   const byArea=[];
   for(const value of areas){cards.onchange({target:{id:'home-area',value}});capture(byArea);}
-  assert.deepEqual(byArea.sort(),all);
+  assert.deepEqual(byArea.sort(),collections.filter(c=>c.kind!=='sumulas').map(c=>'#/'+encodeURIComponent(c.id)).sort());
   nodes.get('index').onclick();
   const letters=[...cards.innerHTML.matchAll(/data-letter="([^"]+)"/g)].map(match=>match[1]);
   const byInitial=[];

@@ -31,13 +31,13 @@ try:
                 theme='dark' if dark else 'light'
                 expect(page.locator('.hero-art,.features,.history-invite')).to_have_count(0)
                 expect(page.locator('.legislative-indicator')).to_have_count(1 if catalog['recentUpdates'] else 0)
-                for selector in ['header nav a','#theme','.home-mode-control button','.home-examples button']:
+                for selector in ['header nav a','#theme','.home-tabs button','.home-examples button']:
                     for box in page.locator(selector).evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())'):
                         assert box['width']>=44 and box['height']>=44,(selector,box)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 columns=page.locator('.home-links').evaluate('el=>getComputedStyle(el).gridTemplateColumns.split(" ").length')
                 assert columns==(2 if width==1440 else 1),columns
-                ratios=page.locator('.home-kicker,.hero-copy>p,.home-search-label,.home-examples button,.home-edition-stats span,.legislative-indicator,.home-sigla,.home-entry-name,.home-mode-control button,#home-tradeoff').evaluate_all(contrast)
+                ratios=page.locator('.home-kicker,.hero-copy>p,.home-search-label,.home-examples button,.home-edition-stats span,.legislative-indicator,.home-sigla,.home-entry-name,.home-tabs button,.home-amendments').evaluate_all(contrast)
                 assert all(x['ratio']>=4.5 for x in ratios),[x for x in ratios if x['ratio']<4.5]
                 page.keyboard.press('/');expect(page.locator('#library-search')).to_be_focused()
                 page.locator('#library-search').blur()

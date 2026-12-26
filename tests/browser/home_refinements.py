@@ -35,13 +35,13 @@ try:
    hrefs=page.locator('#quick-reference a').evaluate_all('(links)=>links.map(link=>link.getAttribute("href"))')
    assert len(set(hrefs))==len(hrefs);assert page.locator('#cards a').count()==0
    page.locator('#library-search').fill('')
-   page.locator('[data-path="sumulas"]').click()
+   page.get_by_role('tab',name='Súmulas e OJs',exact=True).click()
    page.locator('#library-search').fill('dignidade');expect(page.locator('.text-result-group')).to_have_count(34)
    expect(page.locator('#library-results')).to_contain_text('99 entradas')
    assert page.locator('#quick-reference').is_hidden()
    page.locator('#library-search').fill('')
-   expect(page.locator('#home-area')).to_have_value('Súmulas e OJs')
-   page.locator('[data-direction="shortcuts"]').click();expect(page.locator('#cards .home-entry')).to_have_count(8)
+   expect(page.get_by_role('tab',name='Súmulas e OJs',exact=True)).to_have_attribute('aria-selected','true')
+   page.get_by_role('tab',name='Atalhos',exact=True).click();expect(page.locator('#cards .home-entry')).to_have_count(8)
    page.locator('#library-search').fill('Art. 186 CC');expect(page.locator('#quick-reference a')).to_have_count(1)
    page.screenshot(path=artifact_path(f'lexa-ux2-reference-{width}.png'))
    if recent:
