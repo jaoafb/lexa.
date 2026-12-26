@@ -49,9 +49,17 @@ export function loadSearchIndex(code){
  }).finally(()=>{pendingSearch.delete(code.id);}));
  return pendingSearch.get(code.id);
 }
-export async function loadSearchIndexes(selected=collections){
+export async function loadSearchIndexes(selected=collections,onProgress){
+ const total=selected.length;
+ let done=selected.filter(code=>code.searchIndex).length;
+ if(done<total)onProgress?.(done,total);
  let next=0;
  await Promise.all(Array.from({length:Math.min(3,selected.length)},async()=>{
-  while(next<selected.length)await loadSearchIndex(selected[next++]);
+  while(next<selected.length){
+   const code=selected[next++];
+   const had=Boolean(code.searchIndex);
+   await loadSearchIndex(code);
+   if(!had){done++;onProgress?.(done,total);}
+  }
  }));
 }

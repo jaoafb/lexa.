@@ -1,8 +1,8 @@
 import test from 'node:test';
 import {compactField} from '../../src/search-index.js';
 import assert from 'node:assert/strict';
-import {collections,normalize,searchLibraryReferences} from '../../src/data.js';
-import {searchLibraryText,libraryExcerpt,selectLibraryMatch} from '../../src/library-search.js';
+import {collections,normalize,searchLibraryReferences,searchArticles} from '../../src/data.js';
+import {searchLibraryText,searchLibraryTextWithMode,sortLibraryGroups,libraryExcerpt,selectLibraryMatch} from '../../src/library-search.js';
 
 test('busca textual cobre as coleções e os escopos, sem duplicar entradas',()=>{
  for(const query of ['dignidade','educação','tributo','liberdade']){
@@ -106,4 +106,24 @@ test('art. 6 da CF continua encontrável por expressão exclusivamente riscada',
  const {match}=searchLibraryText('a saúde, o trabalho, o lazer').find(group=>group.code.id==='cf').matches.find(hit=>hit.article.id==='6');
  assert.equal(match.deleted,true);
  assert.ok(libraryExcerpt(match).runs.some(run=>run.deleted&&run.text.includes('a saúde, o trabalho, o lazer')));
+});
+
+test('fallback busca todas as palavras quando frase exata não existe e sinaliza modo',()=>{
+ const result=searchLibraryTextWithMode('moral dano');
+ assert.equal(result.allWords,true);
+ assert.deepEqual(result.terms,['moral','dano']);
+ assert.ok(result.groups.length>0);
+ const civil=collections.find(c=>c.id==='civil');
+ const readerHits=searchArticles(civil,'moral dano');
+ assert.ok(readerHits.some(a=>a.id==='186'));
+});
+
+test('ordenação de grupos prioriza título, depois texto, depois notas ou riscados preservando ordem interna',()=>{
+ const gNotes={code:{id:'a'},matches:[{article:{id:'1'},match:{kind:'notes',deleted:false}}]};
+ const gDeleted={code:{id:'b'},matches:[{article:{id:'1'},match:{kind:'text',deleted:true}}]};
+ const gText={code:{id:'c'},matches:[{article:{id:'1'},match:{kind:'text',deleted:false}},{article:{id:'2'},match:{kind:'title',deleted:true}}]};
+ const gTitle={code:{id:'d'},matches:[{article:{id:'10'},match:{kind:'text',deleted:false}},{article:{id:'20'},match:{kind:'title',deleted:false}}]};
+ const ordered=sortLibraryGroups([gNotes,gDeleted,gText,gTitle]);
+ assert.deepEqual(ordered.map(g=>g.code.id),['d','c','a','b']);
+ assert.deepEqual(ordered[0].matches.map(m=>m.article.id),['10','20']);
 });

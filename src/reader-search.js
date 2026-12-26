@@ -1,7 +1,7 @@
 import {articleLabel} from './data.js';
 import {escape,codeHref,highlight} from './presentation.js';
 import {compactField} from './search-index.js';
-import {selectLibraryMatch,libraryExcerpt} from './library-search.js';
+import {selectLibraryMatch,selectLibraryAllWordsMatch,libraryExcerpt} from './library-search.js';
 
 // The mobile dialog owns only draft input/results. Reading state is committed
 // by the reader only after a result is selected; cancel never redraws it.
@@ -26,10 +26,14 @@ export function setupReaderSearch({reading,field,input,trigger,mobile,code,getSe
   const fields=[...article.paragraphs.map(p=>compactField('text',p.runs)),
    ...(article.title?[compactField('title',[{text:article.title}])]:[]),
    ...(article.notes||[]).map(p=>compactField('notes',p.runs))];
-  const match=selectLibraryMatch(fields,value);
+  let match=selectLibraryMatch(fields,value);
+  if(!match){
+   const terms=value.trim().split(/\s+/).filter(Boolean);
+   if(terms.length>=2)match=selectLibraryAllWordsMatch(fields,terms);
+  }
   if(!match)return '';
   const preview=libraryExcerpt(match,180);
-  return `<p>${preview.leading?'…':''}${preview.runs.map(run=>run.deleted?`<del>${highlight(run.text,value)}</del>`:highlight(run.text,value)).join('')}${preview.trailing?'…':''}</p>${match.kind==='notes'?'<small>Precedentes, jurisprudência ou observações</small>':''}${match.deleted?'<small>Ocorrência em trecho riscado na fonte</small>':''}`;
+  return `<p>${preview.leading?'…':''}${preview.runs.map(run=>run.deleted?`<del>${highlight(run.text,value,match.terms)}</del>`:highlight(run.text,value,match.terms)).join('')}${preview.trailing?'…':''}</p>${match.kind==='notes'?'<small>Precedentes, jurisprudência ou observações</small>':''}${match.deleted?'<small>Ocorrência em trecho riscado na fonte</small>':''}`;
  }
  function choose(article){
   if(!session)return;
