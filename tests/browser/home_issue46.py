@@ -25,19 +25,19 @@ try:
             for dark in [False,True]:
                 context=browser.new_context(viewport={'width':width,'height':height},service_workers='block',reduced_motion='reduce')
                 page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-                page.goto(base);expect(page.locator('.code-card')).to_have_count(len(catalog['collections']))
+                page.goto(base);expect(page.locator('.home-entry')).to_have_count(8)
+                assert sum(map(int,page.locator('.home-edition-stats strong').all_text_contents()))==len(catalog['collections'])
                 if dark:page.locator('#theme').click()
                 theme='dark' if dark else 'light'
                 expect(page.locator('.hero-art,.features,.history-invite')).to_have_count(0)
                 expect(page.locator('.legislative-indicator')).to_have_count(1 if catalog['recentUpdates'] else 0)
-                assert page.locator('.hero-note').bounding_box()['height']<=60
-                for selector in ['header nav a','#theme','.filters button','.search-examples button']:
+                for selector in ['header nav a','#theme','.home-tabs button','.home-consult-guide button:visible']:
                     for box in page.locator(selector).evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())'):
                         assert box['width']>=44 and box['height']>=44,(selector,box)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-                columns=page.locator('.cards').evaluate('el=>getComputedStyle(el).gridTemplateColumns.split(" ").length')
-                assert columns==(3 if width==1440 else 1),columns
-                ratios=page.locator('.hero .eyebrow,.hero-copy>p,.field-label,.search-examples button,.hero-note span,.legislative-indicator,.catalog-heading,.code-short,.code-card p,.filters button').evaluate_all(contrast)
+                columns=page.locator('.home-links').evaluate('el=>getComputedStyle(el).gridTemplateColumns.split(" ").length')
+                assert columns==(2 if width==1440 else 1),columns
+                ratios=page.locator('.home-kicker,.hero-copy>p,.home-search-label,.home-consult-guide :is(h2,p,button),.home-edition-stats span,.legislative-indicator,.home-sigla,.home-entry-name,.home-tabs button,.home-amendments').evaluate_all(contrast)
                 assert all(x['ratio']>=4.5 for x in ratios),[x for x in ratios if x['ratio']<4.5]
                 page.keyboard.press('/');expect(page.locator('#library-search')).to_be_focused()
                 page.locator('#library-search').blur()
@@ -58,20 +58,38 @@ try:
                 page.locator('[data-theme="light"]').click();expect(page.locator('[data-theme="light"]')).to_have_attribute('aria-pressed','true')
                 page.locator('[data-theme="dark"]').click();expect(page.locator('[data-theme="dark"]')).to_have_attribute('aria-pressed','true')
                 page.reload();expect(page.locator('[data-theme="dark"]')).to_have_attribute('aria-pressed','true')
-                page.locator('.settings-back').click();expect(page.locator('.code-card')).to_have_count(125)
+                page.locator('.settings-back').click();expect(page.locator('.home-entry')).to_have_count(8)
                 expect(page.locator('#app')).to_be_focused()
                 page.locator('.code-card[href="#/penal"]').click();expect(page.locator('#articles')).to_be_visible()
                 page.goto(base+'#/penal/215');expect(page.locator('#art-215')).to_be_visible()
                 page.wait_for_function("JSON.parse(localStorage.getItem('lexa-last-reading')||'null')?.codeId==='penal'")
-                page.goto(base);expect(page.locator('.resume-link')).to_have_count(1)
-                page.locator('#forget-reading').click();expect(page.locator('.resume-link')).to_have_count(0)
+                page.goto(base)
+                resume=page.get_by_role('region',name='Continuar leitura')
+                expect(resume.locator('p')).to_contain_text('Código Penal · Art. 215')
+                expect(resume.get_by_role('link',name='Retomar',exact=True)).to_have_attribute('href','#/penal/215')
+                expect(page.locator('.home-consult-guide')).to_have_count(0)
+                field=page.locator('.home-search').bounding_box();card=resume.bounding_box()
+                if width==1440:
+                    assert card['width']==360 and card['x']>field['x']+field['width']
+                    assert abs(card['y']+card['height']-field['y']-field['height'])<1
+                    expect(page.locator('.home-examples')).to_be_visible()
+                else:
+                    assert card['x']==field['x'] and card['width']==field['width'] and card['y']>field['y']+field['height']
+                    expect(page.locator('.home-examples')).to_be_hidden()
+                assert all(x['ratio']>=4.5 for x in resume.locator('h2,p,a,button').evaluate_all(contrast))
+                assert resume.locator('p').evaluate("el=>getComputedStyle(el).fontFamily.includes('Lexa Caslon')")
+                assert all(box['width']>=44 and box['height']>=44 for box in resume.locator('a,button').evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())'))
+                page.locator('#forget-reading').click();expect(resume).to_have_count(0)
+                expect(page.locator('#library-search')).to_be_focused()
+                expect(page.get_by_role('region',name='Como consultar')).to_have_count(1 if width==1440 else 0)
+                expect(page.locator('.home-examples')).to_be_hidden()
                 assert not errors,errors
                 results.append({'width':width,'theme':theme,'minimumHomeContrast':min(x['ratio'] for x in ratios),'minimumSettingsContrast':min(x['ratio'] for x in settings_ratios)})
                 context.close()
         # Deleted/blocked browser storage must not prevent catalogue or settings use.
         context=browser.new_context(service_workers='block')
         context.add_init_script("Storage.prototype.getItem=()=>{throw Error('blocked')};Storage.prototype.setItem=()=>{throw Error('blocked')}")
-        page=context.new_page();page.goto(base);expect(page.locator('.code-card')).to_have_count(125)
+        page=context.new_page();page.goto(base);expect(page.locator('.home-entry')).to_have_count(8)
         page.goto(base+'#/sobre-e-ajustes');page.locator('[data-theme="dark"]').click()
         expect(page.locator('[data-theme="dark"]')).to_have_attribute('aria-pressed','true')
         context.close();browser.close()

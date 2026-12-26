@@ -13,10 +13,13 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=chromium_executable(),args=['--no-sandbox'])
   context=browser.new_context(service_workers='block');page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-  page.goto(base);expect(page.locator('.constitution-amendments')).to_be_visible()
-  assert page.locator('.constitution-card>a').count()==2 and page.locator('a a').count()==0
+  page.goto(base)
+  constitution=page.locator('li').filter(has=page.locator('a[href="#/cf"]'))
+  home_amendments=constitution.locator(':scope > a[href="#/emendas"]')
+  expect(home_amendments).to_be_visible()
+  assert constitution.locator(':scope > a').count()==2 and page.locator('a a').count()==0
   assert not any('/data/ec-' in r['name'] for r in page.evaluate('performance.getEntriesByType("resource").map(x=>({name:x.name}))'))
-  page.locator('.constitution-amendments').click();expect(page.locator('.amendment-entry')).to_have_count(5)
+  home_amendments.click();expect(page.locator('.amendment-entry')).to_have_count(5)
   page.locator('#amendment-more').click();expect(page.locator('.amendment-entry')).to_have_count(10)
   page.locator('#amendment-search').fill('115');expect(page.locator('.amendment-entry')).to_have_count(1)
   page.locator('.amendment-entry').click();expect(page.locator('.reader-top h1')).to_have_text('Emenda Constitucional nº 115')
@@ -54,7 +57,7 @@ try:
     page.evaluate('(t)=>{localStorage.setItem("lexa-theme",t);document.documentElement.dataset.theme=t;document.documentElement.classList.toggle("dark",t==="dark")}',theme)
     for route,name in [('#','home'),('#/emendas','library'),('#/emendas/115','reader'),('#/cf/5','context')]:
      page.goto(base+route)
-     expect(page.locator('.constitution-amendments') if name=='home' else page.locator('.amendments-library') if name=='library' else page.locator('#art-1') if name=='reader' else page.locator('#art-5')).to_be_visible()
+     expect(home_amendments if name=='home' else page.locator('.amendments-library') if name=='library' else page.locator('#art-1') if name=='reader' else page.locator('#art-5')).to_be_visible()
      assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),(width,theme,name)
      if name=='library':
       ratios=page.evaluate('''()=>{const rgb=s=>s.match(/[\\d.]+/g).slice(0,3).map(Number);const lum=c=>c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);return ['.amendment-search-help','#amendment-count','.amendment-entry small'].map(s=>{const e=document.querySelector(s);let bg=e;while(getComputedStyle(bg).backgroundColor==='rgba(0, 0, 0, 0)'&&bg.parentElement)bg=bg.parentElement;const a=lum(rgb(getComputedStyle(e).color)),b=lum(rgb(getComputedStyle(bg).backgroundColor));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);});}''')

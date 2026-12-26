@@ -92,7 +92,7 @@ async function route(){
  const code=collections.find(c=>c.id===id);
  activateCollection(code?.id||null);
  const needsData=code&&!code.loaded||id==='favoritos'||id==='atualizacoes';
- if(needsData)app.innerHTML=`<section class="loading-panel"><p role="status">${code?'Carregando '+escape(code.name)+'…':id==='favoritos'?'Carregando favoritos…':'Carregando histórico…'}</p></section>`;
+ if(needsData)app.innerHTML=`<section class="loading-panel"><p role="status">${code?'Carregando '+escape(code.name)+'…':id==='favoritos'?'Carregando seus estudos…':'Carregando histórico…'}</p></section>`;
  try{
   if(id==='emendas'){
    if(!initialCatalog.amendments)throw new Error('Biblioteca de Emendas não habilitada nesta edição.');
@@ -106,8 +106,8 @@ async function route(){
   if(settings){document.title=id==='privacidade'?'Privacidade — Lexa':'Sobre e ajustes — Lexa';app.innerHTML='';const heading=document.querySelector(id==='privacidade'?'#privacy-title':'#settings-title');heading.focus({preventScroll:true});if(id==='privacidade')heading.scrollIntoView({block:'start'});else window.scrollTo(0,0);return;}
   if(id==='favoritos'){
    const renderFavorites=await getFavoritesPage();
-   const trackedKeys=[...saved,...Object.keys(notes)];
-   await loadSearchIndexes(collections.filter(code=>trackedKeys.some(key=>key.startsWith(code.id+'/'))));
+   const trackedKeys=[...saved,...Object.keys(notes),...Object.keys(marks)];
+   await loadSearchIndexes(collections.filter(code=>trackedKeys.some(key=>key.startsWith(code.id+'/')))).catch(()=>{});
    if(generation!==routeGeneration)return;
    renderFavorites(new URLSearchParams(query));return;
   }

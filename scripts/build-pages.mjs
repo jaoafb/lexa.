@@ -25,6 +25,13 @@ export async function stagePages(destination=resolve(root,'dist'),options={}) {
  const hash=createHash('sha256').update(html).update(worker);
  for(const [file,bytes] of dataFiles){await mkdir(dirname(resolve(destination,file)),{recursive:true});await writeFile(resolve(destination,file),bytes);integrity.push({file,sha256:sha256(bytes),...(roles.get(file)||(manifest.amendments&&/^data\/ec-(\d+)\./.test(file)?{role:'amendment',codeId:'ec-'+/^data\/ec-(\d+)\./.exec(file)[1]}:manifest.amendments&&/^data\/ec-(index|links)\./.test(file)?{role:'amendment-index'}:null))});hash.update(file).update(bytes);}
  for(const file of files){const bytes=await readFile(resolve(root,'public',file));hash.update(file).update(bytes);integrity.push({file,sha256:sha256(bytes)});await writeFile(resolve(destination,file),bytes);}
+ await mkdir(resolve(destination,'fonts'));
+ for(const name of ['dm-sans','libre-caslon-display']){
+  const file=`fonts/${name}.woff2`,bytes=await readFile(resolve(root,'public',file));
+  hash.update(file).update(bytes);integrity.push({file,sha256:sha256(bytes)});
+  await writeFile(resolve(destination,file),bytes);
+  await cp(resolve(root,`public/fonts/${name}-OFL.txt`),resolve(destination,`fonts/${name}-OFL.txt`));
+ }
  await writeFile(resolve(destination,'sw.js'),worker.replace('__LEXA_VERSION__',hash.digest('hex')).replace('__LEXA_INTEGRITY_MANIFEST__',JSON.stringify(integrity)).replace('__LEXA_COLLECTION_FILES__',JSON.stringify(manifest.collections.map(code=>({id:code.id,name:code.name,file:code.file,search:code.search.file})))));
  await writeFile(resolve(destination,'.nojekyll'),'');
  for(const {pdf} of documents){

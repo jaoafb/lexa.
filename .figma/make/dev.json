@@ -1,0 +1,7 @@
+{
+  "restartOn": [
+    "src/**",
+    "public/**",
+    "scripts/{build,build-pages,server,amendments,previous-wordings-release,recent-updates}.mjs"
+  ]
+}

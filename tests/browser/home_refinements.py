@@ -15,7 +15,7 @@ try:
   for width,height in [(1366,768),(375,812),(320,700)]:
    context=browser.new_context(viewport={'width':width,'height':height},service_workers='block');page=context.new_page();requested=[]
    page.on('pageerror',lambda error:errors.append(str(error)));page.on('request',lambda request:requested.append(request.url))
-   page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(125)
+   page.goto(base);expect(page.locator('#cards .home-entry')).to_have_count(8)
    assert not [url for url in requested if '/data/' in url]
    expect(page.locator('.legislative-indicator')).to_have_count(1 if recent else 0)
    for query,code,article in [('Art. 5 CF','cf','5'),('Art. 186 CC','civil','186'),('SV 13','sv','13')]:
@@ -24,7 +24,7 @@ try:
     assert page.locator('#cards a').count()==0
     assert page.locator('#text-results a').count()==0
     assert link.locator('small').inner_text()
-    for _ in range(4):page.keyboard.press('Tab')
+    for _ in range(page.locator('.home-hero [data-example]:visible,.home-hero .resume-link:visible,#forget-reading:visible').count()+1):page.keyboard.press('Tab')
     expect(link).to_be_focused()
     page.keyboard.press('Enter');expect(page.locator('#art-'+article)).to_be_visible()
     page.goto(base)
@@ -34,10 +34,14 @@ try:
    page.locator('#library-search').fill('art. 5º');expect(page.locator('#quick-reference a')).to_have_count(114)
    hrefs=page.locator('#quick-reference a').evaluate_all('(links)=>links.map(link=>link.getAttribute("href"))')
    assert len(set(hrefs))==len(hrefs);assert page.locator('#cards a').count()==0
+   page.locator('#library-search').fill('')
+   page.get_by_role('tab',name='Súmulas e OJs',exact=True).click()
    page.locator('#library-search').fill('dignidade');expect(page.locator('.text-result-group')).to_have_count(34)
    expect(page.locator('#library-results')).to_contain_text('99 entradas')
    assert page.locator('#quick-reference').is_hidden()
-   page.locator('#library-search').fill('');expect(page.locator('#cards .code-card')).to_have_count(125)
+   page.locator('#library-search').fill('')
+   expect(page.get_by_role('tab',name='Súmulas e OJs',exact=True)).to_have_attribute('aria-selected','true')
+   page.get_by_role('tab',name='Atalhos',exact=True).click();expect(page.locator('#cards .home-entry')).to_have_count(8)
    page.locator('#library-search').fill('Art. 186 CC');expect(page.locator('#quick-reference a')).to_have_count(1)
    page.screenshot(path=artifact_path(f'lexa-ux2-reference-{width}.png'))
    if recent:

@@ -7,11 +7,11 @@ import {createHash} from 'node:crypto';
 import {stagePages} from '../../scripts/build-pages.mjs';
 import {collections} from '../../src/data.js';
 
-test('pacote publicado inclui HTML, ícones e PDFs íntegros',async()=>{
+test('pacote publicado inclui HTML, ícones, fontes e PDFs íntegros',async()=>{
  const output=await mkdtemp(join(tmpdir(),'lexa-pages-'));
  try{
   await stagePages(output);
-  assert.deepEqual((await readdir(output)).sort(),['.nojekyll','app','apple-touch-icon.png','catalog.json','data','favicon.ico','favicon.svg','icon-192.png','icon-512.png','icon-maskable-512.png','index.html','manifest.webmanifest','sources','sw.js']);
+  assert.deepEqual((await readdir(output)).sort(),['.nojekyll','app','apple-touch-icon.png','catalog.json','data','favicon.ico','favicon.svg','fonts','icon-192.png','icon-512.png','icon-maskable-512.png','index.html','manifest.webmanifest','sources','sw.js']);
   const archive=JSON.parse(await readFile(new URL('../../sources/manifest.json',import.meta.url),'utf8'));
   const sumulas=JSON.parse(await readFile(new URL('../../sources/sumulas-manifest.json',import.meta.url),'utf8'));
   assert.equal((await readdir(join(output,'sources'))).length,Object.keys(archive).length+1);
@@ -53,6 +53,11 @@ test('pacote publicado inclui HTML, ícones e PDFs íntegros',async()=>{
    }
   }
   const integrity=JSON.parse(worker.match(/const INTEGRITY = ([^;]+);/)[1]);
+  for(const name of ['dm-sans','libre-caslon-display']){
+   assert.ok(html.includes(`./fonts/${name}.woff2`));
+   assert.ok(integrity.some(spec=>spec.file===`fonts/${name}.woff2`));
+   assert.match(await readFile(join(output,`fonts/${name}-OFL.txt`),'utf8'),/SIL OPEN FONT LICENSE/);
+  }
   for(const spec of integrity)assert.equal(createHash('sha256').update(await readFile(join(output,spec.file))).digest('hex'),spec.sha256);
   const namespace=(await readdir(join(output,'app')))[0];
   for(const file of await readdir(join(output,'app',namespace))){

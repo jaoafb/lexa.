@@ -28,18 +28,22 @@ try:
    for dark in [False,True]:
     context=browser.new_context(viewport={'width':width,'height':844 if width<700 else 900},service_workers='block',reduced_motion='reduce');page=context.new_page();page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(base);page.evaluate('dark=>{localStorage.setItem("lexa-saved",JSON.stringify(["cf/1","cf/5","civil/186","sv/13"]));localStorage.setItem("lexa-theme",dark?"dark":"light")}',dark);page.reload();page.goto(base+'#/favoritos')
-    expect(page.locator('.favorite-group')).to_have_count(3);expect(page.locator('#favorites-count')).to_have_text('4 favoritos');check_overflow(page)
-    for button in page.locator('[data-remove-favorite]').all():assert button.bounding_box()['height']>=44
+    expect(page.get_by_role('heading',level=1)).to_have_text('Meus estudos')
+    expect(page.get_by_role('link',name='Meus estudos')).to_have_attribute('aria-current','page')
+    expect(page.locator('.favorites-privacy')).to_have_text('Seus estudos ficam salvos apenas neste navegador.')
+    expect(page.locator('.favorite-group')).to_have_count(3);expect(page.locator('#favorites-count')).to_have_text('4 artigos ou súmulas na seleção');check_overflow(page)
+    for button in page.locator('.favorites-page :is(button,select,input,a):visible').all():
+     box=button.bounding_box();assert box['height']>=44 and box['width']>=44,(width,box,button.inner_text())
     page.screenshot(path=artifact_path(f'favorites-editorial-{width}-{"dark" if dark else "light"}.png'))
-    for selector in ['.favorites-privacy','.favorite-group-label','.favorite-entry p']:
+    for selector in ['.favorites-privacy','.study-sigla','.study-saved','.study-entry-actions button']:
      for item in page.locator(selector).all():
-      colors=item.evaluate('el=>({text:getComputedStyle(el).color,bg:getComputedStyle(document.body).backgroundColor})');assert contrast(colors['text'],colors['bg'])>=4.5,colors
-    search=page.locator('#favorites-search');search.fill('Art. 186 CC');expect(page.locator('#favorites-count')).to_have_text('1 favorito encontrado')
+      colors=item.evaluate('el=>{const text=getComputedStyle(el).color;while(el&&getComputedStyle(el).backgroundColor==="rgba(0, 0, 0, 0)")el=el.parentElement;return {text,bg:getComputedStyle(el).backgroundColor}}');assert contrast(colors['text'],colors['bg'])>=4.5,colors
+    search=page.locator('#favorites-search');search.fill('Art. 186 CC');expect(page.locator('#favorites-count')).to_have_text('1 artigo ou súmula na seleção')
     page.locator('.favorite-link').click();expect(page.locator('#art-186')).to_be_visible();page.reload();expect(page.locator('#art-186')).to_be_visible();page.go_back();expect(page.locator('#favorites-search')).to_have_value('Art. 186 CC');expect(page.locator('.favorite-link')).to_have_count(1)
     search=page.locator('#favorites-search');search.fill('');page.locator('[data-remove-favorite="civil/186"]').click();expect(page.locator('.favorite-link[href="#/civil/186"]')).to_have_count(0);expect(page.locator('#favorites-undo')).to_be_visible()
     page.locator('#favorites-undo').focus();page.keyboard.press('Enter');expect(page.locator('.favorite-link[href="#/civil/186"]')).to_have_count(1);assert page.evaluate('JSON.parse(localStorage.getItem("lexa-saved")).includes("civil/186")')
     page.reload();expect(page.locator('.favorite-link[href="#/civil/186"]')).to_have_count(1)
-    search=page.locator('#favorites-search');search.fill('naoexiste');expect(page.locator('.favorites-empty')).to_contain_text('Nenhum favorito encontrado');search.fill('')
+    search=page.locator('#favorites-search');search.fill('naoexiste');expect(page.locator('.favorites-empty')).to_contain_text('Nenhum resultado');page.get_by_role('button',name='Limpar busca e filtros').click();expect(search).to_be_focused()
     page.goto(base+'#/atualizacoes');expect(page.locator('.update-event')).to_have_count(12)
     first_visible=page.locator('.update-event').first;first_visible.locator(':scope>summary').click()
     first_visible.evaluate('el=>el.dataset.identityTest="preserved"')
@@ -78,7 +82,7 @@ try:
     context.close()
   context=browser.new_context(service_workers='block');page=context.new_page();page.goto(base);page.evaluate('localStorage.setItem("lexa-saved",JSON.stringify(["unknown/1","cf/99999","sv/9"]))');page.reload();page.goto(base+'#/favoritos');expect(page.locator('.favorite-status').filter(has_text='Indisponível')).to_have_count(2);expect(page.locator('.favorite-status').filter(has_text='Cancelada')).to_have_count(1)
   while page.locator('[data-remove-favorite]').count():page.locator('[data-remove-favorite]').first.click()
-  expect(page.locator('.favorites-empty')).to_contain_text('Nenhum favorito salvo');expect(page.locator('#favorites-search')).to_be_hidden();page.locator('#favorites-undo').click();expect(page.locator('[data-remove-favorite]')).to_have_count(1);context.close()
+  expect(page.locator('.favorites-empty')).to_contain_text('Nenhum estudo salvo');expect(page.locator('#favorites-search')).to_be_visible();page.locator('#favorites-undo').click();expect(page.locator('[data-remove-favorite]')).to_have_count(1);context.close()
   # Cached history is still available after losing connection and reloading.
   context=browser.new_context();page=context.new_page();page.goto(base);page.wait_for_function('navigator.serviceWorker.controller');page.goto(base+'#/atualizacoes');expect(page.locator('.update-event')).to_have_count(12)
   context.set_offline(True);page.reload();expect(page.locator('.update-event')).to_have_count(12);page.locator('.update-event>summary').first.click();check_overflow(page);context.close()

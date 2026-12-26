@@ -138,7 +138,8 @@ class Probe:
 
 
 def library_ready(page, count):
-    page.wait_for_function('count=>document.querySelectorAll("#cards .code-card").length===count', arg=count)
+    page.wait_for_function('''count=>document.querySelectorAll('#cards .home-entry').length===8 &&
+        [...document.querySelectorAll('.home-edition-stats strong')].reduce((sum,el)=>sum+Number(el.textContent),0)===count''', arg=count)
 
 
 def search_ready(page, query, group_count):

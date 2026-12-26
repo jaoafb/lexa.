@@ -27,7 +27,9 @@ try:
   page.locator('.text-result[href="#/cf/1?q=dignidade"]').click();expect(page.locator('#art-1 mark')).to_have_count(1)
   assert page.locator('#article-search').input_value()=='dignidade'
   page.locator('.reader-top .back').click();expect(search).to_have_value('dignidade')
-  page.get_by_role('button',name='Penal',exact=True).click();expect(page.locator('.text-result-group')).to_have_count(7)
+  filter_area=page.get_by_label('Filtrar resultados por área')
+  expect(filter_area).to_have_value('Todas as áreas')
+  filter_area.select_option('Penal');expect(page.locator('.text-result-group')).to_have_count(7)
   assert page.locator('#search-group-penal').count()==1
   search.fill('Art. 60 CF');expect(page.locator('#quick-reference a')).to_have_attribute('href','#/cf/60')
   assert page.locator('.text-result-group').count()==0

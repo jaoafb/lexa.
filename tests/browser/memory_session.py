@@ -27,7 +27,7 @@ try:
    snapshots.append({'point':'after_round_'+str(turn+1),'heap_bytes':probe.heap(),'loaded':app_evaluate(page,'collections.filter(c=>c.loaded).length')})
   page.evaluate("localStorage.setItem('lexa-saved',JSON.stringify(['civil/186','cf/60','sv/13']))")
   page.reload();reader_ready(page);page.goto(base+'#/favoritos')
-  expect(page.locator('#favorites-count')).to_have_text('3 favoritos')
+ expect(page.locator('#favorites-count')).to_have_text('3 artigos ou súmulas na seleção')
   page.locator('.favorite-link[href="#/civil/186"]').click();expect(page.locator('#art-186')).to_be_visible()
   assert page.evaluate("JSON.parse(localStorage.getItem('lexa-saved')).includes('civil/186')")
   if not args.before:assert app_evaluate(page,'collections.filter(c=>c.loaded).length')<=3

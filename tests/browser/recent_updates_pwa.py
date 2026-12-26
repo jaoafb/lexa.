@@ -24,10 +24,10 @@ with tempfile.TemporaryDirectory() as directory:
    browser=p.chromium.launch(executable_path=chromium_executable(),args=['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server']);context=browser.new_context();page=context.new_page();page.set_default_timeout(30000);errors=[]
    page.on('pageerror',lambda error:errors.append(str(error)))
    base=f'http://127.0.0.1:{server.server_port}/'
-   page.goto(base);expect(page.locator('#cards .code-card')).to_have_count(125)
+   page.goto(base);expect(page.locator('#cards .home-entry')).to_have_count(8)
    expect(page.locator('.legislative-indicator')).to_have_count(0)
    expect(page.locator('.legislative-indicator')).to_have_count(0)
-   expect(page.locator('.hero-note')).not_to_contain_text('Alterações registradas')
+   expect(page.locator('.home-library-heading')).not_to_contain_text('Alterações registradas')
    page.wait_for_function("navigator.serviceWorker.controller && document.querySelector('#pwa-status').dataset.offlineMode==='partial'")
    page.goto(base+'#/sobre-e-ajustes');page.locator('.pwa-help').evaluate('(element)=>element.open=true');page.locator('#pwa-cache-all').click()
    expect(page.locator('#pwa-status')).to_have_attribute('data-offline-mode','full',timeout=90000)

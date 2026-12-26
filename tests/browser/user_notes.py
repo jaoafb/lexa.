@@ -6,7 +6,7 @@ import json
 import threading
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 from support import chromium_executable
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,7 +24,7 @@ def assert_no_overflow(page, label):
 
 def set_theme(page, dark):
     page.evaluate(
-        '(d) => { document.documentElement.dataset.theme = d ? "dark" : "light"; }',
+        '(d) => { document.documentElement.classList.toggle("dark", d); }',
         dark,
     )
 
@@ -119,20 +119,20 @@ def main():
             page.locator('[data-fav-filter="all"]').click()
 
             # Tag filter bar & inline tag editor on favorited Art. 1
-            page.wait_for_selector('#favorites-tag-filters:not([hidden])')
-            page.locator('#favorites-tag-filters [data-tag-filter="oab"]').click()
+            tag_filter = page.locator('#favorites-tag')
+            tag_filter.select_option('oab')
             assert page.locator('.favorite-entry').count() == 1
-            page.locator('#favorites-tag-filters [data-tag-filter=""]').click()
+            tag_filter.select_option('')
             assert page.locator('.favorite-entry').count() == 2
 
             page.locator('[data-edit-tags="cf/1"]').click()
             page.locator('[data-tags-input="cf/1"]').fill('OAB, Revisão')
             page.locator('[data-save-tags="cf/1"]').click()
-            page.locator('#favorites-tag-filters [data-tag-filter="oab"]').click()
+            tag_filter.select_option('oab')
             assert page.locator('.favorite-entry').count() == 2
-            page.locator('#favorites-tag-filters [data-tag-filter="revisao"]').click()
+            tag_filter.select_option('revisao')
             assert page.locator('.favorite-entry').count() == 1
-            page.locator('#favorites-tag-filters [data-tag-filter=""]').click()
+            tag_filter.select_option('')
 
             # 4. Export backup JSON and verify schema v2
             with page.expect_download() as dl_info:
@@ -154,6 +154,7 @@ def main():
                     'app': 'lexa',
                     'exportedAt': '2026-12-22T12:00:00.000Z',
                     'saved': ['cf/6'],
+                    'marks': {'cpp/1': [{'id': 'imp-mark', 'pIndex': 0, 'start': 0, 'end': 3, 'style': 'highlight'}]},
                     'notes': {
                         'cf/5': [{
                             'id': 'imp-1',
@@ -167,6 +168,12 @@ def main():
                 page.locator('#backup-file').set_input_files(str(incoming_path))
                 page.wait_for_function("document.querySelector('#backup-status').textContent.includes('Backup importado')")
                 assert page.locator('.favorite-note-preview').count() == 3
+                page.get_by_role('button', name='Grifos', exact=True).click()
+                page.locator('#favorites-code').select_option('cpp')
+                assert page.locator('.favorite-entry').count() == 1
+                assert page.locator('.favorite-link').inner_text().startswith('Art. 1')
+                page.locator('#favorites-code').select_option('')
+                page.get_by_role('button', name='Tudo', exact=True).click()
 
                 # Reject invalid backup cleanly
                 bad_path = Path(tmp) / 'bad.json'
@@ -174,10 +181,10 @@ def main():
                 page.locator('#backup-file').set_input_files(str(bad_path))
                 page.wait_for_function("document.querySelector('#backup-status').textContent.includes('não reconhecido')")
 
-            # 6. Remove notes and undo restores all 3 notes
-            page.locator('[data-remove-note="cf/5"]').click()
+            # 6. Remove one note without affecting the others, then undo.
+            page.locator('[data-remove-note="imp-1"]').click()
             page.wait_for_selector('#favorites-undo')
-            assert page.locator('.favorite-note-preview').count() == 0
+            assert page.locator('.favorite-note-preview').count() == 2
             page.locator('#favorites-undo').click()
             assert page.locator('.favorite-note-preview').count() == 3
 
@@ -283,6 +290,39 @@ def main():
             cc15_link.click()
             page.wait_for_function("location.hash.includes('/civil/15')")
             page.wait_for_selector('#art-15')
+
+            # A single article card combines the existing star, notes, and both mark styles.
+            page.goto(base + '/#/civil/2')
+            page.locator('#art-2 [data-save="2"]').click()
+            page.goto(base + '/#/favoritos')
+            civil_study = page.locator('[data-study-key="civil/2"]')
+            expect(civil_study).to_have_count(1)
+            expect(civil_study.locator('.study-saved')).to_contain_text('Favorito')
+            expect(civil_study.locator('.study-mark')).to_have_count(2)
+            note = civil_study.locator('.favorite-note-preview').first
+            note.get_by_role('button', name='Editar nota:', exact=False).click()
+            long_note = 'Exemplo de anotação de estudo. ' * 15 + 'Termo para revisar depois.'
+            note.get_by_role('textbox', name='Nota', exact=True).fill(long_note)
+            note.get_by_role('button', name='Salvar nota').click()
+            expect(note.locator('p')).not_to_contain_text('Termo para revisar depois.')
+            note.get_by_role('button', name='Expandir nota').click()
+            expect(note.locator('p')).to_contain_text('Termo para revisar depois.')
+            page.locator('#favorites-search').fill('Termo para revisar depois')
+            expect(page.locator('.favorite-entry')).to_have_count(1)
+            note.get_by_role('link', name='Ir ao trecho').click()
+            expect(page.locator('#art-2 .user-mark-note').first).to_be_focused()
+            page.go_back()
+            expect(page.locator('#favorites-search')).to_have_value('Termo para revisar depois')
+            page.locator('#favorites-search').fill('')
+            highlight = civil_study.locator('.study-mark').filter(has_text='nascimento com vida')
+            highlight.get_by_role('link', name='Ir ao trecho').click()
+            expect(page.locator('#art-2 .user-mark-highlight').first).to_be_focused()
+            page.go_back()
+            highlight.get_by_role('button', name='Remover grifo').click()
+            expect(civil_study.locator('.study-mark')).to_have_count(1)
+            expect(civil_study.locator('.favorite-note-preview')).to_have_count(2)
+            page.locator('#favorites-undo').click()
+            expect(civil_study.locator('.study-mark')).to_have_count(2)
 
             # 7. Mobile 320px light/dark overflow check
             page.set_viewport_size({'width': 320, 'height': 700})

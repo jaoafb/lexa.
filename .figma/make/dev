@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+: "${PORT:?Figma Make must provide PORT}"
+# Keep the served files outside dist/, which the production build recreates.
+LEXA_SERVE_DIR=$(mktemp -d /tmp/lexa-make-dev.XXXXXXXX)
+export LEXA_SERVE_DIR
+export LEXA_LOCAL_PREVIEW=0
+node --input-type=module -e 'import { stagePages } from "./scripts/build-pages.mjs"; await stagePages(process.env.LEXA_SERVE_DIR);'
+exec node scripts/server.mjs
