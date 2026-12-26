@@ -239,7 +239,7 @@
     "identity": "8.906",
     "last_article": 87,
     "min_characters": 50000,
-    "daily_camara": false
+    "daily_camara": true
   },
   {
     "id": "cidade",
@@ -415,7 +415,7 @@
     "identity": "13.709",
     "last_article": 65,
     "min_characters": 53153,
-    "daily_camara": false
+    "daily_camara": true
   },
   {
     "id": "registros-publicos",
@@ -573,7 +573,7 @@
     "identity": "9.099",
     "last_article": 97,
     "min_characters": 20512,
-    "daily_camara": false
+    "daily_camara": true
   },
   {
     "id": "contravencoes",
