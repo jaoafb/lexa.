@@ -9,7 +9,8 @@ ARTICLE_IDENTIFIER = re.compile(
     r'((?:[-–][A-Z]{1,2}(?=[.\s:\-–]))*)\s*[.:-]?\s*'
 )
 ARTICLE_RANGE = re.compile(
-    r'^Arts?\.\s*(\d+(?:\.\d{3})*)(?:\s*[º°o])?\.?\s+a\s+'
+    r'^Arts?\.\s*(\d+(?:\.\d{3})*)(?:\s*[º°o])?\.?'
+    r'(?:\s+a\s+|\s+e\s+(?=\d+(?:\.\d{3})*(?:\s*[º°o])?\.?\s*(?:\(|$|[-–—]|Revogad|Vetad|Suprimid)))'
     r'(\d+(?:\.\d{3})*)(?:\s*[º°o])?\.?\s*',
     re.I,
 )
@@ -28,7 +29,7 @@ def tidy(text):
 
 class OfficialHTML(HTMLParser):
     """Extract visible paragraphs and deletion marks without running HTML."""
-    boundaries = {'p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'tr', 'br'}
+    boundaries = {'p', 'div', 'dir', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'tr', 'br'}
     hidden = {'head', 'script', 'style', 'noscript', 'svg'}
     void = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
 

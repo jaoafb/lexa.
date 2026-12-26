@@ -5,8 +5,12 @@ on corrupt snapshots, incomplete coverage, unsupported deletion CSS or orphaned
 normative paragraphs. Stable output: unchanged snapshots yield identical files.
 """
 from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+try:
+    SAO_PAULO = ZoneInfo('America/Sao_Paulo')
+except ZoneInfoNotFoundError:
+    SAO_PAULO = timezone(timedelta(hours=-3))
 import argparse
 import copy
 import hashlib
@@ -39,7 +43,7 @@ def convert(spec, snapshot, *, allowed_hosts=None):
     date = datetime.fromisoformat(snapshot['captured_at'])
     if date.tzinfo is None:
         raise ValueError('Data de coleta sem fuso horário')
-    label_date = date.astimezone(ZoneInfo('America/Sao_Paulo')).strftime('%d/%m/%Y')
+    label_date = date.astimezone(SAO_PAULO).strftime('%d/%m/%Y')
     blocks = document['blocks']
     articles, sections, introductions = [], [], []
     scope, high_water = 'main', 0

@@ -13,8 +13,8 @@ UNIT_PREFIX = re.compile(
     r'^(?P<marker>§\s*[0-9]+[º°]?|Parágrafo único|[IVXLCDM]+(?=\s*[-–—]))\s*[.\-–—]?\s*'
 )
 NUMBER_RANGE = re.compile(
-    r'^Arts?\.\s*[0-9]+(?:\.[0-9]{3})*(?:\s*[º°o])?\.?\s+a\s+'
-    r'[0-9]+(?:\.[0-9]{3})*(?:\s*[º°o])?\.?\s+',
+    r'^Arts?\.\s*[0-9]+(?:\.[0-9]{3})*(?:\s*[º°o])?\.?\s+(?:a|e)\s+'
+    r'[0-9]+(?:\.[0-9]{3})*(?:\s*[º°o])?\.?\s*',
     re.I,
 )
 STATUS = re.compile(
@@ -42,6 +42,86 @@ EDITORIAL_NOTE = re.compile(
 STATUS_CHANGE = re.compile(r'\b(?:revogad[oa]s?|suprimid[oa]s?|vetad[oa]s?)\b', re.I)
 ENDED_TERM_NOTE = re.compile(r'^(?:\(Vigência encerrada\)|Vigência encerrada)$', re.I)
 VETO_NOTE = re.compile(r'^\(Vetad[oa] na (?P<reference>Lei\b[^()]+)\)$', re.I)
+
+DIAGNOSTIC_CATEGORIES = (
+    'substantive_legal',
+    'editorial_formatting',
+    'historical',
+    'structural',
+    'extraction_inconsistency',
+    'human_review_required',
+)
+_EDITORIAL_NOTE_ANYWHERE = re.compile(
+    r'\([^)]*(?:Redação dada|Incluíd[oa]|Acrescid[oa]|Revogad[oa]|Vetad[oa]|Vide\b|Vigência|Produção de efeito|Renumerad[oa])[^)]*\)',
+    re.I,
+)
+
+
+def _live_version_text(version):
+    if not version:
+        return ''
+    parts = [version['title']] if version.get('title') else []
+    for paragraph in version.get('paragraphs', []):
+        text = ''.join(run['text'] for run in paragraph['runs'] if not run['deleted']).strip()
+        if text:
+            parts.append(text)
+    return '\n'.join(parts)
+
+
+def _normalize_editorial_text(text):
+    text = _EDITORIAL_NOTE_ANYWHERE.sub('', text)
+    text = re.sub(r'[º°ª]', '', text)
+    text = re.sub(r'\s+', ' ', text).strip().casefold()
+    text = re.sub(r'[^\w\s]', '', text)
+    return text
+
+
+def _is_status_only_version(version):
+    if not version:
+        return False
+    active, _, _ = comparison_signatures(version)
+    paragraphs = active[1] if active else ()
+    return (
+        len(paragraphs) == 1
+        and len(paragraphs[0]) == 2
+        and paragraphs[0][1].startswith('status:')
+    )
+
+
+def classify_diagnostic_category(difference):
+    kind = difference.get('kind')
+    if kind in ('published_future_effect', 'published_text_pending_review'):
+        return 'substantive_legal'
+    if difference.get('conflictingStatusReference'):
+        return 'substantive_legal'
+    if kind in ('historical_difference', 'retained_history', 'documentary_veto'):
+        return 'historical'
+    if kind in ('editorial_representation', 'range_representation'):
+        return 'editorial_formatting'
+    if kind == 'unmatched':
+        return 'substantive_legal' if difference.get('before') is None else 'human_review_required'
+    if kind == 'text_review':
+        before, after = difference.get('before'), difference.get('after')
+        if _is_status_only_version(before) != _is_status_only_version(after):
+            return 'substantive_legal'
+        before_text = _live_version_text(before)
+        after_text = _live_version_text(after)
+        if before_text != after_text and ''.join(before_text.split()) == ''.join(after_text.split()):
+            return 'extraction_inconsistency'
+        if _normalize_editorial_text(before_text) == _normalize_editorial_text(after_text):
+            return 'editorial_formatting'
+        return 'human_review_required'
+    return 'human_review_required'
+
+
+def summarize_diagnostics(differences, structure_differs=False):
+    counts = {category: 0 for category in DIAGNOSTIC_CATEGORIES}
+    for difference in differences:
+        category = classify_diagnostic_category(difference)
+        counts[category] = counts.get(category, 0) + 1
+    if structure_differs:
+        counts['structural'] = 1
+    return counts
 
 
 def citation_evidence(reference):
