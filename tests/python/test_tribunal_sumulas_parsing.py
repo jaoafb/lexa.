@@ -1,0 +1,44 @@
+import unittest
+from import_tribunal_sumulas import group_tst_entries, split_stj_revision
+
+
+class TribunalParsingTests(unittest.TestCase):
+    def test_excluded_families_and_sections_end_entries(self):
+        result = group_tst_entries([
+            'SUM-463 Título', 'Texto da súmula.',
+            'Orientação Jurisprudencial', 'do', 'Tribunal Superior do Trabalho',
+            'Tribunal Pleno/Órgão Especial', 'OJ-TP/OE-1 Outro título', 'Outra OJ.',
+            'OJ-SDI1-1 Primeiro título', 'Texto SBDI.',
+            'OJ-SDI1T-79 Transitória', 'Texto transitório.',
+            'Orientação Jurisprudencial', 'do', 'Tribunal Superior do Trabalho', 'SBDI-II',
+            'OJ-SDI2-158 Outro título', 'Texto SBDI-II.',
+            'Orientação Jurisprudencial', 'do', 'Tribunal Superior do Trabalho', 'SDC',
+            'OJ-SDC-38 Última OJ', 'Texto da OJ.',
+            'Precedentes Normativos', 'SDC', 'PN-1 Outro precedente', 'Texto PN.',
+            'Índice Remissivo', 'SUM-463 Índice', 'Não incorporar.',
+        ])
+        for family, expected in [('SUM', 'Texto da súmula.'), ('OJ-SDI1', 'Texto SBDI.'),
+                                 ('OJ-SDI1T', 'Texto transitório.'), ('OJ-SDI2', 'Texto SBDI-II.'),
+                                 ('OJ-SDC', 'Texto da OJ.')]:
+            self.assertEqual(len(result[family]), 1)
+            self.assertEqual(result[family][0]['enun_lines'], [expected])
+        self.assertNotIn('PN', result)
+        self.assertNotIn('OJ-TP/OE', result)
+
+    def test_history_preserved_until_next_document(self):
+        result = group_tst_entries(['SUM-10 Título', 'Enunciado.', 'Histórico: Nota 0']
+                                   + [f'Nota {i}' for i in range(1, 15)]
+                                   + ['OJ-TP/OE-1 Fora de escopo', 'Não incorporar.'])
+        self.assertEqual(result['SUM'][0]['hist_lines'], [f'Nota {i}' for i in range(15)])
+
+    def test_stj_explicit_editorial_revision_is_separate(self):
+        variants = [
+            'SÚMULA REVISADA: Nota. REDAÇÃO ANTERIOR: Texto antigo.',
+            'A Terceira Seção, na sessão ordinária de data, deliberou pela ALTERAÇÃO do enunciado. REDAÇÃO ANTERIOR (decisão): Texto anterior.',
+            '(*) . (*) - Nota da sessão. REDAÇÃO ANTERIOR: Texto anterior.',
+        ]
+        for note in variants:
+            with self.subTest(note=note):
+                self.assertEqual(split_stj_revision('Enunciado vigente. ' + note), ('Enunciado vigente.', note))
+        literal = 'Aplica-se a redação anterior à lei citada.'
+        self.assertEqual(split_stj_revision(literal), (literal, ''))
