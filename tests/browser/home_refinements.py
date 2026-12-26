@@ -24,7 +24,7 @@ try:
     assert page.locator('#cards a').count()==0
     assert page.locator('#text-results a').count()==0
     assert link.locator('small').inner_text()
-    for _ in range(4):page.keyboard.press('Tab')
+    for _ in range(page.locator('.home-hero [data-example]:visible,.home-hero .resume-link:visible,#forget-reading:visible').count()+1):page.keyboard.press('Tab')
     expect(link).to_be_focused()
     page.keyboard.press('Enter');expect(page.locator('#art-'+article)).to_be_visible()
     page.goto(base)

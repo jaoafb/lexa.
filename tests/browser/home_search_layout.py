@@ -34,12 +34,24 @@ try:
                 expect(page.locator('.home-entry')).to_have_count(8)
                 navigation_state(page, '#')
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
-                boxes = page.locator('header nav>a,header nav>button,.home-examples button,.home-tabs button').evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())')
+                boxes = page.locator('header nav>a,header nav>button,.home-consult-guide button:visible,.home-tabs button').evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())')
                 for box in boxes:
                     assert box['height'] >= 44 and box['width'] >= 44, (width, box)
                 assert page.locator('header nav>a,header nav>button').evaluate_all('(els)=>els.every(el=>el.scrollWidth<=el.clientWidth+1)'), width
                 field = page.locator('.home-search').bounding_box()
                 assert field['width'] <= width-32 and field['width'] > 200, (width, field)
+                guide = page.get_by_role('region', name='Como consultar')
+                expect(page.locator('.home-examples')).to_be_hidden()
+                expect(page.locator('.resume-reading')).to_have_count(0)
+                if width > 720:
+                    expect(guide).to_contain_text('Referência exata: Art. 5 CF ou SV 13')
+                    expect(guide).to_contain_text('Expressão no texto: dignidade')
+                    card = guide.bounding_box()
+                    assert card['x'] > field['x'] + field['width']
+                    assert abs(card['y'] + card['height'] - field['y'] - field['height']) < 1
+                    if width >= 1200: assert card['width'] == 360
+                else:
+                    expect(guide).to_have_count(0)
                 expect(page.locator('.hero-ornament')).to_have_count(0)
                 assert page.locator('.home-edition-stats').bounding_box()['y'] < page.locator('.home-library').bounding_box()['y']
                 page.keyboard.press('/')
@@ -49,8 +61,10 @@ try:
                 page.mouse.move(width-1, 0)
                 page.screenshot(path=artifact_path(f'home-search-{width}-{"dark" if dark else "light"}.png'))
                 # Reference search and keyboard submission retain their original route.
-                page.get_by_role('button', name='Art. 5 CF', exact=True).focus()
-                page.keyboard.press('Enter')
+                if width > 720:
+                    guide.get_by_role('button', name='Art. 5 CF', exact=True).press('Enter')
+                else:
+                    page.locator('#library-search').fill('Art. 5 CF')
                 expect(page.locator('#library-search')).to_have_value('Art. 5 CF')
                 expect(page.locator('#quick-reference a')).to_have_attribute('href', '#/cf/5')
                 page.locator('#library-search').press('Enter')
