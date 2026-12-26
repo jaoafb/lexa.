@@ -17,7 +17,7 @@ from camara_sources import (
     publication_392_d, publication_kind, references_392_d,
 )
 from check_official_sources import ADCT, ROOT, fingerprint, parse_html, validate
-from import_official import article_version, convert, load_js, version_signature
+from import_official import article_version, convert, digest, load_js, version_signature
 from official_http import ALLOWED_HOSTS, SourceFetchError, download_once, public_url
 from review_constitution import PREVIEW_CHOICES, preview_choice
 
@@ -172,7 +172,21 @@ def probe(spec, current, provider, checked_at, downloader=download_once, *, cons
                        for scope, resource in zip(('main', 'adct'), resources, strict=True)},
         )
         constitution_preview.write_text(json.dumps(candidate, ensure_ascii=False) + '\n', encoding='utf-8')
+    official_article_digests = {
+        article['id']: digest({
+            'scope': article['scope'],
+            'rangeEnd': article.get('rangeEnd'),
+            'version': article_version(article),
+        })
+        for article in candidate['articles']
+    }
+    official_structure_sha256 = digest({
+        'sections': candidate['sections'],
+        'introductions': candidate['introductions'],
+    })
     return {**result, 'status': status, 'semanticSha256': snapshot['semantic_sha256'],
+            'officialArticleDigests': official_article_digests,
+            'officialStructureSha256': official_structure_sha256,
             'differences': differences,
             'structureDiffers': structure_differs}
 

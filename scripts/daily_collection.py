@@ -8,9 +8,9 @@ from pathlib import Path
 from camara_comparison import DIAGNOSTIC_CATEGORIES, summarize_diagnostics
 from camara_sources import CAMARA_IDS
 from collection_transport import EvidenceTransport
-from import_official import digest
 from pilot_official_sources import ROOT, load_js, probe
 
+BASELINE_SCHEMA_VERSION = 2
 EXTRACTION_FAILURE_STATUSES = {
     'invalid_document', 'conversion_failed', 'comparison_failed', 'evidence_failed', 'internal_error'
 }
@@ -55,95 +55,94 @@ def _has_corpus_divergence(item):
     return bool(item.get('differences')) or bool(item.get('structureDiffers'))
 
 
-def _difference_digests(differences):
-    return {
-        diff['articleId']: digest({
-            'kind': diff.get('kind'),
-            'after': diff.get('after'),
-            'afterRangeEnd': diff.get('afterRangeEnd'),
-            'conflictingStatusReference': bool(diff.get('conflictingStatusReference')),
-            'matchedByRange': bool(diff.get('matchedByRange')),
-        })
-        for diff in differences
-    }
-
-
 def _load_baseline(path):
+    empty = {'schemaVersion': BASELINE_SCHEMA_VERSION, 'updatedAt': None, 'entries': {}}
     if path is None or not path.exists():
-        return {'schemaVersion': 1, 'updatedAt': None, 'entries': {}}, False
-    data = json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(data, dict) or not isinstance(data.get('entries'), dict):
-        raise ValueError(f'Arquivo de linha de base inválido: {path}')
-    return data, True
+        return empty, False, 'missing_or_lost'
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return empty, False, 'corrupt_or_incompatible'
+    if (not isinstance(data, dict)
+            or data.get('schemaVersion') != BASELINE_SCHEMA_VERSION
+            or not isinstance(data.get('entries'), dict)):
+        return empty, False, 'corrupt_or_incompatible'
+    return data, True, 'restored'
+
+
+def _history_warning(baseline_status):
+    if baseline_status == 'restored':
+        return None
+    if baseline_status == 'corrupt_or_incompatible':
+        return (
+            'Linha de base histórica corrompida ou incompatível: uma nova linha de base foi estabelecida '
+            'nesta execução. Isso NÃO equivale a ausência de alterações legislativas.'
+        )
+    return (
+        'Linha de base histórica ausente ou perdida: uma nova linha de base foi estabelecida '
+        'nesta execução. Isso NÃO equivale a ausência de alterações legislativas.'
+    )
 
 
 def _compare_with_history(item, prev_entry, checked):
+    has_corpus_div = _has_corpus_divergence(item) if item['status'] == 'compared' else None
     if item['status'] != 'compared':
-        prev_digests = (prev_entry or {}).get('differenceDigests') or {}
         return {
             'status': 'check_failed_baseline_preserved',
             'hadPreviousBaseline': prev_entry is not None,
             'unapprovedCorpusDivergence': None,
-            'preexistingDifferenceCount': len(prev_digests),
-            'newDifferenceCount': 0,
-            'resolvedDifferenceCount': 0,
-            'newOrModifiedArticles': [],
-            'resolvedArticles': [],
+            'addedArticles': [],
+            'modifiedArticles': [],
+            'removedArticles': [],
+            'officialStructureChanged': None,
             'semanticChanged': None,
-            'structureChanged': None,
             'providerChanged': None,
         }, prev_entry
 
-    diffs = item.get('differences') or []
-    curr_digests = _difference_digests(diffs)
-    has_corpus_div = _has_corpus_divergence(item)
-    raw_hashes, semantic = _result_hashes(item)
+    curr_articles = item.get('officialArticleDigests') or {}
+    curr_struct = item.get('officialStructureSha256')
+    curr_sem = item.get('semanticSha256')
+    raw_hashes, _ = _result_hashes(item)
     next_entry = {
         'id': item['id'],
         'provider': item.get('provider'),
         'checkedAt': checked,
-        'semanticSha256': semantic,
+        'semanticSha256': curr_sem,
+        'officialStructureSha256': curr_struct,
+        'officialArticleDigests': curr_articles,
         'rawSha256s': raw_hashes,
         'urls': _result_urls(item),
-        'structureDiffers': bool(item.get('structureDiffers')),
-        'differenceDigests': curr_digests,
-        'diagnosticCounts': item.get('diagnosticCounts') or {},
-        'unapprovedCorpusDivergence': has_corpus_div,
     }
     if prev_entry is None:
         return {
             'status': 'baseline_established',
             'hadPreviousBaseline': False,
             'unapprovedCorpusDivergence': has_corpus_div,
-            'preexistingDifferenceCount': len(curr_digests),
-            'newDifferenceCount': 0,
-            'resolvedDifferenceCount': 0,
-            'newOrModifiedArticles': [],
-            'resolvedArticles': [],
+            'addedArticles': [],
+            'modifiedArticles': [],
+            'removedArticles': [],
+            'officialStructureChanged': False,
             'semanticChanged': False,
-            'structureChanged': False,
             'providerChanged': False,
         }, next_entry
 
-    prev_digests = prev_entry.get('differenceDigests') or {}
-    new_or_mod = sorted(aid for aid, value in curr_digests.items() if prev_digests.get(aid) != value)
-    resolved = sorted(aid for aid in prev_digests if aid not in curr_digests)
-    semantic_changed = semantic != prev_entry.get('semanticSha256')
-    structure_changed = bool(item.get('structureDiffers')) != bool(prev_entry.get('structureDiffers'))
+    prev_articles = prev_entry.get('officialArticleDigests') or {}
+    added = sorted(aid for aid in curr_articles if aid not in prev_articles)
+    modified = sorted(aid for aid in curr_articles if aid in prev_articles and prev_articles[aid] != curr_articles[aid])
+    removed = sorted(aid for aid in prev_articles if aid not in curr_articles)
+    structure_changed = curr_struct != prev_entry.get('officialStructureSha256')
+    semantic_changed = curr_sem != prev_entry.get('semanticSha256')
     provider_changed = item.get('provider') != prev_entry.get('provider')
-    changed = bool(new_or_mod or resolved or semantic_changed or structure_changed or provider_changed)
-    preexisting = sum(1 for aid, value in curr_digests.items() if prev_digests.get(aid) == value)
+    changed = bool(added or modified or removed or structure_changed or semantic_changed or provider_changed)
     return {
         'status': 'changed_since_last_valid' if changed else 'unchanged_since_last_valid',
         'hadPreviousBaseline': True,
         'unapprovedCorpusDivergence': has_corpus_div,
-        'preexistingDifferenceCount': preexisting,
-        'newDifferenceCount': len(new_or_mod),
-        'resolvedDifferenceCount': len(resolved),
-        'newOrModifiedArticles': new_or_mod,
-        'resolvedArticles': resolved,
+        'addedArticles': added,
+        'modifiedArticles': modified,
+        'removedArticles': removed,
+        'officialStructureChanged': structure_changed,
         'semanticChanged': semantic_changed,
-        'structureChanged': structure_changed,
         'providerChanged': provider_changed,
     }, next_entry
 
@@ -203,10 +202,12 @@ def _summarize(report):
 
 def _write_summary(path, report):
     history = report['historySummary']
-    baseline_note = (
-        f"carregada (`{report['baselineUpdatedAt']}`)"
-        if report['baselineLoaded'] else 'ausente (linha de base estabelecida nesta execução)'
-    )
+    baseline_labels = {
+        'restored': f"restaurada (`{report['baselineUpdatedAt']}`)",
+        'missing_or_lost': 'ausente ou perdida (nova linha de base estabelecida nesta execução)',
+        'corrupt_or_incompatible': 'corrompida ou incompatível (nova linha de base estabelecida nesta execução)',
+    }
+    baseline_note = baseline_labels.get(report['baselineStatus'], report['baselineStatus'])
     lines = [
         '# Conferência diária',
         '',
@@ -220,16 +221,21 @@ def _write_summary(path, report):
         f"- Fontes indisponíveis: **{report['unavailableSources']}**",
         f"- Falhas de extração/interpretação: **{report['extractionFailures']}**",
         '',
-        '## Comparação com o histórico de monitoramento',
+        '## Comparação com o histórico de monitoramento (independente do corpus)',
         '',
         f'- Linha de base anterior: {baseline_note}',
         f"- Linha de base estabelecida agora: **{history['baselineEstablished']}**",
-        f"- Sem novidade desde a última consulta válida: **{history['unchangedSinceLastValid']}**",
-        f"- Alterações recém-detectadas desde a última consulta válida: **{history['changedSinceLastValid']}**",
+        f"- Fonte oficial inalterada desde a última captura válida: **{history['unchangedSinceLastValid']}**",
+        f"- Alterações na fonte oficial desde a última captura válida: **{history['changedSinceLastValid']}**",
         f"- Falhas com referência válida anterior preservada: **{history['failedBaselinePreserved']}**",
         '',
-        'Divergências contra o corpus publicado permanecem sinalizadas como não homologadas, '
-        'sem serem apresentadas como novidades diárias quando inalteradas desde a última consulta válida. '
+    ]
+    if report.get('historyWarning'):
+        lines += [f"> **Atenção:** {report['historyWarning']}", '']
+    lines += [
+        'O histórico compara cada fonte oficial diretamente com sua última captura válida '
+        '(assinaturas semânticas por artigo e estrutura), independentemente do corpus publicado no Lexa. '
+        'Divergências contra o corpus publicado permanecem sinalizadas separadamente como não homologadas. '
         'Nenhuma fonte é substituída ou homologada automaticamente.',
         '',
         '## Diagnóstico das divergências (corpus publicado)',
@@ -250,7 +256,7 @@ def _write_summary(path, report):
     lines += [
         '## Resultado por legislação',
         '',
-        '| Coleção | Fonte | Resultado | Diferenças | Estrutura | Histórico | URL consultada | SHA-256 (bruto) | SHA-256 (semântico) |',
+        '| Coleção | Fonte | Resultado | Diferenças (corpus) | Estrutura (corpus) | Histórico (fonte oficial) | URL consultada | SHA-256 (bruto) | SHA-256 (semântico) |',
         '| --- | --- | --- | ---: | --- | --- | --- | --- | --- |',
     ]
     for item in report['results']:
@@ -276,7 +282,7 @@ def run(specs, current, directory, *, compare=probe, transport=None, max_workers
     # Never overwrite a previous run. Each directory is an independent evidence set.
     directory.mkdir(parents=True, exist_ok=False)
     transport = transport or EvidenceTransport(directory / 'originals')
-    prev_baseline, baseline_loaded = _load_baseline(baseline_path)
+    prev_baseline, baseline_loaded, baseline_status = _load_baseline(baseline_path)
     prev_entries = prev_baseline.get('entries') or {}
     checked = datetime.now(timezone.utc).isoformat(timespec='seconds')
     daily_specs = [spec for spec in specs if spec.get('daily_camara', True)]
@@ -285,13 +291,15 @@ def run(specs, current, directory, *, compare=probe, transport=None, max_workers
     if unknown:
         raise ValueError('Legislações sem fonte diária da Câmara: ' + ', '.join(unknown))
     report = {
-        'schemaVersion': 3,
+        'schemaVersion': 4,
         'checkedAt': checked,
         'complete': False,
-        'comparisonBasis': 'published_corpus_and_monitoring_history',
+        'comparisonBasis': 'published_corpus_and_independent_official_history',
         'comparisonBases': ['published_corpus', 'monitoring_history'],
         'baselineLoaded': baseline_loaded,
+        'baselineStatus': baseline_status,
         'baselineUpdatedAt': prev_baseline.get('updatedAt'),
+        'historyWarning': _history_warning(baseline_status),
         'expectedComparisons': len(jobs),
         'successfulComparisons': 0,
         'unchangedComparisons': 0,
@@ -355,6 +363,8 @@ def run(specs, current, directory, *, compare=probe, transport=None, max_workers
         item = by_id[spec['id']]
         history, entry = _compare_with_history(item, prev_entries.get(spec['id']), checked)
         item['history'] = history
+        if 'officialArticleDigests' in item:
+            item['officialArticleCount'] = len(item.pop('officialArticleDigests') or {})
         if entry is not None:
             next_entries[spec['id']] = entry
         ordered_results.append(item)
@@ -362,7 +372,7 @@ def run(specs, current, directory, *, compare=probe, transport=None, max_workers
     report['results'] = ordered_results
     _summarize(report)
     save(directory / 'report.json', report)
-    next_baseline = {'schemaVersion': 1, 'updatedAt': checked, 'entries': next_entries}
+    next_baseline = {'schemaVersion': BASELINE_SCHEMA_VERSION, 'updatedAt': checked, 'entries': next_entries}
     save(directory / 'baseline.json', next_baseline)
     if baseline_path is not None:
         save(baseline_path, next_baseline)
@@ -388,10 +398,12 @@ def main():
           f"({report['unchangedComparisons']} sem alterações, {report['divergentComparisons']} com divergências "
           f"[estrutura: {report['structuralDivergences']}], {report['unavailableSources']} indisponíveis, "
           f"{report['extractionFailures']} falhas de extração/interpretação; "
-          f"histórico: {history['baselineEstablished']} baseline, "
+          f"histórico [{report['baselineStatus']}]: {history['baselineEstablished']} baseline, "
           f"{history['unchangedSinceLastValid']} estáveis, "
           f"{history['changedSinceLastValid']} novas/alteradas, "
           f"{history['failedBaselinePreserved']} falhas preservadas).")
+    if args.baseline is not None and not report['baselineLoaded'] and report.get('historyWarning'):
+        print(f"::warning title=Linha de base histórica::{report['historyWarning']}")
     for item in report['results']:
         if item['status'] != 'compared':
             reason = item.get('reason') or item.get('evidenceFailure') or item.get('errorType') or 'motivo não registrado'

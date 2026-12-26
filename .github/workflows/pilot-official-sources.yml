@@ -52,10 +52,10 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: monitor/run/daily-state/baseline.json
-          key: lexa-daily-baseline-v1-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: lexa-daily-baseline-v2-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            lexa-daily-baseline-v1-${{ github.head_ref || github.ref_name }}-
-            lexa-daily-baseline-v1-main-
+            lexa-daily-baseline-v2-${{ github.head_ref || github.ref_name }}-
+            lexa-daily-baseline-v2-main-
       - name: Validar e comparar os textos da fonte
         run: |
           if [ "$PROBE_PROVIDER" = daily ]; then
@@ -68,7 +68,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: monitor/run/daily-state/baseline.json
-          key: lexa-daily-baseline-v1-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: lexa-daily-baseline-v2-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Guardar relatório e diferenças para revisão
         if: always()
         uses: actions/upload-artifact@v4

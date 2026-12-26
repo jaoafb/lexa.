@@ -198,15 +198,40 @@ class DailyCollectionTests(unittest.TestCase):
                 if mode == 'partial_failure' and spec['id'] == 'cpc':
                     return {'id': 'cpc', 'status': 'transfer_failed', 'reason': 'HTTP 503'}
                 if spec['id'] == 'civil':
-                    diffs = [make_diff('1', 'Art. 1º Oficial.')]
+                    official_articles = {'1': 'art-1-v1', '2': 'art-2-v1'}
+                    official_struct = 'civil-struct-1'
                     sem = 'civil-sem-1'
-                    if mode == 'changed':
-                        diffs = [make_diff('2', 'Art. 2º Novo oficial.')]
+                    diffs = [make_diff('1', 'Art. 1º Oficial.')]
+                    struct_differs = False
+                    if mode == 'corpus_changed_only':
+                        # Lexa published corpus changed completely, but official source is identical.
+                        diffs = []
+                        struct_differs = True
+                    elif mode == 'official_changed':
+                        official_articles = {'2': 'art-2-v2', '3': 'art-3-v1'}
+                        official_struct = 'civil-struct-2'
                         sem = 'civil-sem-2'
-                    return {'id': 'civil', 'status': 'compared', 'differences': diffs, 'structureDiffers': False,
-                            'semanticSha256': sem, 'resources': []}
-                return {'id': 'cpc', 'status': 'compared', 'differences': [make_diff('10', 'Art. 10º Oficial.')],
-                        'structureDiffers': False, 'semanticSha256': 'cpc-sem-1', 'resources': []}
+                        diffs = [make_diff('2', 'Art. 2º Novo oficial.')]
+                    return {
+                        'id': 'civil',
+                        'status': 'compared',
+                        'differences': diffs,
+                        'structureDiffers': struct_differs,
+                        'semanticSha256': sem,
+                        'officialArticleDigests': official_articles,
+                        'officialStructureSha256': official_struct,
+                        'resources': [],
+                    }
+                return {
+                    'id': 'cpc',
+                    'status': 'compared',
+                    'differences': [make_diff('10', 'Art. 10º Oficial.')],
+                    'structureDiffers': False,
+                    'semanticSha256': 'cpc-sem-1',
+                    'officialArticleDigests': {'10': 'art-10-v1'},
+                    'officialStructureSha256': 'cpc-struct-1',
+                    'resources': [],
+                }
             return compare
 
         with TemporaryDirectory() as temporary:
@@ -214,17 +239,27 @@ class DailyCollectionTests(unittest.TestCase):
             r1 = run(specs, current, Path(temporary, 'r1'), compare=make_compare('initial'),
                      transport=Transport(), max_workers=1, baseline_path=baseline)
             self.assertFalse(r1['baselineLoaded'])
+            self.assertEqual(r1['baselineStatus'], 'missing_or_lost')
+            self.assertIsNotNone(r1['historyWarning'])
             self.assertEqual(r1['historySummary']['baselineEstablished'], 2)
             self.assertEqual(r1['unapprovedDivergences'], 2)
             self.assertTrue(all(x['history']['unapprovedCorpusDivergence'] for x in r1['results']))
+            self.assertNotIn('officialArticleDigests', r1['results'][0])
+            self.assertEqual(r1['results'][0]['officialArticleCount'], 2)
 
-            r2 = run(specs, current, Path(temporary, 'r2'), compare=make_compare('initial'),
+            # Corpus changed (differences cleared, structureDiffers flipped), official source unchanged:
+            # monitoring history MUST stay unchanged_since_last_valid with zero false alerts.
+            r2 = run(specs, current, Path(temporary, 'r2'), compare=make_compare('corpus_changed_only'),
                      transport=Transport(), max_workers=1, baseline_path=baseline)
             self.assertTrue(r2['baselineLoaded'])
+            self.assertEqual(r2['baselineStatus'], 'restored')
+            self.assertIsNone(r2['historyWarning'])
             self.assertEqual(r2['historySummary']['unchangedSinceLastValid'], 2)
             self.assertEqual(r2['historySummary']['changedSinceLastValid'], 0)
+            self.assertEqual(r2['structureOnlyDivergences'], 1)
             self.assertEqual(r2['unapprovedDivergences'], 2)
-            self.assertEqual(r2['results'][0]['history']['preexistingDifferenceCount'], 1)
+            self.assertEqual(r2['results'][0]['history']['status'], 'unchanged_since_last_valid')
+            self.assertTrue(r2['results'][0]['history']['unapprovedCorpusDivergence'])
 
             r3 = run(specs, current, Path(temporary, 'r3'), compare=make_compare('partial_failure'),
                      transport=Transport(), max_workers=1, baseline_path=baseline)
@@ -232,18 +267,71 @@ class DailyCollectionTests(unittest.TestCase):
             self.assertEqual(r3['historySummary']['failedBaselinePreserved'], 1)
             self.assertEqual(r3['results'][1]['history']['status'], 'check_failed_baseline_preserved')
             saved = json.loads(baseline.read_text(encoding='utf-8'))
+            self.assertEqual(saved['schemaVersion'], 2)
             self.assertEqual(saved['entries']['cpc']['semanticSha256'], 'cpc-sem-1')
+            self.assertEqual(saved['entries']['cpc']['officialArticleDigests'], {'10': 'art-10-v1'})
 
-            r4 = run(specs, current, Path(temporary, 'r4'), compare=make_compare('changed'),
+            r4 = run(specs, current, Path(temporary, 'r4'), compare=make_compare('official_changed'),
                      transport=Transport(), max_workers=1, baseline_path=baseline)
             self.assertTrue(r4['complete'])
             self.assertEqual(r4['historySummary']['changedSinceLastValid'], 1)
             self.assertEqual(r4['historySummary']['unchangedSinceLastValid'], 1)
             civil_hist = r4['results'][0]['history']
             self.assertEqual(civil_hist['status'], 'changed_since_last_valid')
-            self.assertEqual(civil_hist['newOrModifiedArticles'], ['2'])
-            self.assertEqual(civil_hist['resolvedArticles'], ['1'])
+            self.assertEqual(civil_hist['addedArticles'], ['3'])
+            self.assertEqual(civil_hist['modifiedArticles'], ['2'])
+            self.assertEqual(civil_hist['removedArticles'], ['1'])
+            self.assertTrue(civil_hist['officialStructureChanged'])
+            self.assertTrue(civil_hist['semanticChanged'])
             self.assertEqual(r4['results'][1]['history']['status'], 'unchanged_since_last_valid')
+
+    def test_missing_or_corrupt_baseline_signals_history_loss(self):
+        specs = [{'id': 'civil'}]
+        current = {'civil': {'unchanged': True}}
+
+        class Transport:
+            attempts = []
+
+        def compare(spec, corpus, provider, checked, downloader):
+            return {
+                'id': 'civil',
+                'status': 'compared',
+                'differences': [],
+                'structureDiffers': False,
+                'semanticSha256': 'sem-1',
+                'officialArticleDigests': {'1': 'd-1'},
+                'officialStructureSha256': 'st-1',
+                'resources': [],
+            }
+
+        with TemporaryDirectory() as temporary:
+            missing = Path(temporary, 'missing.json')
+            r_missing = run(specs, current, Path(temporary, 'run-missing'), compare=compare,
+                            transport=Transport(), max_workers=1, baseline_path=missing)
+            self.assertFalse(r_missing['baselineLoaded'])
+            self.assertEqual(r_missing['baselineStatus'], 'missing_or_lost')
+            self.assertIn('NÃO equivale a ausência de alterações', r_missing['historyWarning'])
+            self.assertEqual(r_missing['historySummary']['unchangedSinceLastValid'], 0)
+            self.assertEqual(r_missing['historySummary']['baselineEstablished'], 1)
+            summary_missing = (Path(temporary, 'run-missing') / 'summary.md').read_text(encoding='utf-8')
+            self.assertIn('> **Atenção:**', summary_missing)
+
+            corrupt = Path(temporary, 'corrupt.json')
+            corrupt.write_text('{not valid json', encoding='utf-8')
+            r_corrupt = run(specs, current, Path(temporary, 'run-corrupt'), compare=compare,
+                            transport=Transport(), max_workers=1, baseline_path=corrupt)
+            self.assertFalse(r_corrupt['baselineLoaded'])
+            self.assertEqual(r_corrupt['baselineStatus'], 'corrupt_or_incompatible')
+            self.assertIn('corrompida ou incompatível', r_corrupt['historyWarning'])
+            self.assertEqual(r_corrupt['historySummary']['unchangedSinceLastValid'], 0)
+
+            legacy = Path(temporary, 'legacy.json')
+            legacy.write_text(json.dumps({'schemaVersion': 1, 'entries': {}}), encoding='utf-8')
+            r_legacy = run(specs, current, Path(temporary, 'run-legacy'), compare=compare,
+                           transport=Transport(), max_workers=1, baseline_path=legacy)
+            self.assertFalse(r_legacy['baselineLoaded'])
+            self.assertEqual(r_legacy['baselineStatus'], 'corrupt_or_incompatible')
+            self.assertEqual(r_legacy['historySummary']['baselineEstablished'], 1)
 
     def test_dir_block_boundary_and_pair_revocation_range_regressions(self):
         doc = parse_html(b'<p>"Texto citado."</DIR>&nbsp;&nbsp;Art. 33. Nova norma.</p>', 'utf-8')
