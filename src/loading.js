@@ -52,28 +52,34 @@ export function loadSearchIndex(code){
 export async function loadSearchIndexes(selected=collections,options){
  const {onProgress,isActive,allowPartial=false}=typeof options==='function'?{onProgress:options}:(options||{});
  const total=selected.length;
- const loaded=selected.filter(code=>code.searchIndex);
- const failed=[];
- let firstError=null,done=loaded.length;
- if(done<total&&(!isActive||isActive()))onProgress?.(done,total);
+ const counted=new Set(selected.filter(code=>Boolean(code.searchIndex)));
+ const failedSet=new Set();
+ const recordLoaded=code=>{
+  if(counted.has(code))return;
+  counted.add(code);
+  if(!isActive||isActive())onProgress?.(counted.size,total);
+ };
+ let firstError=null;
+ if(counted.size<total&&(!isActive||isActive()))onProgress?.(counted.size,total);
  let next=0;
  await Promise.all(Array.from({length:Math.min(3,selected.length)},async()=>{
   while(next<selected.length){
    if(isActive&&!isActive())return;
    const code=selected[next++];
-   if(code.searchIndex)continue;
+   if(code.searchIndex){recordLoaded(code);continue;}
    try{
     await loadSearchIndex(code);
-    loaded.push(code);
-    done++;
-    if(!isActive||isActive())onProgress?.(done,total);
+    recordLoaded(code);
    }catch(error){
     if(!allowPartial)throw error;
-    failed.push(code);
+    failedSet.add(code);
     if(!firstError)firstError=error;
    }
   }
  }));
  const aborted=Boolean(isActive&&!isActive());
+ const loaded=selected.filter(code=>Boolean(code.searchIndex));
+ const failed=selected.filter(code=>failedSet.has(code)&&!code.searchIndex);
+ if(!aborted&&loaded.length>counted.size)onProgress?.(loaded.length,total);
  if(allowPartial)return {loaded,failed,error:firstError,aborted};
 }
