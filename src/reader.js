@@ -675,5 +675,18 @@ export function reader(code, requested, params, context) {
  document.querySelector('#previous-page').onclick=event=>{page--;draw();scrollReading(event.detail===0);};
  document.querySelector('#next-page').onclick=event=>{page++;draw();scrollReading(event.detail===0);};
  draw();
- if(target)requestAnimationFrame(()=>{if(active){document.getElementById('art-'+target.id)?.scrollIntoView({block:'start'});rememberPosition();}});
+ if(target)requestAnimationFrame(()=>{
+  if(!active)return;
+  const article=document.getElementById('art-'+target.id);
+  const kind=params.has('mark')?'mark':'note',id=params.get(kind);
+  const segment=id&&article&&[...article.querySelectorAll('[data-study-anchors]')].find(span=>JSON.parse(span.dataset.studyAnchors).some(([type,key])=>type===kind&&key===id));
+  const destination=segment||article;
+  if(segment){
+   segment.tabIndex=-1;
+   segment.focus({preventScroll:true});
+  }
+  destination?.scrollIntoView({block:'start'});
+  if(segment&&code.kind!=='amendment')storageWrite('lexa-last-reading',{codeId:code.id,articleId:target.id});
+  else rememberPosition();
+ });
 }

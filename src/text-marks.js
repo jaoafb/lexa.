@@ -65,7 +65,7 @@ export function decorateArticleMarks(articleEl, marks = [], notes = []) {
  };
 
  for (const m of marks) {
-  addRange(m.pIndex, { start: m.start, end: m.end, style: m.style });
+  addRange(m.pIndex, { start: m.start, end: m.end, style: m.style, markId: m.id });
  }
  for (const n of notes) {
   if (n.anchor) {
@@ -104,6 +104,7 @@ export function decorateArticleMarks(articleEl, marks = [], notes = []) {
     }
     const span = document.createElement('span');
     span.className = 'user-mark';
+    span.dataset.studyAnchors = JSON.stringify(covering.map(item=>item.noteId?['note',item.noteId]:['mark',item.markId]));
     const hasBold = covering.some(it => it.style === 'bold');
     const hasHighlight = covering.some(it => it.style === 'highlight');
     const noteIds = [...new Set(covering.map(it => it.noteId).filter(Boolean))];

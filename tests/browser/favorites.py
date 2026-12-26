@@ -16,13 +16,13 @@ try:
   page.goto(base)
   page.evaluate("localStorage.setItem('lexa-saved',JSON.stringify(['cf/60','cf/adct-1','civil/186','sv/13','sv/9','cf/60','unknown/1','cf/99999']))")
   page.reload();page.goto(base+'#/favoritos')
-  expect(page.locator('#favorites-count')).to_have_text('7 favoritos')
+  expect(page.locator('#favorites-count')).to_have_text('7 artigos ou súmulas na seleção')
   assert page.locator('.favorite-group').count()==4
-  expect(page.locator('.favorite-link[href="#/sv/9"]').locator('..').locator('.favorite-status')).to_contain_text('Cancelada')
+  expect(page.locator('[data-study-key="sv/9"] .favorite-status')).to_contain_text('Cancelada')
   assert page.locator('.favorite-link[href="#/cf/adct-1"]').count()==1
   assert page.locator('.favorite-link[href="#/sv/13"]').count()==1
-  assert 'não foi encontrada' in page.locator('[data-remove-favorite="cf/99999"]').locator('..').inner_text()
-  page.locator('#favorites-search').fill('Art. 186 CC');expect(page.locator('#favorites-count')).to_have_text('1 favorito encontrado')
+  assert 'não foi encontrada' in page.locator('[data-study-key="cf/99999"]').inner_text()
+  page.locator('#favorites-search').fill('Art. 186 CC');expect(page.locator('#favorites-count')).to_have_text('1 artigo ou súmula na seleção')
   page.locator('.favorite-link').click();expect(page.locator('#art-186')).to_be_visible()
   assert not page.locator('.reading-settings').evaluate('e=>e.open')
   assert page.locator('#font-up').is_hidden()
@@ -40,7 +40,7 @@ try:
   page.locator('[data-remove-favorite="cf/60"]').click();page.reload()
   assert page.locator('.favorite-link[href="#/cf/60"]').count()==0
   assert not page.evaluate("JSON.parse(localStorage.getItem('lexa-saved')).includes('cf/60')")
-  page.locator('#favorites-search').fill('nenhumresultado');expect(page.locator('.favorites-empty')).to_contain_text('Nenhum favorito encontrado')
+  page.locator('#favorites-search').fill('nenhumresultado');expect(page.locator('.favorites-empty')).to_contain_text('Nenhum resultado')
   page.locator('#favorites-search').fill('')
   for width in [320,390,1280]:
    page.set_viewport_size({'width':width,'height':900})
@@ -51,8 +51,8 @@ try:
    page.screenshot(path=artifact_path(f'lexa-compact-{width}.png'))
    page.goto(base+'#/favoritos')
   while page.locator('[data-remove-favorite]').count():page.locator('[data-remove-favorite]').first.click()
-  expect(page.locator('.favorites-empty')).to_contain_text('Nenhum favorito salvo')
-  page.reload();expect(page.locator('#favorites-count')).to_have_text('0 favoritos')
+  expect(page.locator('.favorites-empty')).to_contain_text('Nenhum estudo salvo')
+  page.reload();expect(page.locator('#favorites-count')).to_have_text('0 artigos ou súmulas na seleção')
   assert not errors,errors
   browser.close();print('Favoritos e barra compacta validados: marcações antigas, agrupamento, ADCT, súmulas, busca, remoção, persistência, estado vazio e telas de 320/390/1280px.')
 finally:server.shutdown();server.server_close()

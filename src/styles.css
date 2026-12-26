@@ -1107,14 +1107,14 @@ body.split-reading-active .reading{padding-right:min(46vw,560px)}
 /* Library home. Namespaced faces keep reader typography unchanged. */
 @font-face{font-family:'Lexa DM Sans';src:url('./fonts/dm-sans.woff2') format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:'Lexa Caslon';src:url('./fonts/libre-caslon-display.woff2') format('woff2');font-weight:400;font-display:swap}
-:root:has(.lexa-home){--bg:#f7f8f3;--surface:#fffefa;--ink:#213f3a;--muted:#53695c;--border:#d6e0d3;--soft:#eef2e7;--ring:#536d44}
-:root.dark:has(.lexa-home){--bg:#12231d;--surface:#192f27;--ink:#e9eee4;--muted:#a9b7ad;--border:#345044;--soft:#21392f;--ring:#dce9be}
-.lexa-home,body:has(.lexa-home)>header,body:has(.lexa-home)>footer{--sans:'Lexa DM Sans','DM Sans',system-ui,sans-serif;--serif:'Lexa Caslon','Libre Caslon Display',Georgia,serif;font-family:var(--sans)}
-body:has(.lexa-home)>header{max-width:1188px;padding-inline:24px;height:72px}
-body:has(.lexa-home)>header .brand{min-height:44px;width:fit-content}
-body:has(.lexa-home)>header .brand-dot{color:var(--ink)}
-body:has(.lexa-home)>header nav>a{display:flex;align-items:center;min-height:44px;font-size:14px}
-body:has(.lexa-home)>footer>span,body:has(.lexa-home)>footer .settings-link{font-size:14px}
+:root:has(.lexa-home,.favorites-page){--bg:#f7f8f3;--surface:#fffefa;--ink:#213f3a;--muted:#53695c;--border:#d6e0d3;--soft:#eef2e7;--ring:#536d44}
+:root.dark:has(.lexa-home,.favorites-page){--bg:#12231d;--surface:#192f27;--ink:#e9eee4;--muted:#a9b7ad;--border:#345044;--soft:#21392f;--ring:#dce9be}
+.lexa-home,.favorites-page,body:has(.lexa-home,.favorites-page)>:is(header,footer){--sans:'Lexa DM Sans','DM Sans',system-ui,sans-serif;--serif:'Lexa Caslon','Libre Caslon Display',Georgia,serif;font-family:var(--sans)}
+body:has(.lexa-home,.favorites-page)>header{max-width:1188px;padding-inline:24px;height:72px}
+body:has(.lexa-home,.favorites-page)>header .brand{min-height:44px;width:fit-content}
+body:has(.lexa-home,.favorites-page)>header .brand-dot{color:var(--ink)}
+body:has(.lexa-home,.favorites-page)>header nav>a{display:flex;align-items:center;min-height:44px;font-size:14px}
+body:has(.lexa-home,.favorites-page)>footer>span,body:has(.lexa-home,.favorites-page)>footer .settings-link{font-size:14px}
 .lexa-home{--home-row-size:72px;--home-row-inset:24px;--home-list-gap:16px;max-width:1188px;margin-inline:auto;padding:32px 24px 52px}
 .home-hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,32vw,360px);column-gap:24px}
 .home-hero>*{grid-column:1;min-width:0}
@@ -1198,10 +1198,10 @@ body:has(.lexa-home)>footer>span,body:has(.lexa-home)>footer .settings-link{font
  .lexa-home .home-entry{padding-block:2px}
 }
 @media(max-width:600px){
- body:has(.lexa-home)>header{height:auto;min-height:0;padding:6px 16px 0}
- body:has(.lexa-home)>header .brand{padding-bottom:0}
- body:has(.lexa-home)>header nav>a{padding-inline:3px;line-height:1.15;overflow-wrap:anywhere;text-align:center}
- body:has(.lexa-home)>header #theme{margin-bottom:0}
+ body:has(.lexa-home,.favorites-page)>header{height:auto;min-height:0;padding:6px 16px 0}
+ body:has(.lexa-home,.favorites-page)>header .brand{padding-bottom:0}
+ body:has(.lexa-home,.favorites-page)>header nav>a{padding-inline:3px;line-height:1.15;overflow-wrap:anywhere;text-align:center}
+ body:has(.lexa-home,.favorites-page)>header #theme{margin-bottom:0}
 }
 @media(max-width:360px){
  .home-hero h1{font-size:48px}
@@ -1211,3 +1211,69 @@ body:has(.lexa-home)>footer>span,body:has(.lexa-home)>footer .settings-link{font
  .home-amendments{padding-inline:2px}
 }
 @media(forced-colors:active){.lexa-home :is([aria-pressed=true],[aria-selected=true]),body:has(.lexa-home)>header [aria-current=page]{outline:2px solid Highlight;outline-offset:-3px}}
+
+/* Meus estudos: the library palette and spacing, with a single list of article cards. */
+.favorites-page{--study-gap:16px;max-width:1188px;padding:32px 24px 52px}
+.studies-hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,32vw,360px);align-items:end;gap:16px 24px}
+.studies-hero>div{grid-column:1;min-width:0}
+.favorites-page h1{font:400 clamp(48px,6.5vw,84px)/.98 var(--serif);letter-spacing:-.045em;margin:14px 0 10px}
+.favorites-page .favorites-intro{font-size:clamp(15px,1.55vw,18px);margin:0}
+.studies-backup{grid-column:2;grid-row:1/span 2;min-width:0;padding:14px 16px;border:1px solid var(--border);border-top:2px solid var(--ring);border-radius:6px;background:var(--soft)}
+.studies-backup h2{margin:0 0 4px;font:600 14px/1.4 var(--sans)}
+.studies-backup .favorites-privacy,.studies-backup .backup-status{margin:0;font:14px/1.5 var(--sans);color:var(--muted)}
+.studies-backup .backup-status:not(:empty){margin-top:8px}
+.studies-backup .favorites-backup-actions{flex-direction:row;flex-wrap:wrap;margin-top:8px}
+.favorites-page .favorites-search{max-width:none;margin:0}
+.studies-toolbar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin:16px 0 32px}
+.favorites-page .favorites-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:min(100%,440px);margin:0;padding:4px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.studies-selects{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 12px;flex:1 1 360px;max-width:550px;min-width:0}
+.studies-selects label,.study-editor label{display:grid;min-width:0;gap:4px;font:600 14px/1.4 var(--sans)}
+.favorites-page :is(button,select,.study-editor input,.study-editor textarea){min-width:44px;min-height:44px;max-width:100%;border:1px solid var(--border);border-radius:5px;background:var(--surface);color:var(--ink);padding:6px 12px;font:600 14px/1.3 var(--sans)}
+.favorites-page select,.favorites-page .study-editor :is(input,textarea){width:100%;border-color:var(--ring);font-weight:400}
+.favorites-page .favorites-filters button{padding-inline:2px;border-color:transparent;background:transparent}
+.favorites-page .favorites-filters button[aria-pressed=true]{border-color:#6b8056;background:var(--accent);color:#213f3a}
+.favorites-page :is(button,a):hover:not([aria-pressed=true]){background:var(--soft)}
+.favorites-page :is(button,input,textarea,select,a):focus-visible,body:has(.favorites-page)>header :is(a,button):focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.favorites-page .favorites-feedback{padding:8px 12px;font-size:14px;margin-bottom:var(--study-gap)}
+.favorites-page .favorite-group{margin:0 0 28px}
+.study-group-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.study-sigla{flex:none;max-width:72px;padding:5px 8px;border-radius:4px;background:var(--soft);font:700 12px/1.3 var(--sans);overflow-wrap:anywhere}
+.favorites-page .favorite-group h2{margin:0;font:400 clamp(27px,3.1vw,38px)/1.06 var(--serif);overflow-wrap:anywhere}
+.favorite-group .study-entries{display:grid;gap:var(--study-gap)}
+.favorites-page .favorite-entry{display:block;min-width:0;padding:10px 20px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow-wrap:anywhere}
+.study-entry-head,.study-item-heading,.study-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.study-entry-head{justify-content:space-between}
+.study-entry-head h3{margin:0;font:400 28px/1.12 var(--serif)}
+.favorites-page .favorite-link{padding:0 6px;min-width:44px;border-radius:4px;justify-content:start;gap:10px;font:inherit}
+.favorites-page .favorite-link>span{display:inline;font:16px var(--sans);color:var(--muted)}
+.study-saved,.study-item-heading>span{color:var(--muted);font:600 14px/1.4 var(--sans)}
+.study-saved{border-radius:5px;background:var(--soft);padding:5px 8px}
+.study-item-heading{justify-content:space-between;font:600 14px/1.4 var(--sans)}
+.favorites-page .favorite-status{font:14px/1.5 var(--sans);margin:4px 0}
+.favorite-group .study-items,.favorites-page .favorite-notes-list{display:grid;gap:8px;margin:8px 0}
+.favorites-page :is(.study-mark,.favorite-note-preview){padding:12px 12px 4px;border:0;border-inline-start:2px solid var(--ring);border-radius:4px;background:var(--soft)}
+.favorites-page .study-mark{background:transparent;border-inline-start-color:#8c9d6a;border-block:1px solid var(--border);border-inline-end:1px solid var(--border)}
+.study-quote{margin:8px 0 0;color:var(--ink);font:400 20px/1.3 var(--serif)}
+.favorites-page .favorite-note-preview p{max-width:78ch;margin:8px 0 0;color:var(--ink);font:14px/1.6 var(--sans)}
+.favorites-page .study-actions :is(button,.study-jump){display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;border-color:transparent;background:transparent;padding:4px 6px;color:var(--muted);font:600 14px/1.35 var(--sans);text-decoration:underline;text-underline-offset:3px;border-radius:4px;text-align:start}
+.favorites-page .study-actions :is(button,a):hover{background:var(--bg);color:var(--ink)}
+.favorites-page .study-entry-actions{margin-top:4px}
+.favorites-page .study-actions .study-tag{color:var(--ink);background:var(--soft);padding-inline:10px;text-decoration:none}
+.study-editor{display:grid;gap:8px;margin:8px 0;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--bg)}
+.study-editor textarea{resize:vertical}
+.favorites-page .study-editor button[type=submit]{background:var(--ink);color:var(--bg);text-decoration:none}
+.favorites-page .favorites-empty{display:grid;justify-items:start;gap:10px;padding:24px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.favorites-page .study-empty-icon{display:grid;place-items:center;width:44px;height:44px;background:var(--soft);border-radius:6px;font-size:25px}
+.favorites-page .favorites-empty h2{margin:0;font:400 32px/1.05 var(--serif)}
+.favorites-page .favorites-empty p{margin:0;font-size:14px;line-height:1.55}
+.favorites-page .favorites-empty a{margin:0;font-size:14px;gap:6px}
+.reading [data-study-anchors]{scroll-margin-top:var(--reading-offset,200px)}
+.reading [data-study-anchors]:focus{outline:2px solid var(--ring);outline-offset:2px}
+@media(max-width:720px){
+ .favorites-page{--study-gap:8px;padding-top:20px}
+ .studies-hero{grid-template-columns:minmax(0,1fr)}
+ .studies-backup{grid-column:1;grid-row:auto}
+ .studies-toolbar{margin-bottom:24px}
+ .favorites-page .favorite-entry{padding-inline:12px}
+}
+@media(forced-colors:active){.favorites-page [aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}
