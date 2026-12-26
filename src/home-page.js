@@ -31,7 +31,6 @@ for(const code of [...collections].sort((a,b)=>a.short.localeCompare(b.short,'pt
  if(!initials.has(letter))initials.set(letter,[]);
  initials.get(letter).push(code);
 }
-const collectionSearchText=new Map(collections.map(c=>[c.id,normalize([c.name,c.short,c.area,c.description].join(' '))]));
 let mode='shortcuts',area='Direito Constitucional',letter=initials.keys().next().value,page=0,libraryQuery='',searchArea=allAreas;
 function recentUpdatesSection(){
  // This build projection contains only incorporated textual changes, not baselines or processing events.

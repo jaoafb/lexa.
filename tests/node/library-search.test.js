@@ -3,6 +3,7 @@ import {compactField} from '../../src/search-index.js';
 import assert from 'node:assert/strict';
 import {collections,normalize,searchLibraryReferences,searchArticles} from '../../src/data.js';
 import {searchLibraryText,searchLibraryTextWithMode,sortLibraryGroups,libraryExcerpt,selectLibraryMatch} from '../../src/library-search.js';
+import {highlight} from '../../src/presentation.js';
 
 test('busca textual cobre as coleções e os escopos, sem duplicar entradas',()=>{
  for(const query of ['dignidade','educação','tributo','liberdade']){
@@ -126,4 +127,8 @@ test('ordenação de grupos prioriza título, depois texto, depois notas ou risc
  const ordered=sortLibraryGroups([gNotes,gDeleted,gText,gTitle]);
  assert.deepEqual(ordered.map(g=>g.code.id),['d','c','a','b']);
  assert.deepEqual(ordered[0].matches.map(m=>m.article.id),['10','20']);
+});
+
+test('highlight destaca cada palavra separadamente no modo de todas as palavras',()=>{
+ assert.equal(highlight('Causar dano exclusivamente moral.','moral dano',['moral','dano']),'Causar <mark>dano</mark> exclusivamente <mark>moral</mark>.');
 });
