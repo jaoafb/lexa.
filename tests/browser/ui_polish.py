@@ -59,8 +59,8 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 page.goto(base)
                 expect(page.locator('#library-search')).to_be_visible()
-                icon = page.locator('.hero-search > span[aria-hidden]')
-                assert icon.evaluate("el=>{const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return Math.abs(a.y+a.height/2-b.y-b.height/2)<2 && getComputedStyle(el,'::before').borderTopStyle==='solid';}")
+                icon = page.locator('.home-search > svg[aria-hidden]')
+                assert icon.evaluate("el=>{const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return Math.abs(a.y+a.height/2-b.y-b.height/2)<2 && !!el.querySelector('circle');}")
                 context.close()
         browser.close()
 finally:

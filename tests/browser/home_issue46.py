@@ -25,19 +25,19 @@ try:
             for dark in [False,True]:
                 context=browser.new_context(viewport={'width':width,'height':height},service_workers='block',reduced_motion='reduce')
                 page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-                page.goto(base);expect(page.locator('.code-card')).to_have_count(len(catalog['collections']))
+                page.goto(base);expect(page.locator('.home-entry')).to_have_count(8)
+                assert sum(map(int,page.locator('.home-edition-stats strong').all_text_contents()))==len(catalog['collections'])
                 if dark:page.locator('#theme').click()
                 theme='dark' if dark else 'light'
                 expect(page.locator('.hero-art,.features,.history-invite')).to_have_count(0)
                 expect(page.locator('.legislative-indicator')).to_have_count(1 if catalog['recentUpdates'] else 0)
-                assert page.locator('.hero-note').bounding_box()['height']<=60
-                for selector in ['header nav a','#theme','.filters button','.search-examples button']:
+                for selector in ['header nav a','#theme','.home-mode-control button','.home-examples button']:
                     for box in page.locator(selector).evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())'):
                         assert box['width']>=44 and box['height']>=44,(selector,box)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-                columns=page.locator('.cards').evaluate('el=>getComputedStyle(el).gridTemplateColumns.split(" ").length')
-                assert columns==(3 if width==1440 else 1),columns
-                ratios=page.locator('.hero .eyebrow,.hero-copy>p,.field-label,.search-examples button,.hero-note span,.legislative-indicator,.catalog-heading,.code-short,.code-card p,.filters button').evaluate_all(contrast)
+                columns=page.locator('.home-links').evaluate('el=>getComputedStyle(el).gridTemplateColumns.split(" ").length')
+                assert columns==(2 if width==1440 else 1),columns
+                ratios=page.locator('.home-kicker,.hero-copy>p,.home-search-label,.home-examples button,.home-edition-stats span,.legislative-indicator,.home-sigla,.home-entry-name,.home-mode-control button,#home-tradeoff').evaluate_all(contrast)
                 assert all(x['ratio']>=4.5 for x in ratios),[x for x in ratios if x['ratio']<4.5]
                 page.keyboard.press('/');expect(page.locator('#library-search')).to_be_focused()
                 page.locator('#library-search').blur()
@@ -58,7 +58,7 @@ try:
                 page.locator('[data-theme="light"]').click();expect(page.locator('[data-theme="light"]')).to_have_attribute('aria-pressed','true')
                 page.locator('[data-theme="dark"]').click();expect(page.locator('[data-theme="dark"]')).to_have_attribute('aria-pressed','true')
                 page.reload();expect(page.locator('[data-theme="dark"]')).to_have_attribute('aria-pressed','true')
-                page.locator('.settings-back').click();expect(page.locator('.code-card')).to_have_count(125)
+                page.locator('.settings-back').click();expect(page.locator('.home-entry')).to_have_count(8)
                 expect(page.locator('#app')).to_be_focused()
                 page.locator('.code-card[href="#/penal"]').click();expect(page.locator('#articles')).to_be_visible()
                 page.goto(base+'#/penal/215');expect(page.locator('#art-215')).to_be_visible()
@@ -71,7 +71,7 @@ try:
         # Deleted/blocked browser storage must not prevent catalogue or settings use.
         context=browser.new_context(service_workers='block')
         context.add_init_script("Storage.prototype.getItem=()=>{throw Error('blocked')};Storage.prototype.setItem=()=>{throw Error('blocked')}")
-        page=context.new_page();page.goto(base);expect(page.locator('.code-card')).to_have_count(125)
+        page=context.new_page();page.goto(base);expect(page.locator('.home-entry')).to_have_count(8)
         page.goto(base+'#/sobre-e-ajustes');page.locator('[data-theme="dark"]').click()
         expect(page.locator('[data-theme="dark"]')).to_have_attribute('aria-pressed','true')
         context.close();browser.close()

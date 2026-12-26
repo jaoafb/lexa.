@@ -29,22 +29,22 @@ try:
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 page.goto(base)
                 if dark: page.locator('#theme').click()
-                expect(page.get_by_role('heading', level=1)).to_have_text('O que você deseja consultar?')
-                expect(page.get_by_role('heading', name='Explore a biblioteca', exact=True)).to_be_visible()
-                expect(page.locator('.code-card')).to_have_count(125)
+                expect(page.get_by_role('heading', level=1)).to_have_text('A lei, mais perto.')
+                expect(page.get_by_role('heading', name='Explore o acervo', exact=True)).to_be_visible()
+                expect(page.locator('.home-entry')).to_have_count(8)
                 navigation_state(page, '#')
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
-                boxes = page.locator('header nav>a,header nav>button,.search-examples button,.filters button').evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())')
+                boxes = page.locator('header nav>a,header nav>button,.home-examples button,.home-mode-control button').evaluate_all('(els)=>els.map(el=>el.getBoundingClientRect().toJSON())')
                 for box in boxes:
-                    assert box['height'] >= 24 and box['width'] >= 24, (width, box)
+                    assert box['height'] >= 44 and box['width'] >= 44, (width, box)
                 assert page.locator('header nav>a,header nav>button').evaluate_all('(els)=>els.every(el=>el.scrollWidth<=el.clientWidth+1)'), width
-                field = page.locator('.hero-search').bounding_box()
+                field = page.locator('.home-search').bounding_box()
                 assert field['width'] <= width-32 and field['width'] > 200, (width, field)
                 expect(page.locator('.hero-ornament')).to_have_count(0)
-                assert page.locator('.hero-note').bounding_box()['y'] < page.locator('.library').bounding_box()['y']
+                assert page.locator('.home-edition-stats').bounding_box()['y'] < page.locator('.home-library').bounding_box()['y']
                 page.keyboard.press('/')
                 expect(page.locator('#library-search')).to_be_focused()
-                assert page.locator('.hero-search').evaluate("el=>getComputedStyle(el).outlineStyle") != 'none'
+                assert page.locator('.home-search').evaluate("el=>getComputedStyle(el).outlineStyle") != 'none'
                 page.locator('#library-search').blur()
                 page.mouse.move(width-1, 0)
                 page.screenshot(path=artifact_path(f'home-search-{width}-{"dark" if dark else "light"}.png'))
@@ -81,6 +81,6 @@ try:
         expect(page.locator('.hero-geometry:visible')).to_have_count(0)
         context.close()
         browser.close()
-    print('Home editorial e textos aprovados: busca, teclado, navegação, alvos mínimos de 24 px; 320–1440 px, claro/escuro e alto contraste.')
+    print('Home editorial: busca, teclado, navegação, alvos mínimos de 44 px; 320–1440 px, claro/escuro e alto contraste.')
 finally:
     server.shutdown();server.server_close()

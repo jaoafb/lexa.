@@ -29,13 +29,13 @@ try:
   for width,height in [(1366,768),(390,812),(320,700)]:
    for dark in [False,True]:
     context=browser.new_context(viewport={'width':width,'height':height},service_workers='block',reduced_motion='reduce');page=context.new_page();page.set_default_timeout(20000);errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
-    page.goto(base);expect(page.locator('.code-card')).to_have_count(125);page.evaluate('(dark)=>document.documentElement.classList.toggle("dark",dark)',dark)
+    page.goto(base);expect(page.locator('.home-entry')).to_have_count(8);page.evaluate('(dark)=>document.documentElement.classList.toggle("dark",dark)',dark)
     palette=check_palette(page) if not args.capture_only else {}
     no_overflow(page);page.screenshot(path=str(args.artifacts/f'home-{width}-{"dark" if dark else "light"}.png'))
-    page.locator('.library').scroll_into_view_if_needed();page.screenshot(path=str(args.artifacts/f'library-{width}-{"dark" if dark else "light"}.png'));page.evaluate('scrollTo(0,0)')
+    page.locator('.home-library').scroll_into_view_if_needed();page.screenshot(path=str(args.artifacts/f'library-{width}-{"dark" if dark else "light"}.png'));page.evaluate('scrollTo(0,0)')
     if not args.capture_only:
-     expect(page.get_by_label('Buscar norma, artigo ou palavra',exact=True)).to_be_visible()
-     search=page.locator('#library-search');search.focus();assert page.evaluate('getComputedStyle(document.querySelector(".hero-search")).outlineStyle')!='none'
+     expect(page.get_by_label('Buscar em todo o acervo',exact=True)).to_be_visible()
+     search=page.locator('#library-search');search.focus();assert page.evaluate('getComputedStyle(document.querySelector(".home-search")).outlineStyle')!='none'
      search.fill('Art. 5 CF');search.press('Enter');expect(page.locator('#art-5')).to_be_visible()
     else:page.goto(base+'#/cf/5');expect(page.locator('#art-5')).to_be_visible()
     page.evaluate('(dark)=>document.documentElement.classList.toggle("dark",dark)',dark)
