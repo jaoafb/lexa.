@@ -25,6 +25,9 @@ CAMARA_PATHS = {
     'licitacoes': ('/legin/fed/lei/2021/lei-14133-1-abril-2021-791222-normaatualizada-pl.html',),
     'clt': ('/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-normaatualizada-pe.html',),
     'ctb': ('/legin/fed/lei/1997/lei-9503-23-setembro-1997-372348-normaatualizada-pl.html',),
+    'lgpd': ('/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html',),
+    'eoab': ('/legin/fed/lei/1994/lei-8906-4-julho-1994-349751-normaatualizada-pl.html',),
+    'juizados-especiais': ('/legin/fed/lei/1995/lei-9099-26-setembro-1995-348608-normaatualizada-pl.html',),
 }
 CAMARA_IDS = ('cf', *CAMARA_PATHS)
 CONSTITUTION_FILES = urlsplit(CONSTITUTION_INDEX).path + '/arquivos/'
