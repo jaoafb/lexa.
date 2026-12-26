@@ -2,8 +2,8 @@
 """Extract official Súmulas (STJ, STF, TST) and OJs (TST SBDI-1, SBDI-1T, SBDI-2, SDC)
 into Lexa's archive/official legislation format, preserving provenance and SHA-256.
 """
+import argparse
 import csv
-import fitz
 import hashlib
 import json
 import pathlib
@@ -12,10 +12,6 @@ import sys
 from collections import defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DOWNLOADS = pathlib.Path(r'C:\Users\insti\Downloads\Sumulas')
-TST_TXT = pathlib.Path(r'C:\Users\insti\.gemini\antigravity\brain\8ed83e44-6a38-47fb-9b1c-f4fb86b7d8ed\scratch\tst-livro.txt')
-TST_RTF = pathlib.Path(r'C:\Users\insti\.gemini\antigravity\brain\8ed83e44-6a38-47fb-9b1c-f4fb86b7d8ed\scratch\tst-livro.rtf')
-CAPTURED_AT = '2026-12-23T10:01:00Z'
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -45,8 +41,7 @@ def make_para(text: str) -> dict:
     return {'runs': [{'text': clean_ws(text), 'deleted': False}]}
 
 
-def extract_stf() -> dict:
-    csv_path = DOWNLOADS / 'export_sumulas_2026-12-23_10-01-02.csv'
+def extract_stf(csv_path, captured_at) -> dict:
     digest = sha256_file(csv_path)
     with csv_path.open(encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f, delimiter=';'))
@@ -127,8 +122,10 @@ def extract_stf() -> dict:
             'kind': 'official_html',
             'provider': 'stf',
             'url': 'https://portal.stf.jus.br/jurisprudencia/sumnumerada/default.asp',
-            'capturedAt': CAPTURED_AT,
+            'capturedAt': captured_at,
             'sha256': digest,
+            'sourceFormat': 'csv',
+            'sourceFiles': [{'name': csv_path.name, 'sha256': digest}],
             'edition': 'STF · exportação oficial em 23/12/2026',
             'coverage': f'{len(articles)} súmulas não vinculantes do STF organizadas em {len(sections)} ramos do Direito ({cancelled_count} canceladas/superadas indicadas).',
             'reviewStatus': 'Enunciados, ramos do Direito, situações e observações extraídos da exportação oficial do portal de jurisprudência do STF.',
@@ -139,9 +136,8 @@ def extract_stf() -> dict:
     }
 
 
-def extract_stj() -> dict:
-    main_pdf = DOWNLOADS / 'SumulasSTJ.pdf'
-    cancel_pdf = DOWNLOADS / 'VerbetesCanceladasSTJ_asc.pdf'
+def extract_stj(main_pdf, cancel_pdf, captured_at) -> dict:
+    import fitz
     digest = sha256_file(main_pdf)
 
     # First read cancelled numbers + cancellation notes from VerbetesCanceladasSTJ_asc.pdf
@@ -184,6 +180,7 @@ def extract_stj() -> dict:
             enunciado = clean_ws(m_enun.group(1).replace('\n', ' ')) if m_enun else ''
             if not enunciado:
                 continue
+            enunciado, revision_note = split_stj_revision(enunciado)
 
             def extract_field(label, stops):
                 pat = rf'{re.escape(label)}\s*\n(.*?)(?:\n(?:{"|".join(re.escape(s) for s in stops)}))'
@@ -215,6 +212,9 @@ def extract_stj() -> dict:
             if refs_leg:
                 notes.append(make_note('Referências legislativas', heading=True))
                 notes.append(make_note(refs_leg))
+            if revision_note:
+                notes.append(make_note('Histórico e notas de revisão', heading=True))
+                notes.append(make_note(revision_note))
 
             entries[num] = {
                 'num': num,
@@ -251,8 +251,10 @@ def extract_stj() -> dict:
             'kind': 'official_html',
             'provider': 'stj',
             'url': 'https://scon.stj.jus.br/SCON/sumstj/',
-            'capturedAt': CAPTURED_AT,
+            'capturedAt': captured_at,
             'sha256': digest,
+            'sourceFormat': 'pdf',
+            'sourceFiles': [{'name': main_pdf.name, 'sha256': digest}, {'name': cancel_pdf.name, 'sha256': sha256_file(cancel_pdf)}],
             'edition': 'STJ · PDF oficial de Súmulas em 23/12/2026',
             'coverage': f'{len(articles)} súmulas do STJ organizadas em {len(sections)} ramos do Direito ({cancelled_count} canceladas indicadas).',
             'reviewStatus': 'Enunciados, ramos do Direito, órgãos julgadores e situações extraídos dos PDFs oficiais do STJ (SumulasSTJ.pdf e VerbetesCanceladasSTJ_asc.pdf).',
@@ -263,34 +265,55 @@ def extract_stj() -> dict:
     }
 
 
-def extract_tst_collections() -> list:
-    digest = sha256_file(TST_RTF)
-    lines = TST_TXT.read_text(encoding='utf-8').splitlines()
-    # Stop before "Índice Remissivo"
-    end_idx = next((i for i, l in enumerate(lines) if l.strip() == 'Índice Remissivo'), len(lines))
-    body_lines = lines[:end_idx]
+def split_stj_revision(text):
+    """Separate explicit editorial history markers; preserve the entire suffix."""
+    marker = re.search(r'\s+(?:SÚMULA REVISADA:|REDAÇÃO ANTERIOR(?=\s*[:(])|MODIFICAÇÃO DE TEXTO:)', text)
+    if not marker:
+        return text, ''
+    prefix = text[:marker.start()]
+    narrative = re.search(
+        r'\s+A (?:Corte Especial|Primeira Seção|Segunda Seção|Terceira Seção), na sessão[^\n]*'
+        r'deliberou pela (?:ALTERAÇÃO|REVISÃO|MODIFICAÇÃO)[^\n]*$', prefix
+    )
+    footnote = re.search(r'\s+\(\*\)\s*\.\s*\(\*\)\s*-', prefix)
+    cut = min([marker.start(), *[match.start() for match in (narrative, footnote) if match]])
+    return text[:cut].rstrip(), text[cut:].lstrip()
 
-    # Parse entries starting with SUM-, OJ-SDI1-, OJ-SDI1T-, OJ-SDI2-, OJ-SDC-
-    entry_re = re.compile(r'^(SUM|OJ-SDI1|OJ-SDI1T|OJ-SDI2|OJ-SDC)-(\d+)\s+(.+)$')
+
+TST_ENTRY = re.compile(r'^(SUM|OJ-[A-Z0-9/\-]+|PN)-(\d+)\s+(.+)$')
+TST_INCLUDED = {'SUM', 'OJ-SDI1', 'OJ-SDI1T', 'OJ-SDI2', 'OJ-SDC'}
+TST_SECTION_BOUNDARY = re.compile(r'^(?:Orientação Jurisprudencial(?: da .+| do .+)?|Precedentes Normativos|Índice Remissivo)$', re.I)
+
+
+def group_tst_entries(lines):
+    """Close the current entry at every section/entry boundary, even excluded families."""
     grouped = defaultdict(list)
     current = None
 
-    for raw_line in body_lines:
+    def close_entry():
+        nonlocal current
+        if current:
+            grouped[current['prefix']].append(current)
+        current = None
+
+    for raw_line in lines:
         s = raw_line.strip()
         if not s or re.fullmatch(r'[A-Z]-\d+|\d+', s):
             continue
-        m = entry_re.match(s)
+        if s.casefold() == 'índice remissivo':
+            close_entry()
+            break
+        if TST_SECTION_BOUNDARY.fullmatch(s):
+            close_entry()
+            continue
+        m = TST_ENTRY.fullmatch(s)
         if m:
-            if current:
-                grouped[current['prefix']].append(current)
-            current = {
-                'prefix': m.group(1),
-                'num': int(m.group(2)),
-                'header': clean_ws(m.group(3)),
-                'enun_lines': [],
-                'hist_lines': [],
-                'in_hist': False,
-            }
+            close_entry()
+            if m[1] in TST_INCLUDED:
+                current = {
+                    'prefix': m[1], 'num': int(m[2]), 'header': clean_ws(m[3]),
+                    'enun_lines': [], 'hist_lines': [], 'in_hist': False,
+                }
         elif current:
             if s.lower().startswith('histórico:'):
                 current['in_hist'] = True
@@ -301,8 +324,13 @@ def extract_tst_collections() -> list:
                 current['hist_lines'].append(clean_ws(s))
             else:
                 current['enun_lines'].append(clean_ws(s))
-    if current:
-        grouped[current['prefix']].append(current)
+    close_entry()
+    return grouped
+
+
+def extract_tst_collections(tst_rtf, tst_txt, captured_at) -> list:
+    digest = sha256_file(tst_rtf)
+    grouped = group_tst_entries(tst_txt.read_text(encoding='utf-8').splitlines())
 
     specs = [
         ('SUM', 'tst', 'sumula', 'Súmulas'),
@@ -349,7 +377,7 @@ def extract_tst_collections() -> list:
             notes = []
             if it['hist_lines']:
                 notes.append(make_note('Histórico oficial', heading=True))
-                for hl in it['hist_lines'][:12]:
+                for hl in it['hist_lines']:
                     notes.append(make_note(hl))
 
             bucket = (num - 1) // 50
@@ -386,8 +414,10 @@ def extract_tst_collections() -> list:
                 'kind': 'official_html',
                 'provider': 'tst',
                 'url': 'https://www.tst.jus.br/web/guest/livro-de-sumulas-ojs-e-pns',
-                'capturedAt': CAPTURED_AT,
+                'capturedAt': captured_at,
                 'sha256': digest,
+                'sourceFormat': 'rtf',
+                'sourceFiles': [{'name': tst_rtf.name, 'sha256': digest}, {'name': tst_txt.name, 'sha256': sha256_file(tst_txt)}],
                 'edition': 'TST · Livro Oficial de Súmulas, OJs e PNs (2025/2026)',
                 'coverage': f'{len(articles)} entradas de {group_label} ({cancelled_count} canceladas indicadas).',
                 'reviewStatus': 'Enunciados, títulos e históricos extraídos do Livro Oficial de Súmulas, OJs e PNs disponibilizado pelo TST.',
@@ -401,11 +431,16 @@ def extract_tst_collections() -> list:
 
 
 def main():
-    stf = extract_stf()
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ('stf-csv', 'stj-pdf', 'stj-cancelled-pdf', 'tst-rtf', 'tst-text'):
+        parser.add_argument('--' + key, type=pathlib.Path, required=True)
+    parser.add_argument('--captured-at', required=True, help='Instante UTC da captura documental original.')
+    args = parser.parse_args()
+    stf = extract_stf(args.stf_csv, args.captured_at)
     print(f"STF: {len(stf['articles'])} súmulas, {len(stf['sections'])} ramos")
-    stj = extract_stj()
+    stj = extract_stj(args.stj_pdf, args.stj_cancelled_pdf, args.captured_at)
     print(f"STJ: {len(stj['articles'])} súmulas, {len(stj['sections'])} ramos")
-    tst_cols = extract_tst_collections()
+    tst_cols = extract_tst_collections(args.tst_rtf, args.tst_text, args.captured_at)
     for col in tst_cols:
         print(f"{col['id'].upper()}: {len(col['articles'])} entradas, {len(col['sections'])} seções")
 
