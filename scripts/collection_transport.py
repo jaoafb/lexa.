@@ -17,13 +17,18 @@ class JobTransport:
         return self._parent._fetch(url, allowed_hosts, observe_response=observe_response, attempts=self.attempts)
 
 
+DEFAULT_HOST_INTERVALS = {'www.planalto.gov.br': 1.0}
+
+
 class EvidenceTransport:
-    def __init__(self, directory, *, download=download_once, sleeper=time.sleep, max_attempts=3, min_interval=0.5):
+    def __init__(self, directory, *, download=download_once, sleeper=time.sleep, max_attempts=3, min_interval=0.5,
+                 host_intervals=None):
         self.directory = directory
         self.download = download
         self.sleep = sleeper
         self.max_attempts = max_attempts
         self.min_interval = min_interval
+        self.host_intervals = DEFAULT_HOST_INTERVALS if host_intervals is None else host_intervals
         self.attempts = []
         self._lock = threading.Lock()
         self._host_locks = {}
@@ -34,16 +39,17 @@ class EvidenceTransport:
 
     def _pace(self, url):
         host = urlsplit(url).hostname or ''
+        interval = self.host_intervals.get(host, self.min_interval)
         with self._lock:
             lock = self._host_locks.setdefault(host, threading.Lock())
         with lock:
             last = self._last_request.get(host)
-            if last is not None and self.min_interval > 0:
-                wait = self.min_interval - (time.monotonic() - last)
+            if last is not None and interval > 0:
+                wait = interval - (time.monotonic() - last)
                 if wait > 0:
                     self.sleep(wait)
-            elif self.min_interval > 0:
-                self.sleep(self.min_interval)
+            elif interval > 0:
+                self.sleep(interval)
             self._last_request[host] = time.monotonic()
 
     def _fetch(self, url, allowed_hosts, *, observe_response, attempts):

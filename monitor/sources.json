@@ -259,7 +259,8 @@
         232,
         232
       ]
-    ]
+    ],
+    "daily_provider": "planalto"
   },
   {
     "id": "idoso",
@@ -331,7 +332,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14238.htm",
     "identity": "14.238",
     "last_article": 15,
-    "min_characters": 6000
+    "min_characters": 6000,
+    "daily_provider": "planalto"
   },
   {
     "id": "pcd",
@@ -354,7 +356,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9474.htm",
     "identity": "9.474",
     "last_article": 49,
-    "min_characters": 10000
+    "min_characters": 10000,
+    "daily_provider": "planalto"
   },
   {
     "id": "terra",
@@ -450,7 +453,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9882.htm",
     "identity": "9.882",
     "last_article": 14,
-    "min_characters": 2988
+    "min_characters": 2988,
+    "daily_provider": "planalto"
   },
   {
     "id": "mandado-seguranca",
@@ -466,7 +470,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13300.htm",
     "identity": "13.300",
     "last_article": 15,
-    "min_characters": 3682
+    "min_characters": 3682,
+    "daily_provider": "planalto"
   },
   {
     "id": "habeas-data",
@@ -490,7 +495,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11417.htm",
     "identity": "11.417",
     "last_article": 11,
-    "min_characters": 3114
+    "min_characters": 3114,
+    "daily_provider": "planalto"
   },
   {
     "id": "lai",
@@ -641,7 +647,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12153.htm",
     "identity": "12.153",
     "last_article": 28,
-    "min_characters": 5938
+    "min_characters": 5938,
+    "daily_provider": "planalto"
   },
   {
     "id": "arbitragem",
@@ -869,7 +876,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15040.htm",
     "identity": "15.040",
     "last_article": 134,
-    "min_characters": 29819
+    "min_characters": 29819,
+    "daily_provider": "planalto"
   },
   {
     "id": "comercio-eletronico",
@@ -877,7 +885,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm",
     "identity": "7.962",
     "last_article": 9,
-    "min_characters": 2627
+    "min_characters": 2627,
+    "daily_provider": "planalto"
   },
   {
     "id": "sac",
@@ -885,7 +894,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13135.htm",
     "identity": "13.135",
     "last_article": 25,
-    "min_characters": 8303
+    "min_characters": 8303,
+    "daily_provider": "planalto"
   },
   {
     "id": "planos-saude",
@@ -942,7 +952,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm",
     "identity": "12.506",
     "last_article": 2,
-    "min_characters": 1000
+    "min_characters": 1000,
+    "daily_provider": "planalto"
   },
   {
     "id": "igualdade-salarial",
@@ -950,7 +961,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14611.htm",
     "identity": "14.611",
     "last_article": 7,
-    "min_characters": 2782
+    "min_characters": 2782,
+    "daily_provider": "planalto"
   },
   {
     "id": "sinase",
@@ -958,7 +970,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12594.htm",
     "identity": "12.594",
     "last_article": 90,
-    "min_characters": 33881
+    "min_characters": 33881,
+    "daily_provider": "planalto"
   },
   {
     "id": "escuta-especializada",
@@ -1002,7 +1015,8 @@
         121,
         121
       ]
-    ]
+    ],
+    "daily_provider": "planalto"
   },
   {
     "id": "nao-e-nao",
@@ -1010,7 +1024,8 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14786.htm",
     "identity": "14.786",
     "last_article": 12,
-    "min_characters": 3493
+    "min_characters": 3493,
+    "daily_provider": "planalto"
   },
   {
     "id": "minuto-seguinte",

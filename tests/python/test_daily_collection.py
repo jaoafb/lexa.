@@ -3,11 +3,12 @@ from tempfile import TemporaryDirectory
 import json
 import unittest
 
+from camara_comparison import classify_diagnostic_category, summarize_diagnostics
+from camara_sources import CAMARA_IDS, CAMARA_PATHS
 from collection_transport import EvidenceTransport
 from daily_collection import exit_status, run
 from official_http import SourceFetchError
 from official_html import ARTICLE_RANGE, parse_html
-from camara_sources import CAMARA_IDS
 
 
 class DailyCollectionTests(unittest.TestCase):
@@ -98,7 +99,151 @@ class DailyCollectionTests(unittest.TestCase):
         daily_specs = [spec for spec in specs if spec.get('daily_camara', True)]
         self.assertEqual(len(daily_specs), 117)
         camara_ids = {spec['id'] for spec in daily_specs if spec.get('daily_provider', 'camara') == 'camara'}
+        planalto_ids = {spec['id'] for spec in daily_specs if spec.get('daily_provider') == 'planalto'}
         self.assertEqual(camara_ids, set(CAMARA_IDS))
+        self.assertEqual(len(camara_ids), 101)
+        self.assertEqual(len(planalto_ids), 16)
+        self.assertTrue(camara_ids.isdisjoint(planalto_ids))
+        for law_id, paths in CAMARA_PATHS.items():
+            for path in paths:
+                self.assertNotIn('publicacaooriginal', path, f'{law_id} não deve usar publicacaooriginal')
+
+    def test_structure_only_divergence_is_not_counted_as_unchanged(self):
+        specs = [{'id': 'refugiados', 'daily_provider': 'planalto'}]
+        current = {'refugiados': {'unchanged': True}}
+
+        class Transport:
+            attempts = []
+
+        def compare(spec, corpus, provider, checked, downloader):
+            return {
+                'id': spec['id'],
+                'status': 'compared',
+                'differences': [],
+                'structureDiffers': True,
+                'semanticSha256': 'hash-struct-1',
+                'resources': [{'requestedUrl': 'https://example.test/refugiados', 'rawSha256': 'raw-1',
+                               'responses': [{'url': 'https://example.test/refugiados', 'status': 200}]}],
+            }
+
+        with TemporaryDirectory() as temporary:
+            report = run(specs, current, Path(temporary, 'run'), compare=compare, transport=Transport(), max_workers=1)
+            self.assertTrue(report['complete'])
+            self.assertEqual(report['unchangedComparisons'], 0)
+            self.assertEqual(report['divergentComparisons'], 1)
+            self.assertEqual(report['structuralDivergences'], 1)
+            self.assertEqual(report['structureOnlyDivergences'], 1)
+            self.assertEqual(report['diagnosticSummary']['structural'], {'occurrences': 1, 'laws': 1})
+
+    def test_diagnostic_categories_classify_all_six_types(self):
+        def version(text):
+            return {'title': None, 'paragraphs': [{'runs': [{'text': text, 'deleted': False}]}]}
+
+        diffs = [
+            {'articleId': '1', 'kind': 'published_future_effect', 'before': None, 'after': version('Art. 1º Nova lei.')},
+            {'articleId': '2', 'kind': 'editorial_representation', 'before': version('Art. 2º A.'), 'after': version('Art. 2° A.')},
+            {'articleId': '3', 'kind': 'text_review', 'before': version('Art. 3º Texto. (Redação dada pela Lei nº 1, de 2020)'),
+             'after': version('Art. 3° Texto.')},
+            {'articleId': '4', 'kind': 'historical_difference', 'before': version('Art. 4º A.'), 'after': version('Art. 4º A.')},
+            {'articleId': '5', 'kind': 'text_review', 'before': version('Art. 5º objetivo precípuo.'),
+             'after': version('Art. 5º objetivoprecípuo.')},
+            {'articleId': '6', 'kind': 'text_review', 'before': version('Art. 6º Redação antiga.'),
+             'after': version('Art. 6º Redação diferente.')},
+            {'articleId': '7', 'kind': 'unmatched', 'before': version('Art. 7º Antigo.'), 'after': None},
+            {'articleId': '8', 'kind': 'unmatched', 'before': None, 'after': version('Art. 8º Novo.')},
+            {'articleId': '9', 'kind': 'text_review', 'before': version('Art. 9º Texto ativo.'),
+             'after': version('Art. 9º (Revogado pela Lei nº 2, de 2024)')},
+        ]
+        self.assertEqual(
+            [classify_diagnostic_category(d) for d in diffs],
+            [
+                'substantive_legal',
+                'editorial_formatting',
+                'editorial_formatting',
+                'historical',
+                'extraction_inconsistency',
+                'human_review_required',
+                'human_review_required',
+                'substantive_legal',
+                'substantive_legal',
+            ],
+        )
+        summary = summarize_diagnostics(diffs, structure_differs=True)
+        self.assertEqual(summary, {
+            'substantive_legal': 3,
+            'editorial_formatting': 2,
+            'historical': 1,
+            'structural': 1,
+            'extraction_inconsistency': 1,
+            'human_review_required': 2,
+        })
+
+    def test_historical_baseline_cycle_and_recovery_after_partial_failure(self):
+        specs = [{'id': 'civil'}, {'id': 'cpc'}]
+        current = {s['id']: {'unchanged': True} for s in specs}
+
+        class Transport:
+            attempts = []
+
+        def make_diff(article_id, text):
+            return {
+                'articleId': article_id,
+                'kind': 'text_review',
+                'before': {'title': None, 'paragraphs': [{'runs': [{'text': f'Art. {article_id}º Lexa.', 'deleted': False}]}]},
+                'after': {'title': None, 'paragraphs': [{'runs': [{'text': text, 'deleted': False}]}]},
+            }
+
+        def make_compare(mode):
+            def compare(spec, corpus, provider, checked, downloader):
+                if mode == 'partial_failure' and spec['id'] == 'cpc':
+                    return {'id': 'cpc', 'status': 'transfer_failed', 'reason': 'HTTP 503'}
+                if spec['id'] == 'civil':
+                    diffs = [make_diff('1', 'Art. 1º Oficial.')]
+                    sem = 'civil-sem-1'
+                    if mode == 'changed':
+                        diffs = [make_diff('2', 'Art. 2º Novo oficial.')]
+                        sem = 'civil-sem-2'
+                    return {'id': 'civil', 'status': 'compared', 'differences': diffs, 'structureDiffers': False,
+                            'semanticSha256': sem, 'resources': []}
+                return {'id': 'cpc', 'status': 'compared', 'differences': [make_diff('10', 'Art. 10º Oficial.')],
+                        'structureDiffers': False, 'semanticSha256': 'cpc-sem-1', 'resources': []}
+            return compare
+
+        with TemporaryDirectory() as temporary:
+            baseline = Path(temporary, 'state', 'baseline.json')
+            r1 = run(specs, current, Path(temporary, 'r1'), compare=make_compare('initial'),
+                     transport=Transport(), max_workers=1, baseline_path=baseline)
+            self.assertFalse(r1['baselineLoaded'])
+            self.assertEqual(r1['historySummary']['baselineEstablished'], 2)
+            self.assertEqual(r1['unapprovedDivergences'], 2)
+            self.assertTrue(all(x['history']['unapprovedCorpusDivergence'] for x in r1['results']))
+
+            r2 = run(specs, current, Path(temporary, 'r2'), compare=make_compare('initial'),
+                     transport=Transport(), max_workers=1, baseline_path=baseline)
+            self.assertTrue(r2['baselineLoaded'])
+            self.assertEqual(r2['historySummary']['unchangedSinceLastValid'], 2)
+            self.assertEqual(r2['historySummary']['changedSinceLastValid'], 0)
+            self.assertEqual(r2['unapprovedDivergences'], 2)
+            self.assertEqual(r2['results'][0]['history']['preexistingDifferenceCount'], 1)
+
+            r3 = run(specs, current, Path(temporary, 'r3'), compare=make_compare('partial_failure'),
+                     transport=Transport(), max_workers=1, baseline_path=baseline)
+            self.assertFalse(r3['complete'])
+            self.assertEqual(r3['historySummary']['failedBaselinePreserved'], 1)
+            self.assertEqual(r3['results'][1]['history']['status'], 'check_failed_baseline_preserved')
+            saved = json.loads(baseline.read_text(encoding='utf-8'))
+            self.assertEqual(saved['entries']['cpc']['semanticSha256'], 'cpc-sem-1')
+
+            r4 = run(specs, current, Path(temporary, 'r4'), compare=make_compare('changed'),
+                     transport=Transport(), max_workers=1, baseline_path=baseline)
+            self.assertTrue(r4['complete'])
+            self.assertEqual(r4['historySummary']['changedSinceLastValid'], 1)
+            self.assertEqual(r4['historySummary']['unchangedSinceLastValid'], 1)
+            civil_hist = r4['results'][0]['history']
+            self.assertEqual(civil_hist['status'], 'changed_since_last_valid')
+            self.assertEqual(civil_hist['newOrModifiedArticles'], ['2'])
+            self.assertEqual(civil_hist['resolvedArticles'], ['1'])
+            self.assertEqual(r4['results'][1]['history']['status'], 'unchanged_since_last_valid')
 
     def test_dir_block_boundary_and_pair_revocation_range_regressions(self):
         doc = parse_html(b'<p>"Texto citado."</DIR>&nbsp;&nbsp;Art. 33. Nova norma.</p>', 'utf-8')

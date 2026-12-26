@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
-from camara_comparison import compare_camara
+from camara_comparison import compare_camara, summarize_diagnostics
 from constitution_preview import apply_constitution_preview_decisions
 from camara_sources import (
     CAMARA_HOST, CAMARA_PATHS, CONSTITUTION_INDEX, LAW_15371_URL, constitution_links,
@@ -129,13 +129,14 @@ def probe(spec, current, provider, checked_at, downloader=download_once, *, cons
     except ValueError as error:
         return {**result, 'status': 'conversion_failed', 'reason': str(error)}
 
-    compare = compare_camara if provider == 'camara' else article_differences
+    compare = compare_camara if provider in ('camara', 'planalto') else article_differences
     try:
         differences = compare(current, candidate)
     except ValueError as error:
         return {**result, 'status': 'comparison_failed', 'reason': str(error)}
-    if provider == 'camara':
-        if spec['id'] == 'clt':
+    structure_differs = any(current[key] != candidate[key] for key in ('sections', 'introductions'))
+    if provider in ('camara', 'planalto'):
+        if provider == 'camara' and spec['id'] == 'clt':
             for difference in differences:
                 if references_392_d(difference):
                     source, evidence = download_document(LAW_15371_URL, allowed_hosts, downloader, parse=publication_392_d)
@@ -146,6 +147,7 @@ def probe(spec, current, provider, checked_at, downloader=download_once, *, cons
                         difference['kind'] = publication_kind(evidence, checked_at)
         result['differenceKinds'] = dict(Counter(item['kind'] for item in differences))
         result['idsMatchedByRange'] = sum(item['matchedByRange'] for item in differences)
+        result['diagnosticCounts'] = summarize_diagnostics(differences, structure_differs=structure_differs)
 
     status = 'evidence_failed' if 'evidenceFailure' in result else 'compared'
     if constitution_preview is not None:
@@ -172,7 +174,7 @@ def probe(spec, current, provider, checked_at, downloader=download_once, *, cons
         constitution_preview.write_text(json.dumps(candidate, ensure_ascii=False) + '\n', encoding='utf-8')
     return {**result, 'status': status, 'semanticSha256': snapshot['semantic_sha256'],
             'differences': differences,
-            'structureDiffers': any(current[key] != candidate[key] for key in ('sections', 'introductions'))}
+            'structureDiffers': structure_differs}
 
 
 def write_summary(path, provider, results):

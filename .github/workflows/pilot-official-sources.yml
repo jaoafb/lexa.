@@ -47,13 +47,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Restaurar linha de base histórica
+        if: env.PROBE_PROVIDER == 'daily'
+        uses: actions/cache/restore@v4
+        with:
+          path: monitor/run/daily-state/baseline.json
+          key: lexa-daily-baseline-v1-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lexa-daily-baseline-v1-${{ github.head_ref || github.ref_name }}-
+            lexa-daily-baseline-v1-main-
       - name: Validar e comparar os textos da fonte
         run: |
           if [ "$PROBE_PROVIDER" = daily ]; then
-            python scripts/daily_collection.py --output "monitor/run/daily/${{ github.run_id }}-${{ github.run_attempt }}" --summary "$GITHUB_STEP_SUMMARY"
+            python scripts/daily_collection.py --output "monitor/run/daily/${{ github.run_id }}-${{ github.run_attempt }}" --baseline "monitor/run/daily-state/baseline.json" --summary "$GITHUB_STEP_SUMMARY"
           else
             python scripts/pilot_official_sources.py --provider "$PROBE_PROVIDER" --output "monitor/run/pilot-v2/$PROBE_PROVIDER.json" --summary "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Salvar linha de base histórica
+        if: always() && env.PROBE_PROVIDER == 'daily' && hashFiles('monitor/run/daily-state/baseline.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: monitor/run/daily-state/baseline.json
+          key: lexa-daily-baseline-v1-${{ github.head_ref || github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Guardar relatório e diferenças para revisão
         if: always()
         uses: actions/upload-artifact@v4
