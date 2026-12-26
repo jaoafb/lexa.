@@ -1,9 +1,9 @@
 import {articleStatusLabel,escape,number,codeHref,highlight} from './presentation.js';
-import {collections,normalize,articleById,articleLabel,parseReference,searchLibraryReferences} from './data.js';
+import {collections,normalize,articleById,articleLabel,parseReference,searchLibraryReferences,searchLibraryCollections} from './data.js';
 import {initialCatalog} from './collections.js';
 import {loadSearchIndexes,loadSearchIndex} from './loading.js';
 import {loadFailureText} from './interface-copy.js';
-import {searchLibraryText,libraryExcerpt} from './library-search.js';
+import {searchLibraryTextWithMode,sortLibraryGroups,libraryExcerpt} from './library-search.js';
 
 const libraryTabs={shortcuts:'Atalhos',areas:'Por área',index:'Índice A–Z',sumulas:'Súmulas e OJs'};
 const quickIds=['cf','civil','cpc','penal','cpp','clt','cdc','ctn'];
@@ -31,7 +31,6 @@ for(const code of [...collections].sort((a,b)=>a.short.localeCompare(b.short,'pt
  if(!initials.has(letter))initials.set(letter,[]);
  initials.get(letter).push(code);
 }
-const collectionSearchText=new Map(collections.map(c=>[c.id,normalize([c.name,c.short,c.area,c.description].join(' '))]));
 let mode='shortcuts',area='Direito Constitucional',letter=initials.keys().next().value,page=0,libraryQuery='',searchArea=allAreas;
 function recentUpdatesSection(){
  // This build projection contains only incorporated textual changes, not baselines or processing events.
@@ -120,61 +119,107 @@ function home() {
   const references=searchLibraryReferences(query);
   return references===null?null:parseReference(query)?.codeId?references:references.filter(({code})=>inSearchArea(code));
  };
- let textGroups=[],visibleCounts=new Map(),currentQuery='';
+ let textGroups=[],textAllWords=false,visibleCounts=new Map(),currentQuery='',lastPartial=null;
+ const renderRetry=()=>{
+  const results=document.querySelector('#text-results');
+  const existing=results.querySelector('#retry-search');
+  if(existing){existing.onclick=draw;return;}
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='text-more';
+  button.id='retry-search';
+  button.textContent='Tentar novamente';
+  button.onclick=draw;
+  results.append(button);
+ };
  const draw=async()=>{
   const sequence=++searchSequence;
   currentQuery=input.value.trim();libraryQuery=input.value;
   const q=normalize(currentQuery);
+  const quick=document.querySelector('#quick-reference');
+  const status=document.querySelector('#library-results');
+  const results=document.querySelector('#text-results');
   browseHeading.hidden=Boolean(q);
   if(q){cards.removeAttribute('role');cards.removeAttribute('aria-labelledby');}
   cards.innerHTML='';
-  document.querySelector('#text-results').innerHTML='';
+  results.innerHTML='';
+  quick.hidden=true;
+  quick.innerHTML='';
   visibleCounts=new Map();
+  lastPartial=null;
   const ref=parseReference(currentQuery);
   if(!q||ref?.codeId){searchArea=allAreas;searchAreaSelect.value=allAreas;}
   searchOptions.hidden=Boolean(ref?.codeId)||(!ref&&q.length<2);
-  const selected=ref?.codeId?collections.filter(code=>code.id===ref.codeId):collections.filter(inSearchArea);
-  if((ref||q.length>=2)&&selected.some(code=>!code.searchIndex)){
-   document.querySelector('#quick-reference').hidden=true;
-   const status=document.querySelector('#library-results');
-   status.textContent=ref?'Carregando referências…':'Carregando índice…';
-   try{await loadSearchIndexes(selected);}catch(error){
-    if(homeActive&&sequence===searchSequence){status.textContent=loadFailureText(error);document.querySelector('#text-results').innerHTML='<button class="text-more" id="retry-search">Tentar novamente</button>';document.querySelector('#retry-search').onclick=draw;}
-    return;
-   }
-   if(!homeActive||sequence!==searchSequence)return;
-  }
-  const references=findReferences(q);
-  const quick=document.querySelector('#quick-reference');
-  quick.hidden=references===null;
-  quick.innerHTML='';
-  if(references!==null){
-   quick.innerHTML=references.length?references.map(({code,article})=>`<a href="${codeHref(code,article.id)}"><span><strong>${articleLabel(article)}</strong><small>${escape(code.name)}</small></span><b aria-hidden="true">→</b></a>`).join(''):'<p>Referência não encontrada. Confira o número e a sigla.</p>';
-   document.querySelector('#library-results').textContent=`${references.length} ${references.length===1?'referência encontrada':'referências encontradas'}`;
-   return;
-  }
-  document.querySelector('#library-results').textContent='';
-  if(!q){browse();return;}
-  const filtered=selected.filter(c=>collectionSearchText.get(c.id).includes(q));
+  const selected=ref?.codeId?collections.filter(code=>code.id===ref.codeId):ref?.kind==='sumula'?collections.filter(code=>['sv','stf','stj','tst'].includes(code.id)&&inSearchArea(code)):ref?.kind==='oj'?collections.filter(code=>code.id.startsWith('oj-')&&inSearchArea(code)):collections.filter(inSearchArea);
+  if(!q){status.textContent='';browse();return {complete:true,references:null};}
+  const filtered=!ref?searchLibraryCollections(currentQuery,selected):[];
   if(filtered.length)cards.innerHTML=`<section class="home-listing" aria-label="Coleções encontradas"><div class="home-panel-heading"><h3>Coleções encontradas</h3><span>${number(filtered.length)}</span></div>${collectionLinks(filtered)}</section>`;
-  textGroups=q.length>=2?searchLibraryText(currentQuery,searchArea):[];
-  const count=textGroups.reduce((sum,group)=>sum+group.matches.length,0);
-  if(q){
-   document.querySelector('#library-results').textContent=q.length<2?'Digite pelo menos 2 caracteres para buscar nos textos.':`${number(count)} ${count===1?'entrada encontrada':'entradas encontradas'} nos textos · ${textGroups.length} ${textGroups.length===1?'coleção':'coleções'}${filtered.length?' · '+filtered.length+' coleção(ões) pelo nome ou descrição':''}`;
-   drawTextResults();
+  let loadedPool=selected,loadResult={loaded:selected,failed:[],error:null,aborted:false};
+  if((ref||q.length>=2)&&selected.some(code=>!code.searchIndex)){
+   const label=ref?'Carregando referências':'Carregando índice';
+   status.textContent=`${label}…`;
+   loadResult=await loadSearchIndexes(selected,{
+    allowPartial:true,
+    isActive:()=>homeActive&&sequence===searchSequence,
+    onProgress:(done,total)=>{if(homeActive&&sequence===searchSequence)status.textContent=`${label} (${done}/${total})…`;}
+   });
+   if(loadResult.aborted||!homeActive||sequence!==searchSequence)return {complete:false,aborted:true,references:null};
+   loadedPool=loadResult.loaded;
   }
+  const isPartial=loadResult.failed.length>0;
+  if(ref){
+   if(isPartial){
+    const partialRefs=loadedPool.length?searchLibraryReferences(q,loadedPool):[];
+    quick.hidden=partialRefs.length===0;
+    quick.innerHTML=partialRefs.length?partialRefs.map(({code,article})=>`<a href="${codeHref(code,article.id)}"><span><strong>${articleLabel(article)}</strong><small>${escape(code.name)}</small></span><b aria-hidden="true">→</b></a>`).join(''):'';
+    status.textContent=loadedPool.length
+     ?`Resultado parcial (${loadedPool.length} de ${selected.length} coleções carregadas) · ${partialRefs.length} ${partialRefs.length===1?'referência encontrada':'referências encontradas'} — ${loadFailureText(loadResult.error)}`
+     :loadFailureText(loadResult.error);
+    renderRetry();
+    return {complete:false,references:null};
+   }
+   const references=findReferences(q);
+   quick.hidden=references===null;
+   quick.innerHTML=references.length?references.map(({code,article})=>`<a href="${codeHref(code,article.id)}"><span><strong>${articleLabel(article)}</strong><small>${escape(code.name)}</small></span><b aria-hidden="true">→</b></a>`).join(''):'<p>Referência não encontrada. Confira o número e a sigla.</p>';
+   status.textContent=`${references.length} ${references.length===1?'referência encontrada':'referências encontradas'}`;
+   return {complete:true,references};
+  }
+  if(q.length<2){
+   textGroups=[];textAllWords=false;
+   status.textContent=`Digite pelo menos 2 caracteres para buscar nos textos.${filtered.length?' · '+filtered.length+' coleção(ões) pelo nome, número ou descrição':''}`;
+   return {complete:true,references:null};
+  }
+  if(isPartial&&loadedPool.length===0){
+   textGroups=[];textAllWords=false;
+   status.textContent=`${loadFailureText(loadResult.error)}${filtered.length?' · '+filtered.length+' coleção(ões) exibida(s) pelo nome, número ou descrição':''}`;
+   renderRetry();
+   return {complete:false,references:null};
+  }
+  const searchResult=searchLibraryTextWithMode(currentQuery,searchArea,loadedPool);
+  textGroups=sortLibraryGroups(searchResult.groups);
+  textAllWords=searchResult.allWords;
+  lastPartial=isPartial?{loaded:loadedPool.length,total:selected.length,error:loadResult.error}:null;
+  const count=textGroups.reduce((sum,group)=>sum+group.matches.length,0);
+  status.textContent=`${isPartial?`Resultado parcial (${loadedPool.length} de ${selected.length} coleções carregadas) · `:''}${number(count)} ${count===1?'entrada encontrada':'entradas encontradas'} nos textos · ${textGroups.length} ${textGroups.length===1?'coleção':'coleções'}${textAllWords?' · busca por todas as palavras (não é frase exata)':''}${filtered.length?' · '+filtered.length+' coleção(ões) pelo nome, número ou descrição':''}${isPartial?' — '+loadFailureText(loadResult.error):''}`;
+  drawTextResults();
+  if(isPartial)renderRetry();
+  return {complete:!isPartial,references:null};
  };
  function drawTextResults(){
   const results=document.querySelector('#text-results');
   if(normalize(currentQuery).length<2){results.innerHTML='';return;}
-  results.innerHTML=textGroups.length?`<div class="text-search-heading"><h2>Ocorrências nos textos</h2><p>Resultados por coleção, na ordem dos dispositivos. Redações riscadas e notas de aplicação também podem aparecer, com identificação.</p></div>`+textGroups.map(({code,matches})=>{
+  const partialText=lastPartial?`Resultado parcial: ${lastPartial.loaded} de ${lastPartial.total} coleções carregadas. `:'';
+  results.innerHTML=textGroups.length?`<div class="text-search-heading"><h2>Ocorrências nos textos</h2><p>${partialText}${textAllWords?`Sem ocorrência exata para “${escape(currentQuery)}”. Mostrando entradas que contêm todas as palavras (não é frase exata). `:''}Grupos ordenados por relevância (título, texto e depois notas ou trechos riscados), mantendo a ordem dos dispositivos em cada coleção.</p></div>`+textGroups.map(({code,matches})=>{
    const limit=visibleCounts.get(code.id)||4;
    return `<section class="text-result-group" aria-labelledby="search-group-${escape(code.id)}"><div class="text-group-heading"><h3 id="search-group-${escape(code.id)}">${escape(code.name)}</h3><span>${number(matches.length)} ${matches.length===1?'entrada':'entradas'}</span></div><ul>${matches.slice(0,limit).map(({article,match})=>{
     const excerpt=libraryExcerpt(match),riscado=excerpt.runs.some(run=>run.deleted);
     const status=articleStatusLabel(article);
-    return `<li><a class="text-result" href="${codeHref(code,article.id)}?q=${encodeURIComponent(currentQuery)}"><div class="text-result-title"><strong>${articleLabel(article)}</strong><span aria-hidden="true">→</span></div>${status?`<span class="search-badge">${status} — conforme a edição</span>`:''}${match.kind==='notes'?'<span class="search-badge">Ocorrência em precedentes, jurisprudência ou observações</span>':match.kind==='title'?'<span class="search-badge">Ocorrência no título do artigo</span>':''}${match.deleted?'<span class="search-badge">Ocorrência em trecho riscado na fonte</span>':riscado?'<span class="search-badge">Contém trecho riscado na fonte</span>':''}<p>${excerpt.leading?'…':''}${excerpt.runs.map(run=>run.deleted?`<del>${highlight(run.text,currentQuery)}</del>`:highlight(run.text,currentQuery)).join('')}${excerpt.trailing?'…':''}</p><small>${escape(article.section||'')}</small></a></li>`;
+    const notesBadge=match.kind==='notes'?'<span class="search-badge">Ocorrência em precedentes, jurisprudência ou observações</span>':match.hasNotesOnlyTerm?'<span class="search-badge">Parte das palavras ocorre apenas em precedentes, jurisprudência ou observações</span>':'';
+    const deletedBadge=match.deleted?'<span class="search-badge">Ocorrência em trecho riscado na fonte</span>':match.hasDeletedOnlyTerm?'<span class="search-badge">Parte das palavras ocorre apenas em trecho riscado na fonte</span>':riscado?'<span class="search-badge">Contém trecho riscado na fonte</span>':'';
+    return `<li><a class="text-result" href="${codeHref(code,article.id)}?q=${encodeURIComponent(currentQuery)}"><div class="text-result-title"><strong>${articleLabel(article)}</strong><span aria-hidden="true">→</span></div>${status?`<span class="search-badge">${status} — conforme a edição</span>`:''}${match.kind==='title'?'<span class="search-badge">Ocorrência no título do artigo</span>':''}${notesBadge}${deletedBadge}<p>${excerpt.leading?'…':''}${excerpt.runs.map(run=>run.deleted?`<del>${highlight(run.text,currentQuery,match.terms)}</del>`:highlight(run.text,currentQuery,match.terms)).join('')}${excerpt.trailing?'…':''}</p><small>${escape(article.section||'')}</small></a></li>`;
    }).join('')}</ul>${matches.length>limit?`<button class="text-more" data-more-code="${escape(code.id)}">Mostrar mais de ${escape(code.short)} · ${number(matches.length-limit)} restantes</button>`:''}</section>`;
   }).join(''):'<div class="empty"><h3>Nenhuma ocorrência nos textos</h3><p>Tente uma expressão mais curta ou selecione outra área. A busca não distingue acentos.</p></div>';
+  if(lastPartial)renderRetry();
   results.querySelectorAll('[data-more-code]').forEach(button=>button.onclick=()=>{
    const id=button.dataset.moreCode,previous=visibleCounts.get(id)||4;
    visibleCounts.set(id,previous+6);drawTextResults();
@@ -184,7 +229,7 @@ function home() {
  let searchTimer;
  setCleanup(()=>{clearTimeout(searchTimer);homeActive=false;searchSequence++;});
  input.addEventListener('input',()=>{clearTimeout(searchTimer);searchSequence++;libraryQuery=input.value;if(!input.value.trim()||parseReference(input.value))draw();else searchTimer=setTimeout(draw,150);});
- input.addEventListener('keydown',async event=>{if(event.key==='Enter'){clearTimeout(searchTimer);const submitted=input.value;await draw();if(!homeActive||input.value!==submitted)return;const results=findReferences(submitted);if(results?.length===1){location.hash=codeHref(results[0].code,results[0].article.id);}else if(results===null){const heading=document.querySelector('.text-search-heading h2');if(heading){heading.tabIndex=-1;heading.scrollIntoView({block:'start'});heading.focus({preventScroll:true});}}}});
+ input.addEventListener('keydown',async event=>{if(event.key==='Enter'){clearTimeout(searchTimer);const submitted=input.value;const outcome=await draw();if(!homeActive||input.value!==submitted||outcome?.aborted)return;const ref=parseReference(submitted);if(ref){if(outcome?.complete&&outcome.references?.length===1)location.hash=codeHref(outcome.references[0].code,outcome.references[0].article.id);}else{const card=cards.querySelector('.home-entry');if(card){const container=cards.querySelector('.home-listing')||card;container.scrollIntoView({block:'nearest'});card.focus({preventScroll:true});}else{const heading=document.querySelector('.text-search-heading h2');if(heading){heading.tabIndex=-1;heading.scrollIntoView({block:'start'});heading.focus({preventScroll:true});}}}}});
  searchAreaSelect.addEventListener('change',()=>{clearTimeout(searchTimer);searchArea=searchAreaSelect.value;draw();});
  document.querySelector('.home-hero').addEventListener('click',event=>{
   const button=event.target.closest('button[data-example]');

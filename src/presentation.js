@@ -42,18 +42,33 @@ export function sourcePanel(source) {
  return `<p>${escape(source.coverage)}</p><p>${escape(source.reviewStatus)}</p><p>Arquivo: ${escape(source.filename)} · ${escape(source.pages)} páginas.</p><p><a href="./${escape(source.pdf)}" target="_blank" rel="noopener">Abrir PDF fornecido ↗</a> <small>(disponível ao executar o site completo)</small></p><p class="source-hash">SHA-256: ${escape(source.sha256)}</p>`;
 }
 
-export function highlight(text, query) {
+export function highlight(text, query, terms = null) {
  text = formatLegalOrdinals(text);
  const q=normalize(query.trim());
  if(!q || !/[a-z]/.test(q) || /^(?:adct\s*)?art\.?\s*\d/.test(q))return escape(text);
  const chars=Array.from(text), positions=[];
  let normalized='';
  chars.forEach((c,index)=>{const part=normalize(c);for(let i=0;i<part.length;i++)positions.push(index);normalized+=part;});
- let html='',cursor=0,search=0,found;
- while((found=normalized.indexOf(q,search))>=0){
-  const start=positions[found],end=positions[found+q.length-1]+1;
+ const needles=terms?.length?[...new Set(terms.map(t=>normalize(t)).filter(t=>t&&/[a-z]/.test(t)))]:[q];
+ const spans=[];
+ for(const needle of needles){
+  let search=0,found;
+  while((found=normalized.indexOf(needle,search))>=0){
+   spans.push([positions[found],positions[found+needle.length-1]+1]);
+   search=found+needle.length;
+  }
+ }
+ if(!spans.length)return escape(text);
+ spans.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const merged=[];
+ for(const [start,end] of spans){
+  if(merged.length&&start<=merged.at(-1)[1])merged.at(-1)[1]=Math.max(merged.at(-1)[1],end);
+  else merged.push([start,end]);
+ }
+ let html='',cursor=0;
+ for(const [start,end] of merged){
   html+=escape(chars.slice(cursor,start).join(''))+'<mark>'+escape(chars.slice(start,end).join(''))+'</mark>';
-  cursor=end;search=found+q.length;
+  cursor=end;
  }
  return html+escape(chars.slice(cursor).join(''));
 }

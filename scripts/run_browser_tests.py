@@ -12,6 +12,7 @@ ESSENTIAL.extend(['legislative_history','simple_previous_wordings','previous_wor
 ESSENTIAL.append('ui_polish')
 ESSENTIAL.append('camara_preview_offline')
 ESSENTIAL.append('user_notes')
+ESSENTIAL.append('search_regressions')
 ALL = [*ESSENTIAL, 'structure', 'additional_legislation', 'memory_session', 'partial_update', 'recent_updates_pwa']
 
 

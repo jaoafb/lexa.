@@ -1,8 +1,9 @@
 import test from 'node:test';
 import {compactField} from '../../src/search-index.js';
 import assert from 'node:assert/strict';
-import {collections,normalize,searchLibraryReferences} from '../../src/data.js';
-import {searchLibraryText,libraryExcerpt,selectLibraryMatch} from '../../src/library-search.js';
+import {collections,normalize,searchLibraryReferences,searchArticles,searchArticlesWithMode} from '../../src/data.js';
+import {searchLibraryText,searchLibraryTextWithMode,sortLibraryGroups,libraryExcerpt,selectLibraryMatch,selectLibraryAllWordsMatch} from '../../src/library-search.js';
+import {highlight} from '../../src/presentation.js';
 
 test('busca textual cobre as coleções e os escopos, sem duplicar entradas',()=>{
  for(const query of ['dignidade','educação','tributo','liberdade']){
@@ -106,4 +107,64 @@ test('art. 6 da CF continua encontrável por expressão exclusivamente riscada',
  const {match}=searchLibraryText('a saúde, o trabalho, o lazer').find(group=>group.code.id==='cf').matches.find(hit=>hit.article.id==='6');
  assert.equal(match.deleted,true);
  assert.ok(libraryExcerpt(match).runs.some(run=>run.deleted&&run.text.includes('a saúde, o trabalho, o lazer')));
+});
+
+test('fallback busca todas as palavras quando frase exata não existe e sinaliza modo',()=>{
+ const result=searchLibraryTextWithMode('moral dano');
+ assert.equal(result.allWords,true);
+ assert.deepEqual(result.terms,['moral','dano']);
+ assert.ok(result.groups.length>0);
+ const civil=collections.find(c=>c.id==='civil');
+ const readerHits=searchArticles(civil,'moral dano');
+ assert.ok(readerHits.some(a=>a.id==='186'));
+});
+
+test('ordenação de grupos prioriza título, depois texto, depois notas ou riscados preservando ordem interna',()=>{
+ const gNotes={code:{id:'a'},matches:[{article:{id:'1'},match:{kind:'notes',deleted:false}}]};
+ const gDeleted={code:{id:'b'},matches:[{article:{id:'1'},match:{kind:'text',deleted:true}}]};
+ const gText={code:{id:'c'},matches:[{article:{id:'1'},match:{kind:'text',deleted:false}},{article:{id:'2'},match:{kind:'title',deleted:true}}]};
+ const gTitle={code:{id:'d'},matches:[{article:{id:'10'},match:{kind:'text',deleted:false}},{article:{id:'20'},match:{kind:'title',deleted:false}}]};
+ const ordered=sortLibraryGroups([gNotes,gDeleted,gText,gTitle]);
+ assert.deepEqual(ordered.map(g=>g.code.id),['d','c','a','b']);
+ assert.deepEqual(ordered[0].matches.map(m=>m.article.id),['10','20']);
+});
+
+test('highlight destaca cada palavra separadamente no modo de todas as palavras',()=>{
+ assert.equal(highlight('Causar dano exclusivamente moral.','moral dano',['moral','dano']),'Causar <mark>dano</mark> exclusivamente <mark>moral</mark>.');
+});
+
+test('modo todas as palavras identifica origem de cada termo e rebaixa termos só em notas ou riscados',()=>{
+ const fieldsDeleted=[
+  compactField('text',[{text:'O direito vigente trata do '},{text:'dano',deleted:false},{text:' civil.'}]),
+  compactField('text',[{text:'redação antiga sobre moral',deleted:true}])
+ ];
+ const matchDeleted=selectLibraryAllWordsMatch(fieldsDeleted,['moral','dano']);
+ assert.equal(matchDeleted.hasDeletedOnlyTerm,true);
+ assert.equal(matchDeleted.hasNotesOnlyTerm,false);
+ assert.deepEqual(matchDeleted.termOrigins,[{term:'moral',origin:'deleted'},{term:'dano',origin:'text'}]);
+
+ const fieldsNotes=[
+  compactField('text',[{text:'Trata apenas de dano material.'}]),
+  compactField('notes',[{text:'Precedente menciona dano moral.'}])
+ ];
+ const matchNotes=selectLibraryAllWordsMatch(fieldsNotes,['moral','dano']);
+ assert.equal(matchNotes.hasDeletedOnlyTerm,false);
+ assert.equal(matchNotes.hasNotesOnlyTerm,true);
+ assert.deepEqual(matchNotes.termOrigins,[{term:'moral',origin:'notes'},{term:'dano',origin:'text'}]);
+
+ const gBody={code:{id:'body'},matches:[{article:{id:'1'},match:{kind:'text',deleted:false,hasDeletedOnlyTerm:false,hasNotesOnlyTerm:false}}]};
+ const gDeletedOnly={code:{id:'del'},matches:[{article:{id:'1'},match:matchDeleted}]};
+ const gNotesOnly={code:{id:'note'},matches:[{article:{id:'1'},match:matchNotes}]};
+ assert.deepEqual(sortLibraryGroups([gDeletedOnly,gNotesOnly,gBody]).map(g=>g.code.id),['body','del','note']);
+});
+
+test('biblioteca e leitor aplicam os mesmos critérios de correspondência exata e todas as palavras',()=>{
+ for(const query of ['dignidade','moral dano']){
+  const lib=searchLibraryTextWithMode(query);
+  for(const group of lib.groups){
+   const readerResult=searchArticlesWithMode(group.code,query,'all');
+   assert.equal(readerResult.allWords,lib.allWords,`${group.code.id}: modo divergente para "${query}"`);
+   assert.deepEqual(readerResult.articles.map(a=>a.id),group.matches.map(m=>m.article.id),`${group.code.id}: IDs divergentes para "${query}"`);
+  }
+ }
 });
