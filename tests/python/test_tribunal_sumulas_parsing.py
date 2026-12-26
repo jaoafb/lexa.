@@ -31,6 +31,17 @@ class TribunalParsingTests(unittest.TestCase):
                                    + ['OJ-TP/OE-1 Fora de escopo', 'Não incorporar.'])
         self.assertEqual(result['SUM'][0]['hist_lines'], [f'Nota {i}' for i in range(15)])
 
+    def test_heading_without_separator_closes_previous_entry(self):
+        result = group_tst_entries([
+            'SUM-227 Título', 'Primeiro texto.', 'Histórico: Nota anterior.',
+            'SUM-228ADICIONAL (cancelada)', 'Segundo texto.',
+            'SUM-229 Título', 'Terceiro texto.',
+        ])
+        self.assertEqual([item['num'] for item in result['SUM']], [227, 228, 229])
+        self.assertEqual(result['SUM'][1]['header'], 'ADICIONAL (cancelada)')
+        self.assertEqual(result['SUM'][1]['enun_lines'], ['Segundo texto.'])
+        self.assertEqual(result['SUM'][0]['hist_lines'], ['Nota anterior.'])
+
     def test_stj_explicit_editorial_revision_is_separate(self):
         variants = [
             'SÚMULA REVISADA: Nota. REDAÇÃO ANTERIOR: Texto antigo.',
